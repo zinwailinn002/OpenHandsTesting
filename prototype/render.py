@@ -1,0 +1,259 @@
+"""Render an edit plan (JSON) into a vertical short video with FFmpeg.
+
+The edit plan is what the AI agent produces: which clip goes in which role, the
+in/out points, speed, crop center and zoom, plus on-screen text. This script only
+executes the plan, so the same renderer works for every template.
+
+Usage:
+    python3 render.py plans/demo_process_reveal.json --out out/demo.mp4
+"""
+import argparse
+import json
+import shutil
+import subprocess
+import tempfile
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+import music
+
+HERE = Path(__file__).resolve().parent
+ACCENT = (255, 59, 92)
+
+GRADES = {
+    # Punchier look for process shots; keep the reveal close to true ink colour.
+    "punch": "eq=contrast=1.08:saturation=1.10:brightness=0.01,vignette=angle=PI/5",
+    "light": "eq=contrast=1.03:saturation=1.03",
+}
+
+
+def run(cmd):
+    subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+
+
+def seg_duration(seg):
+    if "freeze_at" in seg:
+        return seg["duration"]
+    return (seg["out"] - seg["in"]) / seg["speed"]
+
+
+# ---------------------------------------------------------------- video ----
+
+def window(seg, src_w, src_h):
+    """9:16 window over the full source height, centred on cx and clamped to the frame."""
+    win_w = round(src_h * 9 / 16)
+    x = round(seg["cx"] * src_w - win_w / 2)
+    x = max(0, min(src_w - win_w, x))
+    rel_x = (seg["cx"] * src_w - x) / win_w
+    return win_w, x, rel_x
+
+
+def video_filter(seg, out, src_w, src_h, n_frames):
+    W, H, fps = out["width"], out["height"], out["fps"]
+    win_w, x, rel_x = window(seg, src_w, src_h)
+    z0, z1 = seg.get("zoom", [1.0, 1.0])
+    parts = [f"crop={win_w}:{src_h}:{x}:0"]
+    if abs(z0 - 1) < 1e-6 and abs(z1 - 1) < 1e-6:
+        parts.append(f"scale={W}:{H}:flags=lanczos")
+    else:
+        # Upscale 2x before zoompan so its integer pan steps don't jitter.
+        parts.append(f"scale={W * 2}:{H * 2}:flags=lanczos")
+        z = f"{z0}+({z1}-{z0})*on/{max(1, n_frames - 1)}"
+        cy = seg.get("cy", 0.5)
+        px = f"max(0,min(iw-iw/zoom,{rel_x:.4f}*iw-iw/zoom/2))"
+        py = f"max(0,min(ih-ih/zoom,{cy:.4f}*ih-ih/zoom/2))"
+        parts.append(f"zoompan=z='{z}':x='{px}':y='{py}':d=1:s={W}x{H}:fps={fps}")
+    parts.append(GRADES[seg.get("grade", "punch")])
+    if seg.get("flash"):
+        parts.append("fade=t=in:st=0:d=0.3:color=white")
+    parts.append("format=yuv420p")
+    return ",".join(parts)
+
+
+def probe_size(path):
+    out = subprocess.run(
+        ["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+         "stream=width,height", "-of", "csv=p=0", str(path)],
+        check=True, capture_output=True, text=True).stdout.strip()
+    w, h = out.split(",")
+    return int(w), int(h)
+
+
+def render_segment(seg, out, clips_dir, dst, tmp):
+    fps = out["fps"]
+    src = clips_dir / seg["clip"]
+    src_w, src_h = probe_size(src)
+    dur = seg_duration(seg)
+    n_frames = round(dur * fps)
+    vf = video_filter(seg, out, src_w, src_h, n_frames)
+    enc = ["-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "16",
+           "-r", str(fps), "-frames:v", str(n_frames), str(dst)]
+
+    if "freeze_at" in seg:
+        still = tmp / f"{dst.stem}.png"
+        run(["ffmpeg", "-y", "-ss", str(seg["freeze_at"]), "-i", str(src),
+             "-frames:v", "1", str(still)])
+        run(["ffmpeg", "-y", "-loop", "1", "-framerate", str(fps), "-t", f"{dur + 0.5}",
+             "-i", str(still), "-vf", vf] + enc)
+    else:
+        pre = (f"trim=start={seg['in']}:end={seg['out']},setpts=(PTS-STARTPTS)/{seg['speed']},"
+               f"fps={fps}")
+        run(["ffmpeg", "-y", "-i", str(src), "-vf", f"{pre},{vf}"] + enc)
+
+
+# ----------------------------------------------------------------- text ----
+
+def font(weight, size):
+    path = HERE / "assets" / "fonts" / f"NotoSansMyanmar-{weight}.ttf"
+    # RAQM does the complex-script shaping Burmese needs.
+    return ImageFont.truetype(str(path), size, layout_engine=ImageFont.Layout.RAQM)
+
+
+def text_size(draw, s, f):
+    l, t, r, b = draw.textbbox((0, 0), s, font=f)
+    return r - l, b - t, l, t
+
+
+def draw_centered(img, draw, y, s, f, fill=(255, 255, 255), stroke=0, shadow=True):
+    w, h, l, t = text_size(draw, s, f)
+    x = (img.width - w) / 2 - l
+    if shadow:
+        sh = Image.new("RGBA", img.size, (0, 0, 0, 0))
+        ImageDraw.Draw(sh).text((x + 4, y - t + 6), s, font=f, fill=(0, 0, 0, 170),
+                                stroke_width=stroke, stroke_fill=(0, 0, 0, 170))
+        img.alpha_composite(sh.filter(ImageFilter.GaussianBlur(6)))
+    draw.text((x, y - t), s, font=f, fill=fill, stroke_width=stroke, stroke_fill=(0, 0, 0))
+    return h
+
+
+def pill(img, cx, y, w, h, color, radius):
+    layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    ImageDraw.Draw(layer).rounded_rectangle(
+        (cx - w / 2, y, cx + w / 2, y + h), radius=radius, fill=color)
+    img.alpha_composite(layer)
+
+
+def render_text(spec, W, H, dst):
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    y = spec["y"]
+    style = spec["style"]
+
+    if style == "hook":
+        f = font(900, 96)
+        for line in spec["lines"]:
+            h = draw_centered(img, d, y, line, f, stroke=5)
+            y += max(h, 96) + 34
+
+    elif style == "step":
+        tf = font(900, 38)
+        tw, th, _, _ = text_size(d, spec["tag"], tf)
+        pill(img, W / 2, y, tw + 56, th + 30, ACCENT + (255,), 30)
+        draw_centered(img, d, y + 15, spec["tag"], tf, shadow=False)
+        y += th + 30 + 22
+        f = font(900, 64)
+        for line in spec["lines"]:
+            lw, lh, _, _ = text_size(d, line, f)
+            pill(img, W / 2, y - 14, lw + 70, lh + 40, (0, 0, 0, 150), 26)
+            draw_centered(img, d, y + 6, line, f, shadow=False)
+            y += lh + 60
+
+    elif style == "label":
+        f = font(700, 44)
+        for line in spec["lines"]:
+            lw, lh, _, _ = text_size(d, line, f)
+            pill(img, W / 2, y - 18, lw + 64, lh + 40, (0, 0, 0, 160), 30)
+            draw_centered(img, d, y + 2, line, f, shadow=False)
+            y += lh + 56
+
+    elif style == "cta":
+        f = font(900, 76)
+        widths = [text_size(d, s, f) for s in spec["lines"]]
+        box_w = max(w for w, _, _, _ in widths) + 110
+        box_h = sum(max(h, 76) + 40 for _, h, _, _ in widths) + 50
+        pill(img, W / 2, y - 30, box_w, box_h, ACCENT + (235,), 40)
+        y += 20
+        for line, (_, h, _, _) in zip(spec["lines"], widths):
+            draw_centered(img, d, y, line, f, shadow=False)
+            y += max(h, 76) + 40
+    else:
+        raise ValueError(f"unknown text style {style}")
+
+    img.save(dst)
+
+
+# ---------------------------------------------------------------- main -----
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("plan")
+    ap.add_argument("--clips", default=str(HERE / "assets" / "clips"))
+    ap.add_argument("--out", default=str(HERE / "out" / "demo.mp4"))
+    args = ap.parse_args()
+
+    plan = json.loads(Path(args.plan).read_text())
+    out = plan["output"]
+    W, H, fps = out["width"], out["height"], out["fps"]
+    clips_dir = Path(args.clips)
+    dst = Path(args.out)
+    dst.parent.mkdir(parents=True, exist_ok=True)
+
+    tmp = Path(tempfile.mkdtemp(prefix="render_"))
+    try:
+        seg_files, cuts, t = [], [], 0.0
+        for i, seg in enumerate(plan["segments"]):
+            f = tmp / f"seg{i:02d}.mp4"
+            print(f"segment {i}: {seg['role']:<8} {seg['clip']}  ({seg_duration(seg):.2f}s)")
+            render_segment(seg, out, clips_dir, f, tmp)
+            seg_files.append(f)
+            t += seg_duration(seg)
+            cuts.append(t)
+        total = t
+
+        listing = tmp / "list.txt"
+        listing.write_text("".join(f"file '{f}'\n" for f in seg_files))
+        joined = tmp / "joined.mp4"
+        run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(listing), "-c", "copy",
+             str(joined)])
+
+        # Whooshes on the cuts into the stencil and process sections.
+        roles = [s["role"] for s in plan["segments"]]
+        whooshes = [cuts[i - 1] for i in range(1, len(roles)) if roles[i] != roles[i - 1]
+                    and roles[i] in ("stencil", "process")]
+        m = plan.get("music", {})
+        wav = tmp / "music.wav"
+        music.render(wav, total, bpm=m.get("bpm", 120), drop_at=m.get("drop_at"),
+                     whooshes=whooshes)
+
+        inputs = ["-i", str(joined), "-i", str(wav)]
+        chains, last = [], "0:v"
+        for k, spec in enumerate(plan["texts"]):
+            png = tmp / f"text{k:02d}.png"
+            render_text(spec, W, H, png)
+            dur = spec["end"] - spec["start"]
+            inputs += ["-loop", "1", "-framerate", str(fps), "-t", f"{dur:.3f}", "-i", str(png)]
+            idx = k + 2
+            fo = max(0.0, dur - 0.2)
+            chains.append(
+                f"[{idx}:v]format=rgba,fade=t=in:st=0:d=0.2:alpha=1,"
+                f"fade=t=out:st={fo:.3f}:d=0.2:alpha=1,setpts=PTS+{spec['start']}/TB[t{k}]")
+            chains.append(f"[{last}][t{k}]overlay=0:0:eof_action=pass[v{k}]")
+            last = f"v{k}"
+        graph = ";".join(chains)
+
+        run(["ffmpeg", "-y"] + inputs + [
+            "-filter_complex", graph, "-map", f"[{last}]", "-map", "1:a",
+            "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
+            "-r", str(fps), "-c:a", "aac", "-b:a", "192k", "-t", f"{total:.3f}",
+            "-movflags", "+faststart", str(dst)])
+        print(f"done: {dst}  ({total:.1f}s)")
+    except subprocess.CalledProcessError as e:
+        print(e.stderr.decode(errors="replace")[-3000:])
+        raise
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,14 @@
+{
+  "id": "reaction_reveal",
+  "name": "Reaction Reveal",
+  "name_my": "Client ရဲ့ ပထမဆုံး Reaction",
+  "about_my": "Client မှန်ထဲ ပထမဆုံး ကြည့်တဲ့ အချိန်ကို အဓိကထား။ ခံစားချက် အပြည့်ဆုံး။ Client ရဲ့ ခွင့်ပြုချက် မဖြစ်မနေ လိုတယ်။",
+  "best_for": ["အကြီးစား piece", "ပထမဆုံး tattoo", "အမှတ်တရ tattoo"],
+  "slots": [
+    { "role": "hook",     "shot": "reveal",   "beats": 3,  "speed": "slow",   "zoom": "tight", "look": "accent", "text": "hook" },
+    { "role": "process",  "shot": "process",  "beats": 10, "speed": "fast",   "montage": true },
+    { "role": "reaction", "shot": "reaction", "beats": 6,  "speed": "real",   "zoom": "push",  "look": "accent", "drop": true },
+    { "role": "reveal",   "shot": "reveal",   "beats": 6,  "speed": "slowmo", "zoom": "push",  "look": "accent", "text": "label" },
+    { "role": "outro",    "shot": "reveal",   "beats": 4,  "freeze": true,    "zoom": "push",  "look": "accent", "text": "cta" }
+  ]
+}

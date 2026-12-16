@@ -30,6 +30,13 @@ GRADES = {
              "curves=all='0/0 0.25/0.14 0.75/0.82 1/1',vignette=angle=PI/3.6"),
     "dark_reveal": ("eq=contrast=1.15:brightness=-0.02:saturation=0.95,"
                     "curves=all='0/0 0.2/0.14 0.8/0.86 1/1',vignette=angle=PI/4"),
+    # Vintage: faded film, warm cast, lifted blacks.
+    "vintage": ("curves=preset=vintage,eq=saturation=0.85:contrast=0.97,"
+                "colorbalance=rm=0.04:bm=-0.04,vignette=angle=PI/4"),
+    "vintage_reveal": "curves=all='0/0.05 1/0.97',eq=saturation=0.95,colorbalance=rm=0.02:bm=-0.02",
+    # Soft & bright: airy, lifted shadows, gentle saturation (suits fine line work).
+    "soft": "eq=brightness=0.04:contrast=0.94:saturation=0.9,curves=all='0/0.06 0.5/0.56 1/1'",
+    "soft_reveal": "eq=brightness=0.03:contrast=0.98:saturation=0.97,curves=all='0/0.04 1/1'",
     # Cinematic style: moody black-and-white process, gentle teal/warm colour on the reveal.
     "mono": "hue=s=0,eq=contrast=1.15:brightness=-0.03,vignette=angle=PI/4.5",
     "cinematic": ("eq=contrast=1.06:saturation=0.95,"
@@ -41,37 +48,50 @@ def run(cmd):
     subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
 
 
+IMAGE_EXT = (".jpg", ".jpeg", ".png", ".webp")
+
+
+def is_still(seg):
+    return "freeze_at" in seg or str(seg.get("clip", "")).lower().endswith(IMAGE_EXT)
+
+
 def seg_duration(seg):
-    if "freeze_at" in seg:
+    if "split" in seg or is_still(seg):
         return seg["duration"]
     return (seg["out"] - seg["in"]) / seg["speed"]
 
 
 # ---------------------------------------------------------------- video ----
 
-def window(seg, src_w, src_h):
-    """9:16 window over the full source height, centred on cx and clamped to the frame."""
-    win_w = round(src_h * 9 / 16)
-    x = round(seg["cx"] * src_w - win_w / 2)
-    x = max(0, min(src_w - win_w, x))
-    rel_x = (seg["cx"] * src_w - x) / win_w
-    return win_w, x, rel_x
+def window(seg, src_w, src_h, W, H):
+    """Largest W:H window in the source, centred on (cx, cy) and clamped to the frame.
+    Returns the crop box and the subject's position inside it (for zooming)."""
+    a = W / H
+    cx, cy = seg.get("cx", 0.5), seg.get("cy", 0.5)
+    if src_w / src_h > a:
+        ch, cw = src_h, int(src_h * a) // 2 * 2
+        x, y = max(0, min(src_w - cw, round(cx * src_w - cw / 2))), 0
+    else:
+        cw, ch = src_w, int(src_w / a) // 2 * 2
+        x, y = 0, max(0, min(src_h - ch, round(cy * src_h - ch / 2)))
+    rel_x = (cx * src_w - x) / cw
+    rel_y = (cy * src_h - y) / ch
+    return cw, ch, x, y, rel_x, rel_y
 
 
 def video_filter(seg, out, src_w, src_h, n_frames):
     W, H, fps = out["width"], out["height"], out["fps"]
-    win_w, x, rel_x = window(seg, src_w, src_h)
+    cw, ch, x, y, rel_x, rel_y = window(seg, src_w, src_h, W, H)
     z0, z1 = seg.get("zoom", [1.0, 1.0])
-    parts = [f"crop={win_w}:{src_h}:{x}:0"]
+    parts = [f"crop={cw}:{ch}:{x}:{y}"]
     if abs(z0 - 1) < 1e-6 and abs(z1 - 1) < 1e-6:
         parts.append(f"scale={W}:{H}:flags=lanczos")
     else:
         # Upscale 2x before zoompan so its integer pan steps don't jitter.
         parts.append(f"scale={W * 2}:{H * 2}:flags=lanczos")
         z = f"{z0}+({z1}-{z0})*on/{max(1, n_frames - 1)}"
-        cy = seg.get("cy", 0.5)
         px = f"max(0,min(iw-iw/zoom,{rel_x:.4f}*iw-iw/zoom/2))"
-        py = f"max(0,min(ih-ih/zoom,{cy:.4f}*ih-ih/zoom/2))"
+        py = f"max(0,min(ih-ih/zoom,{rel_y:.4f}*ih-ih/zoom/2))"
         parts.append(f"zoompan=z='{z}':x='{px}':y='{py}':d=1:s={W}x{H}:fps={fps}")
     parts.append(GRADES[seg.get("grade", "punch")])
     if seg.get("grain"):
@@ -98,18 +118,36 @@ def probe_size(path):
 
 def render_segment(seg, out, clips_dir, dst, tmp):
     fps = out["fps"]
-    src = clips_dir / seg["clip"]
-    src_w, src_h = probe_size(src)
     dur = seg_duration(seg)
     n_frames = round(dur * fps)
-    vf = video_filter(seg, out, src_w, src_h, n_frames)
     enc = ["-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "16",
            "-r", str(fps), "-frames:v", str(n_frames), str(dst)]
 
-    if "freeze_at" in seg:
-        still = tmp / f"{dst.stem}.png"
-        run(["ffmpeg", "-y", "-ss", str(seg["freeze_at"]), "-i", str(src),
-             "-frames:v", "1", str(still)])
+    if "split" in seg:
+        # Top/bottom comparison (before/after, fresh/healed): render each half, then stack.
+        half = dict(out, height=out["height"] // 2)
+        halves = []
+        for k, part in enumerate(seg["split"]):
+            sub = {**{k2: v for k2, v in seg.items() if k2 not in ("split",)}, **part}
+            sub.setdefault("duration", dur)
+            if not is_still(sub):
+                sub["speed"] = (sub["out"] - sub["in"]) / dur
+            f = tmp / f"{dst.stem}_half{k}.mp4"
+            render_segment(sub, half, clips_dir, f, tmp)
+            halves.append(f)
+        run(["ffmpeg", "-y", "-i", str(halves[0]), "-i", str(halves[1]), "-filter_complex",
+             "[0:v][1:v]vstack=2,drawbox=x=0:y=ih/2-3:w=iw:h=6:color=white@0.9:t=fill"] + enc)
+        return
+
+    src = clips_dir / seg["clip"]
+    src_w, src_h = probe_size(src)
+    vf = video_filter(seg, out, src_w, src_h, n_frames)
+    if is_still(seg):
+        still = src
+        if "freeze_at" in seg:
+            still = tmp / f"{dst.stem}.png"
+            run(["ffmpeg", "-y", "-ss", str(seg["freeze_at"]), "-i", str(src),
+                 "-frames:v", "1", str(still)])
         run(["ffmpeg", "-y", "-loop", "1", "-framerate", str(fps), "-t", f"{dur + 0.5}",
              "-i", str(still), "-vf", vf] + enc)
     else:
@@ -161,7 +199,7 @@ def render_text(spec, W, H, dst):
         size = spec.get("size", 64)
         f = font(spec.get("weight", 700), size)
         for line in spec["lines"]:
-            h = draw_centered(img, d, y, line, f)
+            h = draw_centered(img, d, y, line, f, fill=tuple(spec.get("color", (255, 255, 255))))
             y += max(h, size) + int(size * 0.45)
 
     elif style == "glitch":
@@ -184,7 +222,7 @@ def render_text(spec, W, H, dst):
         for line in spec["lines"]:
             if line.isascii() and spec.get("tracking"):
                 line = (" " * spec["tracking"]).join(line)
-            h = draw_centered(img, d, y, line, f)
+            h = draw_centered(img, d, y, line, f, fill=tuple(spec.get("color", (255, 255, 255))))
             y += max(h, size) + int(size * 0.6)
 
     elif style == "hook":
@@ -251,7 +289,8 @@ def main():
         seg_files, cuts, t = [], [], 0.0
         for i, seg in enumerate(plan["segments"]):
             f = tmp / f"seg{i:02d}.mp4"
-            print(f"segment {i}: {seg['role']:<8} {seg['clip']}  ({seg_duration(seg):.2f}s)")
+            clip = seg.get('clip') or ' | '.join(p['clip'] for p in seg['split'])
+            print(f"segment {i}: {seg['role']:<8} {clip}  ({seg_duration(seg):.2f}s)")
             render_segment(seg, out, clips_dir, f, tmp)
             seg_files.append(f)
             t += seg_duration(seg)
@@ -295,7 +334,9 @@ def main():
         drop_at = m.get("drop_at")
         if drop_at is None and "reveal" in roles:
             drop_at = starts[roles.index("reveal")]
-        if m.get("style") == "trap":
+        if m.get("style") == "lofi":
+            music.render_lofi(wav, total, bpm=m.get("bpm", 84), drop_at=drop_at)
+        elif m.get("style") == "trap":
             music.render_trap(wav, total, bpm=m.get("bpm", 140), drop_at=drop_at)
         elif m.get("style") == "ambient":
             music.render_ambient(wav, total, bpm=m.get("bpm", 80), drop_at=drop_at)

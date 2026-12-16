@@ -1,0 +1,13 @@
+{
+  "id": "fresh_vs_healed",
+  "name": "Fresh vs Healed",
+  "name_my": "ထိုးပြီးချက်ချင်း vs အနာကျက်ပြီး",
+  "about_my": "ယုံကြည်မှု တည်ဆောက်တာ။ Session နေ့က ပုံနဲ့ အနာကျက်ပြီး ပုံ (သဘာဝအလင်း) ကို ယှဉ်ပြ။ လက်ရာ ခံမခံ သက်သေ။",
+  "best_for": ["client ပြန်လာပြတဲ့အခါ", "fine line / color"],
+  "slots": [
+    { "role": "fresh",   "shot": "reveal", "beats": 5, "speed": "slow",   "zoom": "push",  "look": "accent", "text": "fresh_tag" },
+    { "role": "healed",  "shot": "healed", "beats": 5, "speed": "slow",   "zoom": "push",  "look": "accent", "drop": true, "text": "healed_tag" },
+    { "role": "compare", "split": ["reveal", "healed"], "split_text": ["fresh", "healed"], "beats": 7, "look": "accent" },
+    { "role": "detail",  "shot": "healed", "beats": 5, "speed": "slow",   "zoom": "tight", "look": "accent", "text": "cta" }
+  ]
+}

@@ -22,3 +22,14 @@ Requires: ffmpeg, Python 3 with Pillow (built with libraqm, needed for Burmese t
 - Clips: 4 clips of one fine-line session from [Coverr](https://coverr.co) (free license, no
   attribution required). These are real footage, not Coverr's AI-generated clips.
 - Font: Noto Sans Myanmar (SIL Open Font License), from Google Fonts.
+
+## Template × style library
+Templates (story structure) and styles (look, pacing, music) live in `library/` and combine freely:
+7 templates × 5 styles. `compose.py` turns a template + style + project (the shots tagged in the
+footage) into an edit plan for `render.py`. See `docs/template-library.md`.
+
+```bash
+python3 compose.py --list
+python3 compose.py --project projects/demo_session.json --check
+python3 compose.py --project projects/demo_session.json -t process_reveal -s vintage --render out/x.mp4
+```

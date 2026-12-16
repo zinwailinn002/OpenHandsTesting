@@ -341,3 +341,81 @@ def render_trap(path, duration, bpm=140, drop_at=None, seed=5):
         w.setsampwidth(2)
         w.setframerate(SR)
         w.writeframes(pcm.tobytes())
+
+
+def keys_chord(freqs, dur):
+    """Warm electric-piano-ish chord: sines with a little tremolo and a soft decay."""
+    t = _t(dur)
+    out = np.zeros_like(t)
+    for f in freqs:
+        out += np.sin(2 * np.pi * f * t) + 0.25 * np.sin(2 * np.pi * 2 * f * t) * np.exp(-t / 0.3)
+    trem = 1 + 0.12 * np.sin(2 * np.pi * 4.5 * t)
+    att = np.minimum(1, t / 0.01)
+    return out * trem * att * np.exp(-t / (dur * 0.8)) / len(freqs)
+
+
+def render_lofi(path, duration, bpm=84, drop_at=None, seed=3):
+    """Lo-fi hip hop bed: swung, dusty drums, jazzy keys, vinyl crackle, everything lowpassed."""
+    rng = np.random.default_rng(seed)
+    beat = 60 / bpm
+    swing = beat * 0.08
+    n = int(duration * SR) + SR
+    drums = np.zeros(n)
+    keys = np.zeros(n)
+    bass = np.zeros(n)
+    drop_at = drop_at if drop_at is not None else duration * 0.6
+
+    # Dm9 - G13 - Cmaj9 - A7(b9)-ish, voiced softly
+    chords = [[146.83, 174.61, 220.0, 261.63, 329.63],
+              [196.0, 246.94, 293.66, 349.23, 329.63],
+              [130.81, 164.81, 196.0, 246.94, 293.66],
+              [110.0, 138.59, 196.0, 233.08, 277.18]]
+    roots = [73.42, 98.0, 65.41, 55.0]
+
+    n_beats = int(duration / beat) + 1
+    for b in range(n_beats):
+        at = b * beat
+        pos = b % 4
+        if at < beat * 2:
+            continue
+        if pos in (0, 2) or (pos == 1 and b % 8 == 5):
+            add(drums, kick() * 0.7, at + (0 if pos != 1 else beat / 2 + swing))
+        if pos in (1, 3):
+            add(drums, clap(rng) * 0.8, at)
+        for s in range(2):
+            add(drums, hat(rng) * (0.7 if s else 1.0), at + s * (beat / 2 + swing))
+
+    bar = beat * 4
+    for k in range(int(duration / bar) + 1):
+        at = k * bar
+        idx = k % 4
+        add(keys, keys_chord(chords[idx], bar * 0.95), at)
+        add(keys, keys_chord(chords[idx][1:], beat * 1.2) * 0.5, at + beat * 2.5 + swing)
+        add(bass, saw(roots[idx], beat * 1.8, 4) * _env(beat * 1.8, 0.6), at)
+        add(bass, saw(roots[idx], beat * 1.2, 4) * _env(beat * 1.2, 0.4), at + beat * 2.5 + swing)
+
+    # vinyl crackle + a soft tape-stop-ish dip just before the reveal
+    crackle = np.zeros(n)
+    pops = rng.random(n) < 0.0009
+    crackle[pops] = rng.standard_normal(pops.sum()) * 0.5
+    crackle += rng.standard_normal(n) * 0.004
+    th = _t(1.8)
+    hit = np.sin(2 * np.pi * (50 + 15 * np.exp(-th / 0.1)) * th) * np.exp(-th / 0.6)
+    fx = np.zeros(n)
+    add(fx, hit * 0.5, drop_at)
+
+    mix = _lowpass(drums, 4) * 0.9 + _lowpass(keys, 10) * 0.5 + _lowpass(bass, 20) * 0.35
+    mix = mix + crackle + fx
+    mix = mix[: int(duration * SR)]
+    fi, fo = int(0.5 * SR), int(1.5 * SR)
+    mix[:fi] *= np.linspace(0, 1, fi)
+    mix[-fo:] *= np.linspace(1, 0, fo)
+    mix /= np.max(np.abs(mix)) + 1e-9
+    mix *= 0.85
+    right = np.roll(mix, int(0.01 * SR)) * 0.5 + mix * 0.5
+    pcm = (np.stack([mix, right], axis=1) * 32767).astype(np.int16)
+    with wave.open(str(path), "wb") as w:
+        w.setnchannels(2)
+        w.setsampwidth(2)
+        w.setframerate(SR)
+        w.writeframes(pcm.tobytes())

@@ -1,0 +1,12 @@
+{
+  "id": "flash_drop",
+  "name": "Flash Sheet Drop",
+  "name_my": "Flash design အသစ် ကြေညာ",
+  "about_my": "Booking ရဖို့။ Flash sheet တစ်ခုလုံး → design တစ်ခုချင်း close-up → booking နည်းနဲ့ အဆုံးသတ်။ Tattoo ထိုးနေတဲ့ clip မလိုဘူး။",
+  "best_for": ["လစဉ် flash", "promotion", "booking ဖွင့်တဲ့အခါ"],
+  "slots": [
+    { "role": "hook",   "shot": "flash_sheet",  "beats": 5,  "speed": "real", "zoom": "push",  "look": "accent", "text": "hook" },
+    { "role": "detail", "shot": "flash_detail", "beats": 12, "speed": "real", "montage": true, "zoom": "push", "look": "accent" },
+    { "role": "outro",  "shot": "flash_sheet",  "beats": 6,  "speed": "real", "zoom": "pull",  "look": "accent", "drop": true, "text": "cta" }
+  ]
+}

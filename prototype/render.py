@@ -25,6 +25,11 @@ GRADES = {
     # Punchier look for process shots; keep the reveal close to true ink colour.
     "punch": "eq=contrast=1.08:saturation=1.10:brightness=0.01,vignette=angle=PI/5",
     "light": "eq=contrast=1.03:saturation=1.03",
+    # Dark / edgy style: crushed blacks, low saturation, heavy vignette.
+    "dark": ("eq=contrast=1.28:brightness=-0.05:saturation=0.7,"
+             "curves=all='0/0 0.25/0.14 0.75/0.82 1/1',vignette=angle=PI/3.6"),
+    "dark_reveal": ("eq=contrast=1.15:brightness=-0.02:saturation=0.95,"
+                    "curves=all='0/0 0.2/0.14 0.8/0.86 1/1',vignette=angle=PI/4"),
     # Cinematic style: moody black-and-white process, gentle teal/warm colour on the reveal.
     "mono": "hue=s=0,eq=contrast=1.15:brightness=-0.03,vignette=angle=PI/4.5",
     "cinematic": ("eq=contrast=1.06:saturation=0.95,"
@@ -71,6 +76,11 @@ def video_filter(seg, out, src_w, src_h, n_frames):
     parts.append(GRADES[seg.get("grade", "punch")])
     if seg.get("grain"):
         parts.append(f"noise=alls={seg['grain']}:allf=t")
+    if seg.get("glitch"):
+        # RGB split + noise burst on the first few frames: a glitchy cut-in.
+        g = 0.2 if seg["glitch"] is True else float(seg["glitch"])
+        parts.append(f"rgbashift=rh=-28:bh=28:gv=6:enable='lt(t,{g})'")
+        parts.append(f"noise=alls=40:allf=t:enable='lt(t,{g})'")
     if seg.get("flash"):
         parts.append("fade=t=in:st=0:d=0.3:color=white")
     parts.append("format=yuv420p")
@@ -153,6 +163,18 @@ def render_text(spec, W, H, dst):
         for line in spec["lines"]:
             h = draw_centered(img, d, y, line, f)
             y += max(h, size) + int(size * 0.45)
+
+    elif style == "glitch":
+        # Bold text with offset red/cyan copies behind it.
+        size = spec.get("size", 110)
+        f = font(900, size)
+        for line in spec["lines"]:
+            w, h, l, t = text_size(d, line, f)
+            x = (W - w) / 2 - l
+            for dx, col in ((-7, (255, 40, 70, 220)), (7, (0, 230, 255, 220))):
+                d.text((x + dx, y - t), line, font=f, fill=col)
+            d.text((x, y - t), line, font=f, fill=(255, 255, 255))
+            y += max(h, size) + int(size * 0.3)
 
     elif style == "elegant":
         # Thin, small, widely tracked. Tracking is only applied to Latin text:
@@ -273,7 +295,9 @@ def main():
         drop_at = m.get("drop_at")
         if drop_at is None and "reveal" in roles:
             drop_at = starts[roles.index("reveal")]
-        if m.get("style") == "ambient":
+        if m.get("style") == "trap":
+            music.render_trap(wav, total, bpm=m.get("bpm", 140), drop_at=drop_at)
+        elif m.get("style") == "ambient":
             music.render_ambient(wav, total, bpm=m.get("bpm", 80), drop_at=drop_at)
         else:
             # Whooshes on the cuts into the stencil and process sections.

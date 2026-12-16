@@ -15,7 +15,8 @@ for w in 400 700 900; do
 done
 
 for n in tattoo-artist-working-on-back-tattoo-7622 tattoo-artist-hard-at-work-8032 \
-         tattoo-artist-working-5090 tattoo-artist-working-in-a-studio-8818; do
+         tattoo-artist-working-5090 tattoo-artist-working-in-a-studio-8818 \
+         woman-getting-a-back-tattoo-4729 woman-on-a-chair-in-a-tattoo-studio-9863; do
   [ -f "$DIR/clips/$n.mp4" ] || curl -sSf -A "$UA" -o "$DIR/clips/$n.mp4" "https://cdn.coverr.co/videos/coverr-$n/1080p.mp4"
 done
 echo "assets ready in $DIR"

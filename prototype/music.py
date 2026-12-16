@@ -258,3 +258,86 @@ def render_ambient(path, duration, bpm=80, drop_at=None, seed=11):
         w.setsampwidth(2)
         w.setframerate(SR)
         w.writeframes(pcm.tobytes())
+
+
+def eight08(freq, dur, glide_from=None):
+    """Long, slightly saturated 808 bass note, optionally gliding in from another pitch."""
+    t = _t(dur)
+    f = np.full_like(t, freq)
+    if glide_from:
+        f = freq + (glide_from - freq) * np.exp(-t / 0.06)
+    phase = 2 * np.pi * np.cumsum(f) / SR
+    tone = np.tanh(2.2 * np.sin(phase))
+    att = np.minimum(1, t / 0.004)
+    return tone * att * np.exp(-t / (dur * 0.7))
+
+
+def render_trap(path, duration, bpm=140, drop_at=None, seed=5):
+    """Dark half-time beat: 808s, rolling hats, a snare on 3. A short filtered intro,
+    a stop right before the reveal ("wait for it"), then the full beat drops."""
+    rng = np.random.default_rng(seed)
+    beat = 60 / bpm
+    n = int(duration * SR) + SR
+    drums = np.zeros(n)
+    bass = np.zeros(n)
+    pads = np.zeros(n)
+    fx = np.zeros(n)
+    drop_at = drop_at if drop_at is not None else duration * 0.6
+    intro_end = beat * 4
+    gap_start = drop_at - beat  # one beat of silence before the drop
+
+    roots = [55.0, 43.65, 49.0, 41.2]  # A1 F1 G1 E1
+    dark = [[220.0, 261.63, 329.63], [174.61, 220.0, 261.63],
+            [196.0, 246.94, 293.66], [164.81, 207.65, 246.94]]
+
+    n_beats = int(duration / beat) + 1
+    for b in range(n_beats):
+        at = b * beat
+        pos = b % 4
+        bar_i = (b // 4) % 4
+        in_gap = gap_start <= at < drop_at
+        if at < intro_end or in_gap:
+            if not in_gap:
+                add(drums, hat(rng) * 0.6, at)
+            continue
+        # kick on 1 and the "and" of 2, snare (clap) on 3
+        if pos == 0:
+            add(drums, kick(), at)
+            note = eight08(roots[bar_i], beat * 3.5,
+                           glide_from=roots[bar_i] * 1.5 if bar_i == 2 else None)
+            add(bass, note, at)
+        if pos == 1:
+            add(drums, kick() * 0.8, at + beat / 2)
+        if pos == 2:
+            add(drums, clap(rng) * 1.3, at)
+        # hats: 8ths, with a 16th/32nd roll at the end of every other bar
+        if pos == 3 and (b // 4) % 2 == 1:
+            for s in range(6):
+                add(drums, hat(rng) * 0.8, at + s * beat / 6)
+        else:
+            for s in range(2):
+                add(drums, hat(rng), at + s * beat / 2)
+
+    n_bars = int(duration / (beat * 4)) + 1
+    for k in range(n_bars):
+        add(pads, pad_chord(dark[k % 4], beat * 4 + 0.3), k * beat * 4)
+
+    # riser up to the gap, then an impact on the drop
+    add(fx, riser(rng, beat * 3) * 0.8, gap_start - beat * 3)
+    add(fx, impact(rng), drop_at)
+
+    pads = _lowpass(pads, 14) * 0.16
+    bass = bass * 0.55
+    mix = (drums + bass + pads + fx)[: int(duration * SR)]
+    fade = int(1.2 * SR)
+    mix[-fade:] *= np.linspace(1, 0, fade)
+    mix = np.tanh(mix * 1.2)  # glue / soft clip
+    mix /= np.max(np.abs(mix)) + 1e-9
+    mix *= 0.89
+    right = np.roll(mix, int(0.008 * SR)) * 0.5 + mix * 0.5
+    pcm = (np.stack([mix, right], axis=1) * 32767).astype(np.int16)
+    with wave.open(str(path), "wb") as w:
+        w.setnchannels(2)
+        w.setsampwidth(2)
+        w.setframerate(SR)
+        w.writeframes(pcm.tobytes())

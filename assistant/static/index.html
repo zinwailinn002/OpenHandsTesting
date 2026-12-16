@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Assistant</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="layout">
+    <!-- Left: conversations -->
+    <aside class="sidebar" id="sidebar">
+      <button class="new-chat" id="new-chat">＋ Chat အသစ်</button>
+      <ul class="conversations" id="conversations"></ul>
+    </aside>
+
+    <!-- Center: chat -->
+    <main class="chat">
+      <header class="topbar">
+        <button class="icon-btn mobile-only" id="toggle-sidebar" title="Chats">☰</button>
+        <div class="brand">🤖 Personal Assistant</div>
+        <span class="model" id="model"></span>
+        <div class="spacer"></div>
+        <button class="google-btn" id="google-btn">Google ချိတ်ရန်</button>
+        <button class="icon-btn" id="toggle-panel" title="Dashboard">📊</button>
+      </header>
+
+      <div class="messages" id="messages">
+        <div class="welcome" id="welcome">
+          <h2>မင်္ဂလာပါ 👋</h2>
+          <p>ဘာကူညီပေးရမလဲ? ဥပမာ —</p>
+          <div class="suggestions">
+            <button>မနက်ဖြန် ၉ နာရီ ဆရာဝန်ဆီသွားဖို့ todo ထည့်ပေး</button>
+            <button>ဒီနေ့ ထမင်းဖိုး ၅၀၀၀ ကျတယ်</button>
+            <button>ဒီလ ငွေဘယ်လောက် သုံးပြီးပြီလဲ</button>
+            <button>ဒီနေ့ ဒေါ်လာဈေး ဘယ်လောက်လဲ ရှာပေး</button>
+            <button>မဖတ်ရသေးတဲ့ email တွေ အကျဉ်းချုပ်ပေး</button>
+          </div>
+        </div>
+      </div>
+
+      <form class="composer" id="composer">
+        <textarea id="input" rows="1" placeholder="စာရိုက်ပါ... (Enter ပို့၊ Shift+Enter လိုင်းအသစ်)"></textarea>
+        <button type="submit" id="send">ပို့မယ်</button>
+      </form>
+    </main>
+
+    <!-- Right: dashboard -->
+    <aside class="panel" id="panel">
+      <div class="tabs">
+        <button class="tab active" data-tab="todos">✅ Todo</button>
+        <button class="tab" data-tab="finance">💰 ငွေစာရင်း</button>
+        <button class="tab" data-tab="notes">📝 မှတ်စု</button>
+        <button class="close-panel" id="close-panel" title="ပိတ်">✕</button>
+      </div>
+      <div class="tab-body" id="tab-body"></div>
+    </aside>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

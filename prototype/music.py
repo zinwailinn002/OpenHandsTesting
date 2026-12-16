@@ -174,3 +174,87 @@ def render(path, duration, bpm=120, drop_at=None, whooshes=(), seed=7):
         w.setsampwidth(2)
         w.setframerate(SR)
         w.writeframes(pcm.tobytes())
+
+
+def pluck(freq, dur=1.2):
+    """Soft, piano-ish pluck: a few decaying harmonics."""
+    t = _t(dur)
+    out = (np.sin(2 * np.pi * freq * t)
+           + 0.35 * np.sin(2 * np.pi * 2 * freq * t) * np.exp(-t / 0.15)
+           + 0.15 * np.sin(2 * np.pi * 3 * freq * t) * np.exp(-t / 0.08))
+    att = np.minimum(1, t / 0.005)
+    return out * att * np.exp(-t / 0.45)
+
+
+def _echo(x, delay, feedback, taps=4):
+    out = x.copy()
+    d = int(delay * SR)
+    g = feedback
+    for k in range(1, taps + 1):
+        out[d * k:] += x[: len(x) - d * k] * g
+        g *= feedback
+    return out
+
+
+def render_ambient(path, duration, bpm=80, drop_at=None, seed=11):
+    """Calm, cinematic bed: slow pads, sparse echoing plucks, a soft swell and
+    a low hit on the reveal, then everything opens up and fades out."""
+    rng = np.random.default_rng(seed)
+    beat = 60 / bpm
+    bar = beat * 4
+    n = int(duration * SR) + SR
+    pads = np.zeros(n)
+    plucks = np.zeros(n)
+    fx = np.zeros(n)
+    drop_at = drop_at if drop_at is not None else duration * 0.65
+
+    chords = [
+        [220.0, 261.63, 329.63],   # Am
+        [174.61, 220.0, 261.63],   # F
+        [196.0, 261.63, 329.63],   # C
+        [196.0, 246.94, 293.66],   # G
+    ]
+    roots = [110.0, 87.31, 130.81, 98.0]
+
+    n_bars = int(duration / bar) + 1
+    for k in range(n_bars):
+        at = k * bar
+        idx = k % 4
+        bright = 1.0 if at >= drop_at else 0.6
+        add(pads, pad_chord(chords[idx] + [roots[idx]], bar + 0.6) * bright, at)
+        # sparse arpeggio, one octave up; denser after the reveal
+        notes = [c * 2 for c in chords[idx]]
+        pattern = [0, 2, 1, 2] if at >= drop_at else [0, None, 2, None]
+        for b, p in enumerate(pattern):
+            if p is not None and at + b * beat > beat * 2:
+                add(plucks, pluck(notes[p]) * 0.5, at + b * beat)
+
+    # swell into the reveal, then a soft low hit
+    sw = bar
+    t = _t(sw)
+    swell = rng.standard_normal(len(t))
+    swell = _lowpass(swell, 30) * (t / sw) ** 3 * 0.9
+    add(fx, swell, drop_at - sw)
+    th = _t(2.5)
+    hit = np.sin(2 * np.pi * (42 + 20 * np.exp(-th / 0.15)) * th) * np.exp(-th / 0.9)
+    add(fx, hit * 0.8, drop_at)
+
+    pads = _lowpass(pads, 8) * 0.35
+    plucks = _echo(plucks, beat * 0.75, 0.38) * 0.5
+    mix = (pads + plucks + fx)[: int(duration * SR)]
+
+    fade_in = int(0.8 * SR)
+    mix[:fade_in] *= np.linspace(0, 1, fade_in)
+    fade = int(2.0 * SR)
+    mix[-fade:] *= np.linspace(1, 0, fade)
+    mix /= np.max(np.abs(mix)) + 1e-9
+    mix *= 0.85
+
+    left = mix
+    right = np.roll(mix, int(0.017 * SR)) * 0.7 + mix * 0.3
+    pcm = (np.stack([left, right], axis=1) * 32767).astype(np.int16)
+    with wave.open(str(path), "wb") as w:
+        w.setnchannels(2)
+        w.setsampwidth(2)
+        w.setframerate(SR)
+        w.writeframes(pcm.tobytes())

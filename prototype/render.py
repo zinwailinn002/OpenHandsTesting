@@ -25,6 +25,10 @@ GRADES = {
     # Punchier look for process shots; keep the reveal close to true ink colour.
     "punch": "eq=contrast=1.08:saturation=1.10:brightness=0.01,vignette=angle=PI/5",
     "light": "eq=contrast=1.03:saturation=1.03",
+    # Cinematic style: moody black-and-white process, gentle teal/warm colour on the reveal.
+    "mono": "hue=s=0,eq=contrast=1.15:brightness=-0.03,vignette=angle=PI/4.5",
+    "cinematic": ("eq=contrast=1.06:saturation=0.95,"
+                  "colorbalance=rs=-0.03:bs=0.03:rh=0.03:bh=-0.03,vignette=angle=PI/4.5"),
 }
 
 
@@ -65,6 +69,8 @@ def video_filter(seg, out, src_w, src_h, n_frames):
         py = f"max(0,min(ih-ih/zoom,{cy:.4f}*ih-ih/zoom/2))"
         parts.append(f"zoompan=z='{z}':x='{px}':y='{py}':d=1:s={W}x{H}:fps={fps}")
     parts.append(GRADES[seg.get("grade", "punch")])
+    if seg.get("grain"):
+        parts.append(f"noise=alls={seg['grain']}:allf=t")
     if seg.get("flash"):
         parts.append("fade=t=in:st=0:d=0.3:color=white")
     parts.append("format=yuv420p")
@@ -148,6 +154,17 @@ def render_text(spec, W, H, dst):
             h = draw_centered(img, d, y, line, f)
             y += max(h, size) + int(size * 0.45)
 
+    elif style == "elegant":
+        # Thin, small, widely tracked. Tracking is only applied to Latin text:
+        # spacing Burmese character by character would break its shaping.
+        size = spec.get("size", 44)
+        f = font(spec.get("weight", 400), size)
+        for line in spec["lines"]:
+            if line.isascii() and spec.get("tracking"):
+                line = (" " * spec["tracking"]).join(line)
+            h = draw_centered(img, d, y, line, f)
+            y += max(h, size) + int(size * 0.6)
+
     elif style == "hook":
         f = font(900, 96)
         for line in spec["lines"]:
@@ -219,20 +236,50 @@ def main():
             cuts.append(t)
         total = t
 
-        listing = tmp / "list.txt"
-        listing.write_text("".join(f"file '{f}'\n" for f in seg_files))
         joined = tmp / "joined.mp4"
-        run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(listing), "-c", "copy",
-             str(joined)])
-
-        # Whooshes on the cuts into the stencil and process sections.
+        trans = plan.get("transition")
+        starts = [c - seg_duration(sg) for c, sg in zip(cuts, plan["segments"])]
+        if trans:
+            # Crossfade every cut; each one shortens the timeline by its duration.
+            d = trans.get("duration", 0.5)
+            inputs_x, chains_x, last_x, offset = [], [], "0:v", 0.0
+            starts = [0.0]
+            for i, f in enumerate(seg_files):
+                inputs_x += ["-i", str(f)]
+                if i == 0:
+                    offset = seg_duration(plan["segments"][0])
+                    continue
+                offset -= d
+                starts.append(offset)
+                chains_x.append(f"[{last_x}][{i}:v]xfade=transition={trans.get('type', 'fade')}:"
+                                f"duration={d}:offset={offset:.3f}[x{i}]")
+                last_x = f"x{i}"
+                offset += seg_duration(plan["segments"][i])
+            total = offset
+            run(["ffmpeg", "-y"] + inputs_x + ["-filter_complex", ";".join(chains_x),
+                 "-map", f"[{last_x}]", "-an", "-c:v", "libx264", "-preset", "veryfast",
+                 "-crf", "16", "-pix_fmt", "yuv420p", str(joined)])
+        else:
+            listing = tmp / "list.txt"
+            listing.write_text("".join(f"file '{f}'\n" for f in seg_files))
+            run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(listing), "-c", "copy",
+                 str(joined)])
         roles = [s["role"] for s in plan["segments"]]
-        whooshes = [cuts[i - 1] for i in range(1, len(roles)) if roles[i] != roles[i - 1]
-                    and roles[i] in ("stencil", "process")]
+        print("timeline:", ", ".join(f"{r}@{t:.2f}" for r, t in zip(roles, starts)),
+              f"| total {total:.2f}s")
+
         m = plan.get("music", {})
         wav = tmp / "music.wav"
-        music.render(wav, total, bpm=m.get("bpm", 120), drop_at=m.get("drop_at"),
-                     whooshes=whooshes)
+        drop_at = m.get("drop_at")
+        if drop_at is None and "reveal" in roles:
+            drop_at = starts[roles.index("reveal")]
+        if m.get("style") == "ambient":
+            music.render_ambient(wav, total, bpm=m.get("bpm", 80), drop_at=drop_at)
+        else:
+            # Whooshes on the cuts into the stencil and process sections.
+            whooshes = [starts[i] for i in range(1, len(roles)) if roles[i] != roles[i - 1]
+                        and roles[i] in ("stencil", "process")]
+            music.render(wav, total, bpm=m.get("bpm", 120), drop_at=drop_at, whooshes=whooshes)
 
         inputs = ["-i", str(joined), "-i", str(wav)]
         chains, last = [], "0:v"
@@ -248,6 +295,10 @@ def main():
                 f"fade=t=out:st={fo:.3f}:d=0.2:alpha=1,setpts=PTS+{spec['start']}/TB[t{k}]")
             chains.append(f"[{last}][t{k}]overlay=0:0:eof_action=pass[v{k}]")
             last = f"v{k}"
+        fade_out = plan.get("fade_out", 0)
+        if fade_out:
+            chains.append(f"[{last}]fade=t=out:st={total - fade_out:.3f}:d={fade_out}[vend]")
+            last = "vend"
         graph = ";".join(chains)
 
         run(["ffmpeg", "-y"] + inputs + [

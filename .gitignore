@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+assistant/.env
+assistant/data/
+assistant/google_client_secret.json

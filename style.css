@@ -1,0 +1,178 @@
+/* ===== အခြေခံ ===== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Padauk", "Myanmar Text", "Noto Sans Myanmar", system-ui, sans-serif;
+  background: linear-gradient(135deg, #6a8dff, #a66bff);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 16px;
+  color: #222;
+}
+
+.app {
+  width: 100%;
+  max-width: 480px;
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+h1 {
+  margin: 0 0 20px;
+  font-size: 1.6rem;
+  text-align: center;
+}
+
+/* ===== Form ===== */
+.todo-form {
+  display: flex;
+  gap: 8px;
+}
+
+.todo-form input {
+  flex: 1;
+  padding: 12px;
+  font-size: 1rem;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  outline: none;
+}
+
+.todo-form input:focus {
+  border-color: #6a8dff;
+}
+
+.todo-form button {
+  padding: 0 18px;
+  font-size: 1rem;
+  border: none;
+  border-radius: 8px;
+  background: #6a8dff;
+  color: #fff;
+  cursor: pointer;
+}
+
+.todo-form button:hover {
+  background: #4f74f0;
+}
+
+/* ===== Filter ခလုတ်များ ===== */
+.filters {
+  display: flex;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.filter {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #f7f7f7;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.filter.active {
+  background: #6a8dff;
+  border-color: #6a8dff;
+  color: #fff;
+}
+
+/* ===== Task စာရင်း ===== */
+.todo-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 4px;
+  border-bottom: 1px solid #eee;
+}
+
+.todo-item input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+}
+
+.todo-item .text {
+  flex: 1;
+  word-break: break-word;
+  cursor: text;
+}
+
+.todo-item.done .text {
+  text-decoration: line-through;
+  color: #aaa;
+}
+
+.todo-item .edit-input {
+  flex: 1;
+  padding: 6px;
+  font-size: 1rem;
+  border: 2px solid #6a8dff;
+  border-radius: 6px;
+}
+
+.delete-button {
+  border: none;
+  background: none;
+  font-size: 1.1rem;
+  cursor: pointer;
+  opacity: 0.4;
+}
+
+.delete-button:hover {
+  opacity: 1;
+}
+
+/* ===== အောက်ခြေ ===== */
+.empty {
+  text-align: center;
+  color: #999;
+  margin: 24px 0;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.link-button {
+  border: none;
+  background: none;
+  color: #d9534f;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.link-button:hover {
+  text-decoration: underline;
+}
+
+.hint {
+  margin: 16px 0 0;
+  font-size: 0.8rem;
+  color: #999;
+  text-align: center;
+}
+
+.hidden {
+  display: none;
+}

@@ -125,60 +125,35 @@
     {
       "start": 0.1,
       "end": 2.0,
-      "style": "hook",
-      "y": 430,
+      "style": "clean",
+      "size": 76,
+      "weight": 900,
+      "y": 420,
       "lines": [
         "ဒီ tattoo ဘယ်လို",
         "ဖြစ်လာလဲ?"
       ]
     },
     {
-      "start": 2.0,
-      "end": 4.5,
-      "style": "step",
-      "y": 330,
-      "tag": "STEP 1",
+      "start": 13.0,
+      "end": 16.8,
+      "style": "clean",
+      "size": 50,
+      "weight": 700,
+      "y": 1470,
       "lines": [
-        "Stencil ကပ်ပြီ"
-      ]
-    },
-    {
-      "start": 4.5,
-      "end": 12.5,
-      "style": "step",
-      "y": 330,
-      "tag": "STEP 2 · 4x",
-      "lines": [
-        "Linework ဆွဲနေပြီ"
-      ]
-    },
-    {
-      "start": 12.5,
-      "end": 17.0,
-      "style": "step",
-      "y": 330,
-      "tag": "STEP 3",
-      "lines": [
-        "Wipe & Reveal"
-      ]
-    },
-    {
-      "start": 13.5,
-      "end": 20.0,
-      "style": "label",
-      "y": 1500,
-      "lines": [
-        "Fine line floral · Back · Fresh"
+        "Fine line floral · Fresh"
       ]
     },
     {
       "start": 17.0,
       "end": 20.0,
-      "style": "cta",
-      "y": 300,
+      "style": "clean",
+      "size": 50,
+      "weight": 700,
+      "y": 1470,
       "lines": [
-        "Booking ယူချင်ရင်",
-        "Bio link ကို နှိပ်ပါ"
+        "Booking · Link in bio"
       ]
     }
   ]

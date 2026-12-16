@@ -140,7 +140,15 @@ def render_text(spec, W, H, dst):
     y = spec["y"]
     style = spec["style"]
 
-    if style == "hook":
+    if style == "clean":
+        # Minimal: plain white text with a soft shadow, no boxes.
+        size = spec.get("size", 64)
+        f = font(spec.get("weight", 700), size)
+        for line in spec["lines"]:
+            h = draw_centered(img, d, y, line, f)
+            y += max(h, size) + int(size * 0.45)
+
+    elif style == "hook":
         f = font(900, 96)
         for line in spec["lines"]:
             h = draw_centered(img, d, y, line, f, stroke=5)

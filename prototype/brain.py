@@ -98,23 +98,38 @@ TASKS
 1. Tag shots. For every useful continuous stretch of footage, give one shot:
    role, clip (exact file name), in, out (seconds, clip time),
    cx, cy = centre of the tattoo/needle action in the frame, 0..1 (x from left, y from top),
-   zoom = extra zoom (1.0-1.6) only if the background is cluttered or the subject is small,
-   quality 1-5 (sharpness, steadiness, how good it looks).
-   For the single best "reveal" shot also give best_frame (cleanest moment, clip time) and
-   hook_cx/hook_cy (where to centre a tight close-up for the opening hook).
+   zoom, quality 1-5 (sharpness, steadiness, how good it looks).
+   THE CROP: the Reel shows only a vertical 9:16 window of each 16:9 clip. At zoom 1.0 that
+   window is the full height and about 32% of the width, centred on cx. At zoom 1.3 it is
+   77% of the height and 24% of the width; at 1.5, 67% and 21%. Imagine that window. If a
+   phone, cup, bottle, paper towel roll, other person, window glare or messy table would be
+   inside it, move cx/cy and raise zoom (up to 1.6) until it is out, keeping the tattoo in.
+   Use zoom 1.0 when the window is already clean.
+   Wide shots of the artist and studio are welcome as "process" shots: they give variety
+   between close-ups. Tag every clip that has usable footage.
+   For the single best "reveal" shot also give:
+   - best_frame: the cleanest moment to freeze on, clip time. Look at every frame of that
+     shot and choose one where NO glove, hand, tissue, needle or machine is inside the crop
+     window and the tattoo is sharp. If every frame has one, choose the one where it is
+     smallest and furthest from the tattoo.
+   - hook_cx/hook_cy: where to centre a tight close-up for the opening hook (the most
+     striking detail of the design).
    Skip shaky, blurry or blocked parts (e.g. the artist's hand or head covering the tattoo).
    Only use a role when it truly matches; not every session has every role.
 2. Pick the template the footage can actually make (all its needed roles tagged) and the
-   style that suits this tattoo best.
+   style that suits this tattoo best{avoid}.
 3. Write on-screen captions. Rules: very short, casual Burmese (English words like "tattoo",
    "fine line", "booking" are fine), at most 2 lines each, at most ~18 characters per line,
    no emoji, no arrows or special symbols. Exactly three keys:
-   hook (opening question/tease), label (what it is, e.g. style + "Fresh"), cta (booking).
+   hook: a question or tease that makes people keep watching to see the result (not a
+         description), label: what it is (style/subject + "Fresh"), cta: booking.
+   Write the captions in the voice of the style you picked.
 
 Reply with JSON only, in this shape:
 {{"clips": {{"<file>": "<one-line description>"}},
   "shots": [{{"role": "...", "clip": "...", "in": 0.0, "out": 0.0, "cx": 0.5, "cy": 0.5,
-             "zoom": 1.0, "quality": 4, "why": "..."}}],
+             "zoom": 1.0, "quality": 4, "why": "...",
+             "best_frame": 0.0, "hook_cx": 0.5, "hook_cy": 0.5}}],
   "template": "<id>", "style": "<id>", "why": "<one sentence>",
   "texts": {{"hook": ["..."], "label": ["..."], "cta": ["..."]}}}}"""
 
@@ -184,6 +199,8 @@ def main():
     ap.add_argument("--media", choices=["frames", "video"], default="frames",
                     help="frames = JPEG stills (cheapest, any vision model); "
                          "video = clips (Gemini/Qwen/GLM; OpenRouter needs >= $1 balance on the key)")
+    ap.add_argument("--avoid-styles", nargs="*", default=[],
+                    help="styles already made for this footage; the AI picks another one")
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
 
@@ -200,6 +217,8 @@ def main():
              f"You get each clip as stills sampled {fps:g} per second, in order.")
     content = [{"type": "text", "text": PROMPT.format(
         media=media, note=args.note or "(none)", clips=clip_list, roles=roles,
+        avoid=(f" (but NOT {', '.join(args.avoid_styles)}: those were already made)"
+               if args.avoid_styles else ""),
         library=library_summary())}]
     size = n = 0
     for p in clips:

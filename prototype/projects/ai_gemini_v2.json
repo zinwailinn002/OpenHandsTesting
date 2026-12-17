@@ -1,0 +1,131 @@
+{
+  "name": "AI-tagged by google/gemini-3.7-flash",
+  "clips_dir": "assets/clips",
+  "notes": "The footage features detailed process angles, client smiling reaction shots, and clean tattoo details suited for a warm vintage film aesthetic.",
+  "ai": {
+    "model": "google/gemini-3.7-flash",
+    "media": "frames",
+    "template": "reaction_reveal",
+    "style": "vintage",
+    "why": "The footage features detailed process angles, client smiling reaction shots, and clean tattoo details suited for a warm vintage film aesthetic.",
+    "clips": {
+      "tattoo-artist-hard-at-work-8032.mp4": "Wide side shot of the tattoo artist focused on tattooing the client's back in studio",
+      "tattoo-artist-working-5090.mp4": "Close-up of the fine line floral moth back piece being wiped and tattooed",
+      "tattoo-artist-working-in-a-studio-8818.mp4": "Medium shot from behind client showing artist working by the studio window",
+      "tattoo-artist-working-on-back-tattoo-7622.mp4": "Over-the-shoulder close-up of artist checking stencil and tattooing spine linework",
+      "woman-getting-a-back-tattoo-4729.mp4": "Side profile view of client resting while the artist works on her back",
+      "woman-on-a-chair-in-a-tattoo-studio-9863.mp4": "Wide doorway view of client smiling and reacting comfortably on the chair"
+    },
+    "usage": {
+      "prompt_tokens": 98506,
+      "completion_tokens": 4863,
+      "cost": 0.09211575
+    },
+    "seconds": 28.4
+  },
+  "shots": [
+    {
+      "role": "reveal",
+      "clip": "tattoo-artist-working-5090.mp4",
+      "in": 0.0,
+      "out": 3.5,
+      "cx": 0.58,
+      "cy": 0.46,
+      "zoom": 1.2,
+      "best_frame": 2.0,
+      "hook_cx": 0.58,
+      "hook_cy": 0.44,
+      "quality": 5,
+      "why": "Clear aesthetic view of the delicate floral moth back tattoo wiped clean."
+    },
+    {
+      "role": "process",
+      "clip": "tattoo-artist-working-5090.mp4",
+      "in": 4.0,
+      "out": 14.5,
+      "cx": 0.5,
+      "cy": 0.46,
+      "zoom": 1.2,
+      "quality": 5,
+      "why": "Sharp macro close-up of needle detailing the fine lines on skin."
+    },
+    {
+      "role": "process",
+      "clip": "tattoo-artist-hard-at-work-8032.mp4",
+      "in": 0.0,
+      "out": 11.5,
+      "cx": 0.55,
+      "cy": 0.5,
+      "quality": 4,
+      "why": "Atmospheric studio shot showing the artist concentrated on work with client in foreground."
+    },
+    {
+      "role": "process",
+      "clip": "tattoo-artist-working-in-a-studio-8818.mp4",
+      "in": 0.0,
+      "out": 13.5,
+      "cx": 0.52,
+      "cy": 0.48,
+      "quality": 4,
+      "why": "Beautiful studio ambience shot showing tattoo artist working."
+    },
+    {
+      "role": "stencil",
+      "clip": "tattoo-artist-working-on-back-tattoo-7622.mp4",
+      "in": 0.0,
+      "out": 3.5,
+      "cx": 0.4,
+      "cy": 0.4,
+      "zoom": 1.2,
+      "quality": 4,
+      "why": "Artist inspecting stencil alignment on client's back."
+    },
+    {
+      "role": "process",
+      "clip": "tattoo-artist-working-on-back-tattoo-7622.mp4",
+      "in": 4.0,
+      "out": 14.5,
+      "cx": 0.45,
+      "cy": 0.42,
+      "zoom": 1.2,
+      "quality": 4,
+      "why": "Close-up of precise needle work along the spine."
+    },
+    {
+      "role": "process",
+      "clip": "woman-getting-a-back-tattoo-4729.mp4",
+      "in": 0.0,
+      "out": 11.5,
+      "cx": 0.55,
+      "cy": 0.52,
+      "zoom": 1.1,
+      "quality": 4,
+      "why": "Intimate side perspective of the tattooing session."
+    },
+    {
+      "role": "reaction",
+      "clip": "woman-on-a-chair-in-a-tattoo-studio-9863.mp4",
+      "in": 3.0,
+      "out": 18.0,
+      "cx": 0.52,
+      "cy": 0.46,
+      "zoom": 1.4,
+      "quality": 4,
+      "why": "Client smiling happily and reacting comfortably during the session."
+    }
+  ],
+  "texts": {
+    "hook": [
+      "ဒီလို ကျောဘက်",
+      "fine line ကြိုက်လား"
+    ],
+    "label": [
+      "Floral Back Piece",
+      "Fresh Tattoo"
+    ],
+    "cta": [
+      "Booking ရယူဖို့",
+      "DM ပို့ပေးပါ"
+    ]
+  }
+}

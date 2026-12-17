@@ -33,3 +33,17 @@ python3 compose.py --list
 python3 compose.py --project projects/demo_session.json --check
 python3 compose.py --project projects/demo_session.json -t process_reveal -s vintage --render out/x.mp4
 ```
+
+## AI brain (OpenRouter)
+
+```
+python3 brain.py assets/clips --note "Fine line floral, back piece, fresh" --out projects/ai_gemini.json
+python3 score.py projects/demo_session.json projects/ai_gemini.json      # compare with hand tags
+python3 compose.py --project projects/ai_gemini.json -t process_reveal -s soft_bright --render out/ai.mp4
+```
+
+`brain.py` sends 1-fps frames (clip time burned in) to a vision model, which tags shots,
+picks a template + style and writes the three captions. `--model` takes any OpenRouter
+model id; `--media video` sends clips instead of frames (OpenRouter needs >= $1 balance on
+the key for video). The key comes from `OPENROUTER_API_KEY` (in a Claude cloud session the
+proxy injects it).

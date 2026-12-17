@@ -21,7 +21,15 @@
       "completion_tokens": 2961,
       "cost": 0.084741
     },
-    "seconds": 30.6
+    "seconds": 30.6,
+    "restyles": [
+      {
+        "style": "cinematic",
+        "why": "Cinematic style brings a dramatic, artistic film mood that emphasizes the focused precision and elegance of the spine line work.",
+        "cost": 0.00429675,
+        "seconds": 5.9
+      }
+    ]
   },
   "shots": [
     {
@@ -104,6 +112,22 @@
     "cta": [
       "Booking ရပါပြီ",
       "DM မှာ မေးနိုင်တယ်"
-    ]
+    ],
+    "by_style": {
+      "cinematic": {
+        "hook": [
+          "ဘယ်လောက်ထိ",
+          "နုလဲ ကြည့်ကြည့်"
+        ],
+        "label": [
+          "Floral Spine Art",
+          "Fine Line Tattoo"
+        ],
+        "cta": [
+          "Booking အတွက်",
+          "DM မှာ မေးလို့ရ"
+        ]
+      }
+    }
   }
 }

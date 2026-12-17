@@ -217,11 +217,16 @@ def render_text(spec, W, H, dst):
     elif style == "elegant":
         # Thin, small, widely tracked. Tracking is only applied to Latin text:
         # spacing Burmese character by character would break its shaping.
-        size = spec.get("size", 44)
-        f = font(spec.get("weight", 400), size)
+        # Burmese strokes are much finer than tracked capitals, so thin small Burmese
+        # disappears on bright skin: give those lines a heavier weight and ~20% more size.
+        base = spec.get("size", 44)
         for line in spec["lines"]:
-            if line.isascii() and spec.get("tracking"):
+            size, weight = base, spec.get("weight", 400)
+            if not line.isascii():
+                size, weight = round(base * 1.2), max(weight, 700)
+            elif spec.get("tracking"):
                 line = (" " * spec["tracking"]).join(line)
+            f = font(weight, size)
             h = draw_centered(img, d, y, line, f, fill=tuple(spec.get("color", (255, 255, 255))))
             y += max(h, size) + int(size * 0.6)
 

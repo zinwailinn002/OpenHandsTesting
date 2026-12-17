@@ -1,0 +1,20 @@
+{
+  "id": "cinematic",
+  "name": "Cinematic",
+  "name_my": "ရုပ်ရှင်ဆန် (အဖြူအမည်း → အရောင်)",
+  "about_my": "အလုပ်လုပ်နေချိန် အဖြူအမည်း၊ reveal မှ အရောင်ပြန်ဝင် — မင်အရောင်က တစ်ခုတည်းသော အရောင်။ Crossfade၊ film grain၊ ambient music။ Fine line / realism အတွက်။",
+  "music": { "style": "ambient", "bpm": 80 },
+  "speeds": { "real": 1.0, "slow": 0.75, "slowmo": 0.5, "fast": 2.0, "fastest": 3.0 },
+  "cut_beats": 4,
+  "transition": { "type": "fade", "duration": 0.6 },
+  "fade_out": 1.2,
+  "grades": { "default": "mono", "accent": "cinematic" },
+  "grain": { "default": 9, "accent": 5 },
+  "uppercase": true,
+  "text": {
+    "hook":  { "style": "elegant", "size": 46, "weight": 400, "tracking": 1, "y": 860 },
+    "label": { "style": "elegant", "size": 38, "weight": 400, "tracking": 1, "y": 1480 },
+    "cta":   { "style": "elegant", "size": 40, "weight": 400, "tracking": 1, "y": 1480 },
+    "tag":   { "style": "elegant", "size": 44, "weight": 700, "tracking": 1, "y": 330 }
+  }
+}

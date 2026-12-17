@@ -1,0 +1,58 @@
+# Template & Style Library
+
+Edit ကို အလွှာ ၃ ခု ခွဲထားလို့ **template ၇ ခု × style ၅ ခု = ပေါင်းစပ်မှု ၃၅ မျိုး** ထုတ်လို့ရတယ်။
+
+| အလွှာ | ဘာလဲ | ဘယ်မှာလဲ | ဘယ်သူ ဆုံးဖြတ်လဲ |
+|---|---|---|---|
+| **Template** | ဇာတ်ကြောင်း — ဘယ် shot ပြီးရင် ဘယ် shot၊ ဘယ်နှစ် beat | `prototype/library/templates/` | ပုံသေ (research ကနေ) |
+| **Style** | ပုံစံ — tempo၊ speed၊ အရောင်၊ transition၊ music၊ စာလုံးပုံစံ | `prototype/library/styles/` | ပုံသေ preset |
+| **Project** | Footage — clip တစ်ခုချင်းမှာ ဘာ shot ပါလဲ၊ ဘယ်အချိန်၊ subject ဘယ်နေရာ + စာသား | `prototype/projects/` | **AI** (clip တွေကို ကြည့်ပြီး) |
+
+Template တွေကို **beat** နဲ့ တိုင်းထားလို့ style ပြောင်းရင် အရှည်လည်း အလိုအလျောက် ပြောင်းတယ် —
+Dark (140 BPM) မှာ တိုပြီး မြန်၊ Cinematic (80 BPM) မှာ ရှည်ပြီး အေးဆေး။ Cut တိုင်း beat ပေါ် ကျတယ်။
+
+## Templates
+
+| ID | အမည် | လိုတဲ့ shot | ဘာအတွက် |
+|---|---|---|---|
+| `process_reveal` | Stencil ကနေ အပြီးထိ | process, reveal (+stencil) | tattoo တိုင်းနီးပါး |
+| `satisfying_timelapse` | အမြန် Timelapse | process, reveal | နေ့စဉ် post၊ အလုပ်များတဲ့နေ့ |
+| `coverup_before_after` | Cover-up အဟောင်း → အသစ် | before, process, reveal (+stencil) | cover-up / rework — အပေါ်/အောက် ယှဉ်ပြ |
+| `fresh_vs_healed` | Fresh vs Healed | reveal, healed | ယုံကြည်မှု — ကျက်ပြီး လက်ရာ |
+| `design_to_skin` | ပုံကြမ်း → အရေပြား | design, process, reveal (+stencil) | custom design |
+| `flash_drop` | Flash sheet ကြေညာ | flash_sheet, flash_detail | booking ရဖို့ (ထိုးနေတဲ့ clip မလို) |
+| `reaction_reveal` | Client Reaction | process, reaction, reveal | ခံစားချက် အပြည့်ဆုံး (ခွင့်ပြုချက် လို) |
+
+## Styles
+
+| ID | အမည် | Music | ပုံစံ | ကိုက်တာ |
+|---|---|---|---|---|
+| `energetic` | မြန်ပြီး Energy ပြည့် | Beat 120 BPM | 4× မြန်၊ beat ပေါ်ဖြတ်၊ reveal မှာ flash | TikTok reach |
+| `cinematic` | ရုပ်ရှင်ဆန် | Ambient 80 BPM | အဖြူအမည်း → reveal မှ အရောင်၊ crossfade၊ grain | Fine line၊ realism |
+| `dark_edgy` | မှောင်ပြီး ကြမ်း | Trap 140 BPM | Contrast ပြင်း၊ glitch၊ 6× montage၊ drop မတိုင်ခင် တိတ် | Blackwork၊ tribal၊ dark art |
+| `vintage` | Film ဟောင်းဆန် | Lo-fi 84 BPM + vinyl | အရောင်မှိန်၊ နွေး၊ grain ထူ | Traditional၊ old school |
+| `soft_bright` | နူးညံ့ပြီး လင်း | Piano ambient 92 BPM | လင်း၊ အရောင်ပါး၊ ဖြည်းဖြည်း crossfade | Fine line၊ minimal၊ ပန်းပွင့် |
+
+## အသုံးပြုပုံ
+
+```bash
+cd prototype
+python3 compose.py --list                                     # template/style အားလုံး
+python3 compose.py --project projects/demo_session.json --check   # ဒီ footage နဲ့ ဘာတွေ လုပ်လို့ရလဲ၊ ဘာ shot လိုသေးလဲ
+python3 compose.py --project projects/demo_session.json -t process_reveal -s vintage \
+    --render out/process_reveal__vintage.mp4
+```
+
+`--check` က ဘာ shot လိုသေးလဲ မြန်မာလို ပြောပြတယ် — artist အတွက် **ရိုက်ရမယ့် shot list** အဖြစ် သုံးလို့ရတယ်:
+
+```
+  MISSING  fresh_vs_healed: healed = အနာကျက်ပြီး ပုံ/clip (သဘာဝအလင်း၊ ထောင့်တူ)
+  OK       process_reveal
+```
+
+## Template / Style အသစ် ထပ်ထည့်နည်း
+JSON ဖိုင် တစ်ခု ထပ်ထည့်ရုံပဲ — code ပြင်စရာ မလို (grade/music အမျိုးအစား အသစ် မဟုတ်ရင်)။
+- Template slot: `role`, `shot`, `beats`, `speed` (real/slow/slowmo/fast/fastest), `zoom` (none/push/pull/punch/tight),
+  `montage`, `freeze`, `split` + `split_text`, `look` (default/accent), `drop`, `text`, `optional`
+- Style: `music` (style/bpm), `speeds`, `cut_beats`, `transition`, `grades`, `grain`, `glitch`, `flash_on_drop`,
+  `uppercase`, `fade_out`, `text` (hook/label/cta/tag)

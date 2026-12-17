@@ -1,0 +1,23 @@
+{
+  "template": "process_reveal",
+  "style": "cinematic",
+  "title": "Fine line floral — Cinematic demo",
+  "output": { "width": 1080, "height": 1920, "fps": 30 },
+  "music": { "style": "ambient", "bpm": 80 },
+  "transition": { "type": "fade", "duration": 0.6 },
+  "fade_out": 1.2,
+  "notes": "Same clips as the Process Reveal demo, cut slower: black-and-white process with film grain, crossfades, and colour returning on the reveal so the ink is the only colour in the video.",
+  "segments": [
+    { "role": "intro",   "clip": "tattoo-artist-working-in-a-studio-8818.mp4",    "in": 0.0, "out": 3.4,  "speed": 1.0, "cx": 0.56, "cy": 0.40, "zoom": [1.0, 1.08], "grade": "mono", "grain": 9 },
+    { "role": "stencil", "clip": "tattoo-artist-working-on-back-tattoo-7622.mp4", "in": 0.0, "out": 3.2,  "speed": 1.0, "cx": 0.40, "cy": 0.50, "zoom": [1.0, 1.06], "grade": "mono", "grain": 9 },
+    { "role": "process", "clip": "tattoo-artist-working-on-back-tattoo-7622.mp4", "in": 4.0, "out": 10.4, "speed": 2.0, "cx": 0.45, "cy": 0.55, "zoom": [1.05, 1.15], "grade": "mono", "grain": 9 },
+    { "role": "process", "clip": "tattoo-artist-hard-at-work-8032.mp4",          "in": 2.0, "out": 8.4,  "speed": 2.0, "cx": 0.58, "cy": 0.45, "zoom": [1.1, 1.0],  "grade": "mono", "grain": 9 },
+    { "role": "process", "clip": "tattoo-artist-working-5090.mp4",                "in": 5.0, "out": 11.4, "speed": 2.0, "cx": 0.45, "cy": 0.45, "zoom": [1.0, 1.1],  "grade": "mono", "grain": 9 },
+    { "role": "reveal",  "clip": "tattoo-artist-working-5090.mp4",                "in": 0.0, "out": 2.4,  "speed": 0.5, "cx": 0.55, "cy": 0.45, "zoom": [1.0, 1.1],  "grade": "cinematic", "grain": 5 },
+    { "role": "outro",   "clip": "tattoo-artist-working-5090.mp4",                "freeze_at": 2.2, "duration": 4.0, "cx": 0.55, "cy": 0.40, "zoom": [1.1, 1.22], "grade": "cinematic", "grain": 5 }
+  ],
+  "texts": [
+    { "start": 0.6,  "end": 3.6,  "style": "elegant", "size": 46, "weight": 400, "tracking": 1, "y": 860,  "lines": ["FINE LINE FLORAL"] },
+    { "start": 17.8, "end": 21.4, "style": "elegant", "size": 40, "weight": 400, "tracking": 1, "y": 1500, "lines": ["BOOKING · LINK IN BIO"] }
+  ]
+}

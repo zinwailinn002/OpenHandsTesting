@@ -1,0 +1,25 @@
+{
+  "name": "Fine line floral, back piece (Coverr demo footage)",
+  "clips_dir": "assets/clips",
+  "notes": "Shots tagged by looking at contact sheets of each clip. cx/cy = subject position in the source frame (0..1); zoom = extra zoom this shot needs (e.g. to crop out a cluttered background); hook_cx/hook_cy = where to centre a tight hook close-up; best_frame = cleanest frame to freeze on.",
+  "shots": [
+    { "role": "reveal",  "clip": "tattoo-artist-working-5090.mp4",                "in": 0.0, "out": 2.4,  "cx": 0.55, "cy": 0.45, "best_frame": 2.2, "hook_cx": 0.56, "hook_cy": 0.45 },
+    { "role": "stencil", "clip": "tattoo-artist-working-on-back-tattoo-7622.mp4", "in": 0.0, "out": 3.2,  "cx": 0.40, "cy": 0.50 },
+    { "role": "process", "clip": "tattoo-artist-working-on-back-tattoo-7622.mp4", "in": 3.5, "out": 14.9, "cx": 0.45, "cy": 0.50 },
+    { "role": "process", "clip": "woman-getting-a-back-tattoo-4729.mp4",          "in": 0.0, "out": 12.0, "cx": 0.60, "cy": 0.72, "zoom": 1.4 },
+    { "role": "process", "clip": "tattoo-artist-hard-at-work-8032.mp4",          "in": 0.0, "out": 12.2, "cx": 0.56, "cy": 0.50 },
+    { "role": "process", "clip": "tattoo-artist-working-5090.mp4",                "in": 4.5, "out": 15.2, "cx": 0.45, "cy": 0.50 },
+    { "role": "process", "clip": "tattoo-artist-working-in-a-studio-8818.mp4",    "in": 0.0, "out": 14.4, "cx": 0.58, "cy": 0.50 },
+    { "role": "process", "clip": "woman-on-a-chair-in-a-tattoo-studio-9863.mp4",  "in": 2.0, "out": 19.6, "cx": 0.55, "cy": 0.42, "zoom": 1.25 }
+  ],
+  "texts": {
+    "hook":  ["ဒီ tattoo ဘယ်လို", "ဖြစ်လာလဲ?"],
+    "label": ["Fine line floral · Fresh"],
+    "cta":   ["Booking · Link in bio"],
+    "by_style": {
+      "cinematic": { "hook": ["Fine line floral"], "label": ["Fresh"] },
+      "dark_edgy": { "hook": ["Wait", "for it"], "cta": ["Book now", "Link in bio"] },
+      "vintage":   { "hook": ["Fine line floral"] }
+    }
+  }
+}

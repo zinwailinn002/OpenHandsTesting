@@ -1,0 +1,15 @@
+{
+  "id": "design_to_skin",
+  "name": "Design → Skin",
+  "name_my": "ပုံကြမ်းကနေ အရေပြားပေါ်ထိ",
+  "about_my": "Custom design အတွက်။ ပုံကြမ်း (sketch/iPad) → stencil → ဆွဲ → reveal → ပုံကြမ်းနဲ့ ရလဒ် ယှဉ်ပြ။ Artist ရဲ့ ဒီဇိုင်းစွမ်းရည်ကို ပြတယ်။",
+  "best_for": ["custom design", "client နဲ့ Collab post"],
+  "slots": [
+    { "role": "hook",    "shot": "reveal",  "beats": 3,  "speed": "slow",   "zoom": "tight", "look": "accent", "text": "hook" },
+    { "role": "design",  "shot": "design",  "beats": 5,  "speed": "real",   "zoom": "push",  "text": "design_tag" },
+    { "role": "stencil", "shot": "stencil", "beats": 4,  "speed": "real",   "zoom": "push",  "optional": true },
+    { "role": "process", "shot": "process", "beats": 10, "speed": "fast",   "montage": true },
+    { "role": "reveal",  "shot": "reveal",  "beats": 7,  "speed": "slowmo", "zoom": "push",  "look": "accent", "drop": true, "text": "label" },
+    { "role": "compare", "split": ["design", "reveal"], "split_text": ["design", "skin"], "beats": 6, "look": "accent", "text": "cta" }
+  ]
+}

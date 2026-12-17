@@ -1,0 +1,14 @@
+{
+  "id": "coverup_before_after",
+  "name": "Cover-up Before / After",
+  "name_my": "Cover-up အဟောင်း → အသစ်",
+  "about_my": "ဆွဲဆောင်အား အကောင်းဆုံး။ Tattoo အဟောင်းကို မေးခွန်းနဲ့ ပြ၊ stencil အဟောင်းပေါ်ကပ်၊ ဆွဲ၊ ရလဒ်၊ ပြီးရင် အပေါ်/အောက် ယှဉ်ပြ။",
+  "best_for": ["cover-up", "rework", "ဟောင်းနေတဲ့ tattoo ပြန်ပြင်တာ"],
+  "slots": [
+    { "role": "hook",    "shot": "before",  "beats": 5,  "speed": "real",   "zoom": "push",  "text": "hook" },
+    { "role": "stencil", "shot": "stencil", "beats": 4,  "speed": "real",   "zoom": "push",  "optional": true },
+    { "role": "process", "shot": "process", "beats": 12, "speed": "fast",   "montage": true },
+    { "role": "after",   "shot": "reveal",  "beats": 7,  "speed": "slowmo", "zoom": "push",  "look": "accent", "drop": true, "text": "label" },
+    { "role": "compare", "split": ["before", "reveal"], "split_text": ["before", "after"], "beats": 7, "look": "accent", "text": "cta" }
+  ]
+}

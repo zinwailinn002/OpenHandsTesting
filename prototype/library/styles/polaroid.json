@@ -57,8 +57,8 @@
     },
     "label": {
       "style": "kinetic",
-      "size": 120,
-      "y": 1700,
+      "size": 96,
+      "y": 1650,
       "fade": 0.12,
       "color": [
         40,

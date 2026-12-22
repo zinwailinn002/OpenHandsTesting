@@ -5,7 +5,7 @@
   "about_my": "အဖြူအမည်း contrast ပြင်းပြင်း၊ ရုပ်ရှင်လို အပေါ်အောက် အမည်းဘား၊ ဖြည်းဖြည်း dissolve၊ ambient နောက်ခံ။ Blackwork / realism နဲ့ အကောင်းဆုံး။",
   "music": {
     "style": "ambient",
-    "bpm": 72
+    "bpm": 84
   },
   "speeds": {
     "real": 1.0,
@@ -23,7 +23,7 @@
     "card": "light"
   },
   "grade_defs": {
-    "noir": "hue=s=0,eq=contrast=1.35:brightness=-0.03,curves=all='0/0 0.3/0.2 0.7/0.82 1/1',vignette=angle=PI/3.5",
+    "noir": "hue=s=0,eq=contrast=1.28:brightness=0.03:gamma=1.12,curves=all='0/0 0.3/0.24 0.7/0.82 1/1',vignette=angle=PI/3.8",
     "noir_hero": "hue=s=0,eq=contrast=1.22:brightness=0.01,unsharp=5:5:0.7,vignette=angle=PI/4.5",
     "noir_outro": "hue=s=0,eq=contrast=1.2:brightness=-0.18,vignette=angle=PI/3"
   },

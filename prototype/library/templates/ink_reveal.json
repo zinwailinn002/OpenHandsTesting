@@ -2,12 +2,64 @@
   "id": "ink_reveal",
   "name": "Ink Reveal",
   "name_my": "မင်ရည်ကနေ Reveal",
-  "about_my": "မင်ရည်ပေါ်မှာ hook စာလုံး ၃ လုံး beat နဲ့ → မင်ရည်ပြန့်ပြီး speed-ramp montage → မင်ရည်ပွင့်ပြီး reveal (drop) → မင်ရည်ဖုံးပြီး BOOK NOW။ ink_drop style နဲ့ အကောင်းဆုံး။",
-  "best_for": ["blackwork", "bold color", "short punchy Reel"],
+  "about_my": "ပထမ ၁ စက္ကန့် tattoo ကို ချက်ချင်းပြ (tease) → မင်ရည်ပေါ်မှာ hook စာလုံး beat နဲ့ → မင်ရည်ပြန့်ပြီး speed-ramp montage → မင်ရည်ပွင့်ပြီး reveal (detail ကနေ ပုံအပြည့်ထိ zoom out, drop) → tattoo ပေါ်မှာ BOOK NOW။ ink_drop style နဲ့ အကောင်းဆုံး။",
+  "best_for": [
+    "blackwork",
+    "bold color",
+    "short punchy Reel"
+  ],
   "slots": [
-    { "role": "intro",   "asset": "ink_water", "beats": 6,  "speed": "slow",   "zoom": "push",  "look": "asset", "words": "hook" },
-    { "role": "process", "shot": "process",    "pool": ["stencil", "process"], "beats": 20, "speed": "fast",   "montage": true, "ramp": true, "zoom": "punch", "transition_in": "ink_burst" },
-    { "role": "reveal",  "shot": "reveal",     "beats": 10, "speed": "slowmo", "zoom": "push",  "look": "accent", "drop": true, "transition_in": "ink_bloom", "text": "label" },
-    { "role": "outro",   "card": "#000000",    "beats": 6,  "look": "card", "transition_in": "ink_burst", "text": "cta" }
+    {
+      "role": "tease",
+      "shot": "reveal",
+      "beats": 2,
+      "speed": "slow",
+      "zoom": "tight",
+      "look": "accent"
+    },
+    {
+      "role": "intro",
+      "asset": "ink_water",
+      "beats": 4,
+      "speed": "slow",
+      "zoom": "push",
+      "look": "asset",
+      "words": "hook"
+    },
+    {
+      "role": "process",
+      "shot": "process",
+      "pool": [
+        "stencil",
+        "process"
+      ],
+      "beats": 20,
+      "speed": "fast",
+      "montage": true,
+      "ramp": true,
+      "zoom": "punch",
+      "transition_in": "ink_burst"
+    },
+    {
+      "role": "reveal",
+      "shot": "reveal",
+      "beats": 10,
+      "speed": "slowmo",
+      "zoom": "pull",
+      "look": "accent",
+      "drop": true,
+      "transition_in": "ink_bloom",
+      "text": "label"
+    },
+    {
+      "role": "outro",
+      "shot": "reveal",
+      "beats": 6,
+      "freeze": true,
+      "zoom": "push",
+      "look": "outro",
+      "transition_in": "ink_burst",
+      "text": "cta"
+    }
   ]
 }

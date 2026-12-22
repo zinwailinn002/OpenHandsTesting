@@ -39,9 +39,12 @@ GRADES = {
     "soft_reveal": "eq=brightness=0.03:contrast=0.98:saturation=0.97,curves=all='0/0.04 1/1'",
     # Cinematic style: moody black-and-white process, gentle teal/warm colour on the reveal.
     # Ink Drop style: near-monochrome, inky process; full colour on the reveal.
-    "ink": ("eq=contrast=1.22:brightness=-0.03:saturation=0.32,"
-            "curves=all='0/0 0.3/0.2 0.75/0.82 1/1',vignette=angle=PI/4"),
-    "ink_reveal": "eq=contrast=1.1:saturation=1.18:brightness=0.01,vignette=angle=PI/5",
+    "ink": ("eq=contrast=1.14:brightness=0.0:saturation=0.5,"
+            "curves=all='0/0 0.3/0.25 0.75/0.8 1/1',vignette=angle=PI/4.5"),
+    "ink_reveal": ("eq=contrast=1.08:saturation=1.15:brightness=0.02,unsharp=5:5:0.5,"
+                   "vignette=angle=PI/6"),
+    # End frame under the CTA: the finished piece, dimmed so white text reads.
+    "ink_outro": "eq=brightness=-0.16:contrast=1.08:saturation=0.75,vignette=angle=PI/3.2",
     # Ink-in-water b-roll, inverted: white smoke-like ink on black, so white text reads.
     "ink_water": "negate,hue=s=0,eq=contrast=1.35:brightness=-0.04,vignette=angle=PI/4",
     "mono": "hue=s=0,eq=contrast=1.15:brightness=-0.03,vignette=angle=PI/4.5",
@@ -85,11 +88,14 @@ def window(seg, src_w, src_h, W, H):
     return cw, ch, x, y, rel_x, rel_y
 
 
-def video_filter(seg, out, src_w, src_h, n_frames):
+def video_filter(seg, out, src_w, src_h, n_frames, interpolate=False):
     W, H, fps = out["width"], out["height"], out["fps"]
     cw, ch, x, y, rel_x, rel_y = window(seg, src_w, src_h, W, H)
     z0, z1 = seg.get("zoom", [1.0, 1.0])
     parts = [f"crop={cw}:{ch}:{x}:{y}"]
+    if interpolate:
+        # Motion-compensated in-between frames, after the crop (fewer pixels to estimate).
+        parts.append(f"minterpolate=fps={fps}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1")
     if abs(z0 - 1) < 1e-6 and abs(z1 - 1) < 1e-6:
         parts.append(f"scale={W}:{H}:flags=lanczos")
     else:
@@ -111,6 +117,15 @@ def video_filter(seg, out, src_w, src_h, n_frames):
         parts.append("fade=t=in:st=0:d=0.3:color=white")
     parts.append("format=yuv420p")
     return ",".join(parts)
+
+
+def probe_fps(path):
+    out = subprocess.run(
+        ["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+         "stream=r_frame_rate", "-of", "csv=p=0", str(path)],
+        check=True, capture_output=True, text=True).stdout.strip()
+    num, den = out.split("/")
+    return float(num) / float(den)
 
 
 def probe_size(path):
@@ -154,7 +169,10 @@ def render_segment(seg, out, clips_dir, dst, tmp):
 
     src = clips_dir / seg["clip"]
     src_w, src_h = probe_size(src)
-    vf = video_filter(seg, out, src_w, src_h, n_frames)
+    # Slow motion with too few real frames stutters: interpolate in-between frames.
+    smooth = (not is_still(seg) and not seg.get("ramp") and seg.get("speed", 1) < 1
+              and probe_fps(src) * seg["speed"] < fps * 0.9)
+    vf = video_filter(seg, out, src_w, src_h, n_frames, interpolate=smooth)
     if is_still(seg):
         still = src
         if "freeze_at" in seg:
@@ -173,7 +191,7 @@ def render_segment(seg, out, clips_dir, dst, tmp):
                    f"setpts={remap},fps={fps}")
         else:
             pre = (f"trim=start={seg['in']}:end={seg['out']},"
-                   f"setpts=(PTS-STARTPTS)/{seg['speed']},fps={fps}")
+                   f"setpts=(PTS-STARTPTS)/{seg['speed']}" + ("" if smooth else f",fps={fps}"))
         run(["ffmpeg", "-y", "-i", str(src), "-vf", f"{pre},{vf}"] + enc)
 
 

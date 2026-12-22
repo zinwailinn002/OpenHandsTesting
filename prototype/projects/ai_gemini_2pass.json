@@ -33,13 +33,21 @@
       "prompt_tokens": 11391,
       "completion_tokens": 707,
       "cost": 0.0111945
-    }
+    },
+    "restyles": [
+      {
+        "style": "ink_drop",
+        "why": "Ink Drop gives a punchy, rhythmic trap beat treatment that highlights the sharp precision and clean wiping of this fine line floral piece.",
+        "cost": 0.0032925,
+        "seconds": 7.4
+      }
+    ]
   },
   "shots": [
     {
       "role": "reveal",
       "clip": "tattoo-artist-working-5090.mp4",
-      "in": 0.0,
+      "in": 1.4,
       "out": 3.0,
       "cx": 0.584,
       "cy": 472.0,
@@ -71,7 +79,8 @@
           3.0,
           0.0
         ]
-      ]
+      ],
+      "corrected": "in 0.0 -> 1.4 by the editor: a glove is in frame for the first ~1.3s and pass 2 missed it"
     },
     {
       "role": "process",
@@ -174,6 +183,23 @@
     "cta": [
       "Booking ရပါပြီ",
       "DM ကနေမေးလို့ရပါတယ်"
-    ]
+    ],
+    "by_style": {
+      "ink_drop": {
+        "hook": [
+          "WATCH",
+          "IT",
+          "BLOOM"
+        ],
+        "label": [
+          "FINE LINE",
+          "BACK PIECE"
+        ],
+        "cta": [
+          "BOOK NOW",
+          "@YOURSTUDIO"
+        ]
+      }
+    }
   }
 }

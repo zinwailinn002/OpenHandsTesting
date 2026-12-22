@@ -1,0 +1,70 @@
+{
+  "id": "ritual_reveal",
+  "name": "The Ritual",
+  "name_my": "ထိုးမယ့် အကြို ရိုးရာ → Reveal",
+  "about_my": "စက္ကန့်ဝက် tease → လက်အိတ်ဝတ်၊ မင်ပြင် စတဲ့ cinematic အကြို shot တွေပေါ် hook စာလုံး beat နဲ့ → မင်ရည်ပြန့်ပြီး ထိုးနေတာ (speed ramp) → ဝါဂွမ်းသုတ်တာ slow-mo → drop မှာ မင်ရည်ပွင့်ပြီး tattoo အပြည့် → BOOK NOW။ Reveal shot ရှင်းရှင်း ရှိရင် အကောင်းဆုံး။ ink_drop နဲ့ ကိုက်တယ်။",
+  "best_for": [
+    "blackwork",
+    "mandala",
+    "fine line",
+    "cinematic studio footage"
+  ],
+  "slots": [
+    {
+      "role": "tease",
+      "shot": "tease",
+      "beats": 2,
+      "speed": "slow",
+      "zoom": "push",
+      "look": "accent"
+    },
+    {
+      "role": "prep",
+      "shot": "prep",
+      "beats": 6,
+      "speed": "real",
+      "montage": true,
+      "zoom": "push",
+      "words": "hook"
+    },
+    {
+      "role": "process",
+      "shot": "process",
+      "beats": 12,
+      "speed": "fast",
+      "montage": true,
+      "ramp": true,
+      "zoom": "punch",
+      "transition_in": "ink_burst"
+    },
+    {
+      "role": "wipe",
+      "shot": "wipe",
+      "beats": 4,
+      "speed": "slow",
+      "zoom": "push",
+      "look": "accent"
+    },
+    {
+      "role": "reveal",
+      "shot": "reveal",
+      "beats": 8,
+      "speed": "slowmo",
+      "zoom": "pull",
+      "look": "accent",
+      "drop": true,
+      "transition_in": "ink_bloom",
+      "text": "label"
+    },
+    {
+      "role": "outro",
+      "shot": "reveal",
+      "beats": 6,
+      "freeze": true,
+      "zoom": "push",
+      "look": "outro",
+      "transition_in": "ink_burst",
+      "text": "cta"
+    }
+  ]
+}

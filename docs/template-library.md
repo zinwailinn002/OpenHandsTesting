@@ -1,6 +1,6 @@
 # Template & Style Library
 
-Edit ကို အလွှာ ၃ ခု ခွဲထားလို့ **template ၁၀ ခု × style ၇ ခု = ပေါင်းစပ်မှု ၇၀ မျိုး** ထုတ်လို့ရတယ်။
+Edit ကို အလွှာ ၃ ခု ခွဲထားလို့ **template ၁၁ ခု × style ၇ ခု = ပေါင်းစပ်မှု ၇၇ မျိုး** ထုတ်လို့ရတယ်။
 
 | အလွှာ | ဘာလဲ | ဘယ်မှာလဲ | ဘယ်သူ ဆုံးဖြတ်လဲ |
 |---|---|---|---|
@@ -25,6 +25,7 @@ Dark (140 BPM) မှာ တိုပြီး မြန်၊ Cinematic (80 BPM
 | `ink_reveal` | မင်ရည်ကနေ Reveal | process, reveal (+stencil) | ရေထဲက မင်ရည် intro + beat တိုင်း စာလုံး → မင်ရည်ပြန့် transition → speed-ramp montage → reveal → BOOK NOW card။ `ink_drop` နဲ့ အကောင်းဆုံး |
 | `healed_lookbook` | ထိုးပြီးသား Lookbook | hero, hero_end, detail, reveal | ထိုးနေတဲ့ clip မလို။ hero ပေါ်မှာ hook စာလုံး → healed detail montage (၁ cut / 2 beat) → drop မှာ reveal slow-mo → hero + BOOK NOW။ `neon_night` နဲ့ အကောင်းဆုံး |
 | `studio_day` | Studio ရဲ့ တစ်နေ့တာ | establish, process, piece (၄ ခု), artist | တံခါးကြားက intro + hook စာလုံး → ဆရာ/client အမျိုးမျိုး ထိုးနေတဲ့ montage → drop မှာ ပြီးသွားတဲ့ tattoo ၄ ခု screen ၄ ကွက် (beat တိုင်း တစ်ကွက်) → ပြုံးနေတဲ့ ဆရာ + BOOK NOW။ Tattoo မတူတဲ့ clip အများကြီး (တစ်ပတ်စာ recap) အတွက် |
+| `ritual_reveal` | ထိုးမယ့် အကြို ရိုးရာ → Reveal | tease, prep, process, wipe, reveal | စက္ကန့်ဝက် tease → လက်အိတ်ဝတ်/မင်ပြင် cinematic shot ပေါ် hook စာလုံး → မင်ရည်ပြန့်ပြီး ထိုးနေတာ (speed ramp) → ဝါဂွမ်းသုတ် slow-mo → drop မှာ tattoo အပြည့် → BOOK NOW။ `ink_drop` နဲ့ အကောင်းဆုံး |
 
 ## Styles
 

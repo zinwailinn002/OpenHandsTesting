@@ -55,3 +55,11 @@ for n in man-with-tattoos-looks-at-his-watch-1512 a-tattooed-man-takes-his-shirt
     "https://cdn.coverr.co/videos/coverr-$n/1080p.mp4"
 done
 for id in 43960 1229 1231 1255; do mixkit "$id" assets/clips_life; done
+
+# Third tattooing set (Mixkit free licence): lotus mandala back piece (16325), the cinematic
+# "plaid artist" studio series (46640-46645), and more artists at work. Used by
+# projects/claude_ritual.json.
+mkdir -p assets/clips_mixkit2
+for id in 16325 46640 46641 46642 46643 46644 46645 373 388 389 390 391 392 394 395 48196; do
+  mixkit "$id" assets/clips_mixkit2
+done

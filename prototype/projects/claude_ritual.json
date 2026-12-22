@@ -1,0 +1,104 @@
+{
+  "name": "The Ritual: lotus mandala (edited by Claude, no OpenRouter)",
+  "clips_dir": "assets",
+  "ai": {
+    "model": "claude (this chat session, by eye from contact sheets)",
+    "template": "ritual_reveal",
+    "style": "ink_drop",
+    "why": "The lotus clip (16325) has shading, a wipe and a clean full view of the finished piece: the hero. The moody prep shots (46640/46641/46643) show no tattoo, so they work as the ritual intro without clashing."
+  },
+  "shots": [
+    {
+      "clip": "clips_mixkit2/mixkit-16325.mp4",
+      "role": "reveal",
+      "in": 11.4,
+      "out": 13.1,
+      "cx": 0.3,
+      "cy": 0.36,
+      "why": "Finished lotus, gloves out of the crop",
+      "zoom": 1.3,
+      "best_frame": 12.6
+    },
+    {
+      "clip": "clips_mixkit2/mixkit-16325.mp4",
+      "role": "tease",
+      "in": 11.8,
+      "out": 12.9,
+      "cx": 0.3,
+      "cy": 0.32,
+      "why": "Tight on the lotus",
+      "zoom": 1.6
+    },
+    {
+      "clip": "clips_mixkit2/mixkit-46640.mp4",
+      "role": "prep",
+      "in": 20.0,
+      "out": 26.5,
+      "cx": 0.62,
+      "cy": 0.5,
+      "why": "Black gloves pulled on"
+    },
+    {
+      "clip": "clips_mixkit2/mixkit-46641.mp4",
+      "role": "prep",
+      "in": 3.0,
+      "out": 11.0,
+      "cx": 0.42,
+      "cy": 0.5,
+      "why": "Artist behind the ink bottles"
+    },
+    {
+      "clip": "clips_mixkit2/mixkit-46643.mp4",
+      "role": "prep",
+      "in": 0.0,
+      "out": 7.0,
+      "cx": 0.4,
+      "cy": 0.5,
+      "why": "Artist's face, low light"
+    },
+    {
+      "clip": "clips_mixkit2/mixkit-16325.mp4",
+      "role": "process",
+      "in": 0.0,
+      "out": 3.6,
+      "cx": 0.34,
+      "cy": 0.45,
+      "why": "Shading the lotus"
+    },
+    {
+      "clip": "clips_mixkit2/mixkit-16325.mp4",
+      "role": "process",
+      "in": 3.6,
+      "out": 7.0,
+      "cx": 0.36,
+      "cy": 0.4,
+      "why": "Needle close-up",
+      "zoom": 1.45
+    },
+    {
+      "clip": "clips_mixkit2/mixkit-16325.mp4",
+      "role": "wipe",
+      "in": 7.0,
+      "out": 9.4,
+      "cx": 0.33,
+      "cy": 0.4,
+      "why": "Wipe",
+      "zoom": 1.15
+    }
+  ],
+  "texts": {
+    "hook": [
+      "EVERY",
+      "LINE",
+      "MATTERS"
+    ],
+    "label": [
+      "LOTUS",
+      "MANDALA"
+    ],
+    "cta": [
+      "BOOK NOW",
+      "@YOURSTUDIO"
+    ]
+  }
+}

@@ -208,7 +208,7 @@ def render_segment(seg, out, clips_dir, dst, tmp):
              "-vf", "format=yuv420p"] + enc)
         return
 
-    src = clips_dir / seg["clip"]
+    src = style_asset(clips_dir, seg["clip"])
     src_w, src_h = probe_size(src)
     # Slow motion with too few real frames stutters: interpolate in-between frames.
     smooth = (not is_still(seg) and not seg.get("ramp") and seg.get("speed", 1) < 1
@@ -252,6 +252,16 @@ def ink_matte(tr, idx, d, W, H, fps):
             f"trim=end_frame={round(d * fps)},format=gbrp")
 
 
+def style_asset(clips_dir, rel):
+    """Style assets (ink mattes) are written relative to a clips folder under assets/;
+    fall back to assets/<folder>/<name> when the project's clips live elsewhere."""
+    p = clips_dir / rel
+    if p.exists():
+        return p
+    q = Path(__file__).resolve().parent / "assets" / Path(rel).parent.name / Path(rel).name
+    return q if q.exists() else p
+
+
 def join_segments(plan, seg_files, out, clips_dir, dst):
     """Join rendered segments, each cut either hard, an xfade (any FFmpeg transition
     name), or an ink-matte reveal. A transition into segment i overlaps the end of i-1
@@ -286,7 +296,7 @@ def join_segments(plan, seg_files, out, clips_dir, dst):
         if dfr[i]:
             tr, d = trans[i], dfr[i] / fps
             if tr.get("type") == "ink":
-                inputs += ["-i", str(clips_dir / tr["matte"])]
+                inputs += ["-i", str(style_asset(clips_dir, tr["matte"]))]
                 chains.append(ink_matte(tr, extra, d, W, H, fps) + f"[m{i}]")
                 chains.append(f"[tail{i - 1}]format=gbrp[ta{i}];[head{i}]format=gbrp[hb{i}];"
                               f"[ta{i}][hb{i}][m{i}]maskedmerge,{norm}[tr{i}]")

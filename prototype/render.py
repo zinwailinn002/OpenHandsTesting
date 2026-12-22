@@ -537,7 +537,15 @@ def main():
         drop_at = m.get("drop_at")
         if drop_at is None and "reveal" in roles:
             drop_at = starts[roles.index("reveal")]
-        if m.get("style") == "lofi":
+        if m.get("track"):
+            # A real track: cut out the aligned part, short fade in, longer fade out,
+            # loudness normalised for phones (about -14 LUFS like Reels/TikTok).
+            src = HERE / "assets" / m["track"]
+            fo = min(1.5, total / 4)
+            run(["ffmpeg", "-y", "-ss", str(m.get("offset", 0)), "-t", f"{total:.3f}", "-i", str(src),
+                 "-af", f"afade=t=in:d=0.03,afade=t=out:st={total - fo:.3f}:d={fo},"
+                        "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "44100", "-ac", "2", str(wav)])
+        elif m.get("style") == "lofi":
             music.render_lofi(wav, total, bpm=m.get("bpm", 84), drop_at=drop_at)
         elif m.get("style") == "trap":
             music.render_trap(wav, total, bpm=m.get("bpm", 140), drop_at=drop_at)

@@ -4,7 +4,11 @@
   "name_my": "နီယွန် ညအလင်း",
   "about_my": "Teal အရိပ်၊ နွေးတဲ့ အသားအရောင်၊ 124 BPM dance beat ပေါ်မှာ ၁ beat တစ်ခါ ဖြတ်တဲ့ cut တွေ၊ RGB glitch နည်းနည်း၊ drop မှာ အဖြူရောင် flash။ စာသား အင်္ဂလိပ် (Anton)။ Healed tattoo / lookbook / flash promo အတွက်။",
   "music": {
-    "bpm": 124
+    "bpm": 124,
+    "moods": [
+      "house",
+      "synthwave"
+    ]
   },
   "speeds": {
     "real": 1.0,

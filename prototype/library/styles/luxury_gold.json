@@ -5,7 +5,11 @@
   "about_my": "နွေးတဲ့ ရွှေရောင် grade၊ ရွှေရောင် စာလုံး၊ ပါးပါး ရွှေဘောင်၊ ဖြည်းဖြည်း စက်ဝိုင်းပွင့် transition၊ ambient။ Fine line / ornamental / premium studio အတွက်။",
   "music": {
     "style": "ambient",
-    "bpm": 84
+    "bpm": 84,
+    "moods": [
+      "rnb",
+      "chill"
+    ]
   },
   "speeds": {
     "real": 1.0,

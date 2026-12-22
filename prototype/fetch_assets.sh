@@ -63,3 +63,23 @@ mkdir -p assets/clips_mixkit2
 for id in 16325 46640 46641 46642 46643 46644 46645 373 388 389 390 391 392 394 395 48196; do
   mixkit "$id" assets/clips_mixkit2
 done
+
+# Royalty-free music (Mixkit Stock Music Free License), by mood. After downloading run
+# python3 analyze_music.py (writes library/music.json: tempo, beat grid, drop).
+music() {  # music <mood> <id>...
+  mkdir -p "assets/music/$1"
+  for id in "${@:2}"; do
+    f="assets/music/$1/mixkit-$id.mp3"
+    [ -s "$f" ] || curl -sfL -o "$f" "https://assets.mixkit.co/music/$id/$id.mp3" || echo "failed: $f"
+  done
+}
+music trap 400 281 369
+music dark 188 565 140
+music hiphop 738 349 876
+music house 175 126 474
+music synthwave 173 131 159
+music lofi 766 764 763
+music chill 16 25 256
+music rnb 485 220 489
+music cinematic 614 871 184
+music jazz 493 39 644

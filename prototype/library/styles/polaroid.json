@@ -5,7 +5,11 @@
   "about_my": "Polaroid ဓာတ်ပုံဘောင် (အောက်ခြေ ဘောင်ကျယ်) ထဲမှာ နွေးတဲ့ ဖျော့ဖျော့ အရောင်၊ tattoo နာမည်က ဘောင်ပေါ်မှာ ရေးထားသလို၊ အပေါ်ကို slide၊ lofi။ Memory / lookbook / small pieces အတွက်။",
   "music": {
     "style": "lofi",
-    "bpm": 80
+    "bpm": 80,
+    "moods": [
+      "lofi",
+      "chill"
+    ]
   },
   "speeds": {
     "real": 1.0,

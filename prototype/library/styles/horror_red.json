@@ -5,7 +5,11 @@
   "about_my": "မှောင်မှောင် အနီရောင် grade၊ glitch ပြင်းပြင်း၊ drop မှာ အနီရောင် flash၊ အမည်းရောင် dip၊ 150 BPM trap။ Dark art / horror / skull tattoo အတွက်။",
   "music": {
     "style": "trap",
-    "bpm": 150
+    "bpm": 150,
+    "moods": [
+      "dark",
+      "trap"
+    ]
   },
   "speeds": {
     "real": 1.0,

@@ -9,6 +9,9 @@ Behind the scenes:
   * styles: the finished tattoo is looked at (one frame, no AI model): colourful pieces
     lean to colour styles, black-and-grey to monochrome ones; a project can also say
     "vibe": ["dark", "fine_line", ...]. Styles used in the last few videos are skipped
+  * music: a real track that suits the style (assets/music, analysed by analyze_music.py),
+    its drop lined up with the reveal and cuts on its beat; a copy without sound is saved
+    too, for adding a trending sound in the app
   * every choice is written to out/history.json, so videos keep looking different
 Free: no model calls.
 """
@@ -129,6 +132,7 @@ def main():
     ap.add_argument("--count", type=int, default=1)
     ap.add_argument("--seed", type=int)
     ap.add_argument("--dry", action="store_true", help="only print the choices")
+    ap.add_argument("--music", default="auto", help="auto (real track for the style) or code")
     args = ap.parse_args()
 
     rng = random.Random(args.seed)
@@ -152,9 +156,15 @@ def main():
         mp4 = outdir / f"{name}-{n:02d}__{tpl}__{sty}.mp4"
         subprocess.run([sys.executable, str(HERE / "compose.py"), "--project", args.project,
                         "-t", tpl, "-s", sty, "--plan-out", str(mp4.with_suffix(".json")),
-                        "--render", str(mp4)], check=True)
+                        "--music", args.music, "--render", str(mp4)], check=True)
+        # Same video without sound, for adding a trending sound inside Instagram/TikTok.
+        silent = mp4.with_name(mp4.stem + "__nomusic.mp4")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(mp4), "-c:v", "copy", "-an",
+                        "-movflags", "+faststart", str(silent)], check=True)
         HISTORY.write_text(json.dumps(history, indent=1) + "\n")
-        print(f"video: {mp4}")
+        plan = json.loads(mp4.with_suffix(".json").read_text())
+        track = plan["music"].get("track")
+        print(f"video: {mp4}\nmusic: {track or 'generated beat'}\nno-music copy: {silent}")
 
 
 if __name__ == "__main__":

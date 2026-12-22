@@ -5,7 +5,11 @@
   "about_my": "လင်းလင်း၊ အရောင်ပါးပါး၊ အရိပ်မမှောင်၊ ဖြည်းဖြည်း crossfade၊ piano ambient။ Fine line / minimal / ပန်းပွင့် design တွေ — အထူးသဖြင့် အမျိုးသမီး client အများစုအတွက်။",
   "music": {
     "style": "ambient",
-    "bpm": 92
+    "bpm": 92,
+    "moods": [
+      "chill",
+      "lofi"
+    ]
   },
   "speeds": {
     "real": 1.0,

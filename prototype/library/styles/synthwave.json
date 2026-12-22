@@ -4,7 +4,10 @@
   "name_my": "၈၀ ခုနှစ် ပန်းရောင်/ပြာ",
   "about_my": "၈၀ ခုနှစ် retro: ပန်းရောင်-ခရမ်း-ပြာ grade၊ ပန်းရောင် စာလုံး၊ စက်ဝိုင်းပွင့် transition၊ glitch နည်းနည်း၊ 118 BPM synth beat။ Neo-traditional / colour tattoo အတွက်။",
   "music": {
-    "bpm": 118
+    "bpm": 118,
+    "moods": [
+      "synthwave"
+    ]
   },
   "speeds": {
     "real": 1.0,

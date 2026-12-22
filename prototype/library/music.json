@@ -1,0 +1,272 @@
+[
+ {
+  "file": "music/chill/mixkit-16.mp3",
+  "mood": "chill",
+  "bpm": 95.5,
+  "first_beat": 0.116,
+  "drop": 65.456,
+  "drop_gain": 1.6,
+  "duration": 124.74
+ },
+ {
+  "file": "music/chill/mixkit-25.mp3",
+  "mood": "chill",
+  "bpm": 161.5,
+  "first_beat": 0.279,
+  "drop": 64.18,
+  "drop_gain": 1.46,
+  "duration": 149.79
+ },
+ {
+  "file": "music/chill/mixkit-256.mp3",
+  "mood": "chill",
+  "bpm": 136.0,
+  "first_beat": 0.093,
+  "drop": 14.211,
+  "drop_gain": 12.55,
+  "duration": 159.13
+ },
+ {
+  "file": "music/cinematic/mixkit-184.mp3",
+  "mood": "cinematic",
+  "bpm": 161.5,
+  "first_beat": 0.348,
+  "drop": 137.067,
+  "drop_gain": 1.69,
+  "duration": 229.82
+ },
+ {
+  "file": "music/cinematic/mixkit-614.mp3",
+  "mood": "cinematic",
+  "bpm": 143.5,
+  "first_beat": 0.209,
+  "drop": 70.453,
+  "drop_gain": 2.17,
+  "duration": 160.38
+ },
+ {
+  "file": "music/cinematic/mixkit-871.mp3",
+  "mood": "cinematic",
+  "bpm": 92.5,
+  "first_beat": 0.139,
+  "drop": 41.653,
+  "drop_gain": 1.96,
+  "duration": 101.29
+ },
+ {
+  "file": "music/dark/mixkit-140.mp3",
+  "mood": "dark",
+  "bpm": 99.5,
+  "first_beat": 0.209,
+  "drop": null,
+  "drop_gain": 1.14,
+  "duration": 99.74
+ },
+ {
+  "file": "music/dark/mixkit-188.mp3",
+  "mood": "dark",
+  "bpm": 86.5,
+  "first_beat": 0.569,
+  "drop": 11.667,
+  "drop_gain": 5.1,
+  "duration": 226.3
+ },
+ {
+  "file": "music/dark/mixkit-565.mp3",
+  "mood": "dark",
+  "bpm": 112.5,
+  "first_beat": 0.29,
+  "drop": 220.024,
+  "drop_gain": 1.44,
+  "duration": 294.9
+ },
+ {
+  "file": "music/hiphop/mixkit-349.mp3",
+  "mood": "hiphop",
+  "bpm": 89.0,
+  "first_beat": 0.244,
+  "drop": 29.907,
+  "drop_gain": 1.57,
+  "duration": 112.31
+ },
+ {
+  "file": "music/hiphop/mixkit-738.mp3",
+  "mood": "hiphop",
+  "bpm": 95.5,
+  "first_beat": 0.174,
+  "drop": null,
+  "drop_gain": 1.19,
+  "duration": 115.02
+ },
+ {
+  "file": "music/hiphop/mixkit-876.mp3",
+  "mood": "hiphop",
+  "bpm": 103.5,
+  "first_beat": 0.174,
+  "drop": null,
+  "drop_gain": 1.2,
+  "duration": 129.29
+ },
+ {
+  "file": "music/house/mixkit-126.mp3",
+  "mood": "house",
+  "bpm": 112.0,
+  "first_beat": 0.348,
+  "drop": 8.92,
+  "drop_gain": 2.61,
+  "duration": 115.78
+ },
+ {
+  "file": "music/house/mixkit-175.mp3",
+  "mood": "house",
+  "bpm": 129.0,
+  "first_beat": 0.104,
+  "drop": 67.081,
+  "drop_gain": 2.09,
+  "duration": 101.02
+ },
+ {
+  "file": "music/house/mixkit-474.mp3",
+  "mood": "house",
+  "bpm": 123.0,
+  "first_beat": 0.209,
+  "drop": 62.648,
+  "drop_gain": 2.21,
+  "duration": 117.04
+ },
+ {
+  "file": "music/jazz/mixkit-39.mp3",
+  "mood": "jazz",
+  "bpm": 136.0,
+  "first_beat": 0.093,
+  "drop": null,
+  "drop_gain": 1.15,
+  "duration": 95.11
+ },
+ {
+  "file": "music/jazz/mixkit-493.mp3",
+  "mood": "jazz",
+  "bpm": 70.0,
+  "first_beat": 0.116,
+  "drop": null,
+  "drop_gain": 1.14,
+  "duration": 97.02
+ },
+ {
+  "file": "music/jazz/mixkit-644.mp3",
+  "mood": "jazz",
+  "bpm": 108.0,
+  "first_beat": 0.488,
+  "drop": 20.488,
+  "drop_gain": 2.72,
+  "duration": 110.24
+ },
+ {
+  "file": "music/lofi/mixkit-763.mp3",
+  "mood": "lofi",
+  "bpm": 99.5,
+  "first_beat": 0.197,
+  "drop": 26.73,
+  "drop_gain": 1.43,
+  "duration": 102.4
+ },
+ {
+  "file": "music/lofi/mixkit-764.mp3",
+  "mood": "lofi",
+  "bpm": 81.0,
+  "first_beat": 0.36,
+  "drop": 21.101,
+  "drop_gain": 1.33,
+  "duration": 98.17
+ },
+ {
+  "file": "music/lofi/mixkit-766.mp3",
+  "mood": "lofi",
+  "bpm": 107.5,
+  "first_beat": 0.058,
+  "drop": 8.988,
+  "drop_gain": 41.06,
+  "duration": 164.36
+ },
+ {
+  "file": "music/rnb/mixkit-220.mp3",
+  "mood": "rnb",
+  "bpm": 152.0,
+  "first_beat": 0.209,
+  "drop": 9.683,
+  "drop_gain": 2.41,
+  "duration": 110.26
+ },
+ {
+  "file": "music/rnb/mixkit-485.mp3",
+  "mood": "rnb",
+  "bpm": 95.5,
+  "first_beat": 0.29,
+  "drop": 10.343,
+  "drop_gain": 1.56,
+  "duration": 93.48
+ },
+ {
+  "file": "music/rnb/mixkit-489.mp3",
+  "mood": "rnb",
+  "bpm": 136.0,
+  "first_beat": 0.372,
+  "drop": 55.077,
+  "drop_gain": 3.23,
+  "duration": 100.6
+ },
+ {
+  "file": "music/synthwave/mixkit-131.mp3",
+  "mood": "synthwave",
+  "bpm": 99.5,
+  "first_beat": 0.522,
+  "drop": null,
+  "drop_gain": 1.13,
+  "duration": 105.67
+ },
+ {
+  "file": "music/synthwave/mixkit-159.mp3",
+  "mood": "synthwave",
+  "bpm": 112.5,
+  "first_beat": 0.395,
+  "drop": 17.461,
+  "drop_gain": 1.6,
+  "duration": 105.33
+ },
+ {
+  "file": "music/synthwave/mixkit-173.mp3",
+  "mood": "synthwave",
+  "bpm": 117.5,
+  "first_beat": 0.499,
+  "drop": 37.265,
+  "drop_gain": 1.47,
+  "duration": 100.08
+ },
+ {
+  "file": "music/trap/mixkit-281.mp3",
+  "mood": "trap",
+  "bpm": 161.5,
+  "first_beat": 0.128,
+  "drop": 23.905,
+  "drop_gain": 1.92,
+  "duration": 109.38
+ },
+ {
+  "file": "music/trap/mixkit-369.mp3",
+  "mood": "trap",
+  "bpm": 92.5,
+  "first_beat": 0.232,
+  "drop": 13.205,
+  "drop_gain": 4.03,
+  "duration": 97.79
+ },
+ {
+  "file": "music/trap/mixkit-400.mp3",
+  "mood": "trap",
+  "bpm": 143.5,
+  "first_beat": 0.186,
+  "drop": 11.893,
+  "drop_gain": 3.69,
+  "duration": 99.32
+ }
+]

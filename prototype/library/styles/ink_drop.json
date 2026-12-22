@@ -5,7 +5,11 @@
   "about_my": "ရေထဲက မင်ရည်နဲ့ စ၊ beat တိုင်း စာလုံးကြီး တစ်လုံးချင်း၊ မင်ရည်ပြန့်တဲ့ transition၊ speed ramp montage၊ reveal မှာ အရောင်အပြည့်နဲ့ drop၊ BOOK NOW end card။ စာသား အင်္ဂလိပ်လို။ Ink pack (assets/ink) လိုတယ်။",
   "music": {
     "style": "trap",
-    "bpm": 140
+    "bpm": 140,
+    "moods": [
+      "trap",
+      "dark"
+    ]
   },
   "speeds": {
     "real": 1.0,

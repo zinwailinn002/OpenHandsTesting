@@ -15,6 +15,7 @@ is longer in a slow style and snappier in a fast one, and every cut lands on the
 """
 import argparse
 import json
+import random
 import subprocess
 import sys
 from pathlib import Path
@@ -88,10 +89,48 @@ def is_still(shot):
     return shot["clip"].lower().endswith((".jpg", ".jpeg", ".png", ".webp"))
 
 
+MOODS = {  # which real tracks (assets/music/<mood>) suit each style
+    "ink_drop": ["trap", "dark"], "neon_night": ["house", "synthwave"],
+    "cinematic": ["cinematic"], "dark_edgy": ["trap", "dark"], "energetic": ["house", "hiphop"],
+    "soft_bright": ["chill", "lofi"], "vintage": ["lofi", "jazz"], "noir": ["jazz", "cinematic", "dark"],
+    "vhs": ["hiphop", "lofi"], "luxury_gold": ["rnb", "chill"], "minimal_white": ["lofi", "chill"],
+    "horror_red": ["dark", "trap"], "synthwave": ["synthwave"], "polaroid": ["lofi", "chill"],
+}
+
+
+def pick_track(style, music, rng):
+    """A real track for the style, or None for the built-in generated music.
+    music: "auto" (a track of the style's moods), "code" (generated), or a file under
+    assets/ (e.g. music/trap/mixkit-400.mp3)."""
+    lib = HERE / "library" / "music.json"
+    if music == "code" or not lib.exists():
+        return None
+    tracks = [t for t in json.loads(lib.read_text()) if (HERE / "assets" / t["file"]).exists()]
+    if music != "auto":
+        return next((t for t in tracks if t["file"] == music), None)
+    moods = style["music"].get("moods") or MOODS.get(style["id"], [])
+    pool = [t for t in tracks if t["mood"] in moods]
+    with_drop = [t for t in pool if t.get("drop")]
+    return rng.choice(with_drop or pool) if pool else None
+
+
+def fold_bpm(bpm, target):
+    """The track's tempo at the octave closest to the style's (cuts are per beat)."""
+    while bpm > target * 1.4:
+        bpm /= 2
+    while bpm < target / 1.4:
+        bpm *= 2
+    return bpm
+
+
 class Composer:
-    def __init__(self, template, style, project):
+    def __init__(self, template, style, project, music="auto", seed=None):
         self.t, self.s, self.p = template, style, project
-        self.beat = 60 / style["music"]["bpm"]
+        self.track = pick_track(style, music, random.Random(seed))
+        bpm = style["music"]["bpm"]
+        if self.track:
+            bpm = fold_bpm(self.track["bpm"], bpm)
+        self.beat = 60 / bpm
         self.shots = {}
         for shot in project["shots"]:
             self.shots.setdefault(shot["role"], []).append(shot)
@@ -120,6 +159,24 @@ class Composer:
             self.cursor[key] = start + span
         return {**base, "in": round(start, 3), "out": round(start + span, 3),
                 "speed": round(speed, 4)}
+
+    def track_offset(self, total, drop_at):
+        """Where in the track the video starts: the track's drop lands on the video's drop
+        (the reveal) when the track allows it, otherwise start on a bar line, as early in
+        the song's energetic part as fits."""
+        t = self.track
+        beat = 60 / t["bpm"]
+        bar = 4 * beat
+        room = t["duration"] - total - 1.0
+        if t.get("drop") and drop_at is not None:
+            o = t["drop"] - drop_at
+            if 0 <= o <= room:
+                return round(o, 3)
+        # No alignment possible: start at the drop (energetic) or at the first bar.
+        start = t["drop"] if t.get("drop") and t["drop"] <= room else t["first_beat"]
+        while start > room and start - bar >= 0:
+            start -= bar
+        return round(max(0.0, start), 3)
 
     def grade(self, look):
         """The style's grade for a look; looks a style doesn't define fall back
@@ -337,6 +394,9 @@ class Composer:
             "music": {**self.s["music"], "drop_at": round(drop_at, 3) if drop_at else None},
             "segments": segments, "texts": texts,
         }
+        if self.track:
+            plan["music"]["track"] = self.track["file"]
+            plan["music"]["offset"] = self.track_offset(total, drop_at)
         if trans:
             plan["transition"] = trans
         if self.s.get("fade_out"):
@@ -357,8 +417,9 @@ def seg_len(seg):
     return (seg["out"] - seg["in"]) / seg["speed"]
 
 
-def compose(template_id, style_id, project):
-    return Composer(load("templates", template_id), load("styles", style_id), project).compose()
+def compose(template_id, style_id, project, music="auto", seed=None):
+    return Composer(load("templates", template_id), load("styles", style_id), project,
+                    music, seed).compose()
 
 
 def main():
@@ -370,6 +431,10 @@ def main():
     ap.add_argument("--check", action="store_true",
                     help="which templates this project's footage can make, and what's missing")
     ap.add_argument("--plan-out", help="write the composed plan here")
+    ap.add_argument("--music", default="auto",
+                    help="auto = a real track that suits the style (default); code = generated "
+                         "beat; or a file under assets/, e.g. music/trap/mixkit-400.mp3")
+    ap.add_argument("--seed", type=int, help="fixes the track choice")
     ap.add_argument("--render", help="render the composed plan to this mp4")
     args = ap.parse_args()
 
@@ -401,7 +466,7 @@ def main():
         return
 
     try:
-        plan = compose(args.template, args.style, project)
+        plan = compose(args.template, args.style, project, args.music, args.seed)
     except MissingShots as e:
         print(f"Can't make '{args.template}' yet. Missing shots:", file=sys.stderr)
         for r in e.roles:

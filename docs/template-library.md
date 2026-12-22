@@ -60,6 +60,14 @@ Template / style ကို ရွေးစရာ မလိုဘူး။ နေ
 - ရွေးခဲ့တာတွေကို `out/history.json` မှာ မှတ်ထားလို့ video တွေ တစ်ပုဒ်နဲ့ တစ်ပုဒ် မတူတော့ဘူး
 - Template တိုင်း style တိုင်းနဲ့ တွဲလို့ရတယ်: style မှာ မရှိတဲ့ transition / look / asset တွေကို အနီးစပ်ဆုံးနဲ့ အစားထိုးတယ် (ပေါင်းစပ်မှု ၆၈၆ ခု စစ်ပြီး)
 
+## Music
+
+- **ပုံမှန် (`--music auto`)**: style နဲ့ ကိုက်တဲ့ **သီချင်းအစစ်** (Mixkit royalty-free, mood ၁၀ မျိုး × ၃ ပုဒ်) ကို ရွေးတယ်။ `analyze_music.py` က သီချင်းတိုင်းရဲ့ BPM / beat / drop ကို တွက်ထားတယ် → video ရဲ့ cut တွေ သီချင်း beat နဲ့ညီ၊ **reveal က သီချင်းရဲ့ drop ပေါ်ကျ**၊ အသံ -14 LUFS (Reels/TikTok အဆင့်)
+- Style → mood: ink_drop/dark_edgy → trap, dark · horror_red → dark, trap · neon_night → house, synthwave · synthwave → synthwave · vhs → hiphop, lofi · luxury_gold → rnb, chill · minimal_white/polaroid/soft_bright → lofi, chill · vintage → lofi, jazz · noir → jazz, cinematic, dark · cinematic → cinematic · energetic → house, hiphop (style JSON ထဲ `music.moods` မှာ ပြင်လို့ရ)
+- `--music code` = code နဲ့ ဖန်တီးတဲ့ beat (internet မလိုတဲ့ အရန်)
+- `make.py` က video တိုင်းအတွက် **`__nomusic.mp4`** (အသံမပါ) ပါ ထုတ်ပေးတယ် → Instagram/TikTok ထဲမှာ trending sound ထည့်ချင်ရင် အဲ့ဒါကို တင်
+- သီချင်းအသစ်: `assets/music/<mood>/` ထဲ mp3 ထည့် → `python3 analyze_music.py`
+
 ## အသုံးပြုပုံ
 
 ```bash

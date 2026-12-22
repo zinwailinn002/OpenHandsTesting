@@ -5,7 +5,11 @@
   "about_my": "၉၀ ခုနှစ် VHS ခွေလို: အရောင်ပြင်း၊ RGB နည်းနည်းကွဲ၊ scanline၊ ဘယ်ဘက်အပေါ် 'PLAY >' နဲ့ အောက်မှာ အချိန်ပြေး၊ lofi beat။ Old school / traditional tattoo နဲ့ လိုက်တယ်။",
   "music": {
     "style": "lofi",
-    "bpm": 86
+    "bpm": 86,
+    "moods": [
+      "hiphop",
+      "lofi"
+    ]
   },
   "speeds": {
     "real": 1.0,

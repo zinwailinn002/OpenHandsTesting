@@ -1,0 +1,104 @@
+{
+  "id": "synthwave",
+  "name": "Synthwave",
+  "name_my": "၈၀ ခုနှစ် ပန်းရောင်/ပြာ",
+  "about_my": "၈၀ ခုနှစ် retro: ပန်းရောင်-ခရမ်း-ပြာ grade၊ ပန်းရောင် စာလုံး၊ စက်ဝိုင်းပွင့် transition၊ glitch နည်းနည်း၊ 118 BPM synth beat။ Neo-traditional / colour tattoo အတွက်။",
+  "music": {
+    "bpm": 118
+  },
+  "speeds": {
+    "real": 1.0,
+    "slow": 0.65,
+    "slowmo": 0.5,
+    "fast": 2.0,
+    "fastest": 3.0
+  },
+  "cut_beats": 2,
+  "fade_out": 0.6,
+  "grades": {
+    "default": "synthwave",
+    "accent": "synthwave_hero",
+    "outro": "synthwave_outro",
+    "card": "light"
+  },
+  "grade_defs": {
+    "synthwave": "eq=contrast=1.12:saturation=1.35,colorbalance=rs=0.08:gs=-0.06:bs=0.12:rh=0.06:bh=0.08,vignette=angle=PI/4.5",
+    "synthwave_hero": "eq=contrast=1.08:saturation=1.2,colorbalance=rs=0.04:bs=0.06:rh=0.03:bh=0.04,unsharp=5:5:0.5,vignette=angle=PI/5",
+    "synthwave_outro": "eq=contrast=1.1:saturation=1.1:brightness=-0.16,colorbalance=rs=0.08:bs=0.14,vignette=angle=PI/3.2"
+  },
+  "transitions": {
+    "whip": {
+      "type": "wiperight",
+      "duration": 0.2
+    },
+    "zoom": {
+      "type": "circleopen",
+      "duration": 0.3
+    },
+    "dip": {
+      "type": "fade",
+      "duration": 0.4
+    }
+  },
+  "uppercase": true,
+  "text": {
+    "hook": {
+      "style": "kinetic",
+      "size": 240,
+      "y": 1480,
+      "fade": 0,
+      "pop": 0.22,
+      "color": [
+        255,
+        95,
+        215
+      ]
+    },
+    "label": {
+      "style": "kinetic",
+      "size": 110,
+      "y": 1480,
+      "fade": 0.12,
+      "color": [
+        255,
+        95,
+        215
+      ]
+    },
+    "cta": {
+      "style": "kinetic",
+      "sizes": [
+        200,
+        64
+      ],
+      "y": 1440,
+      "fade": 0,
+      "pop": 0.22,
+      "color": [
+        90,
+        235,
+        255
+      ]
+    },
+    "tag": {
+      "style": "kinetic",
+      "size": 110,
+      "y": 300,
+      "fade": 0,
+      "color": [
+        255,
+        95,
+        215
+      ]
+    }
+  },
+  "grain": {
+    "default": 4
+  },
+  "glitch": {
+    "cuts": 0.06,
+    "drop": 0.18
+  },
+  "flash_on_drop": true,
+  "flash_color": "0xFF5FD7"
+}

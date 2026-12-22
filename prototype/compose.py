@@ -121,6 +121,23 @@ class Composer:
         return {**base, "in": round(start, 3), "out": round(start + span, 3),
                 "speed": round(speed, 4)}
 
+    def grade(self, look):
+        """The style's grade for a look; looks a style doesn't define fall back
+        (outro -> accent, asset/card -> default) so any template fits any style."""
+        g = self.s["grades"]
+        for k in (look, {"outro": "accent", "card": "default", "asset": "default"}.get(look), "default"):
+            if k and k in g:
+                return g[k]
+        return next(iter(g.values()))
+
+    def speed(self, name):
+        sp = self.s["speeds"]
+        if name in sp:
+            return sp[name]
+        if name == "fastest":
+            return sp.get("fast", 2.0) * 1.5
+        return 1.0
+
     def transition(self, name):
         """A template's transition in this style. Styles without it (e.g. ink_burst in a
         style with no ink mattes) get the nearest one they do have, so every template
@@ -140,7 +157,7 @@ class Composer:
         if tr and first_cut:
             seg["transition_in"] = self.transition(tr)
         seg["role"] = slot["role"]
-        seg["grade"] = self.s["grades"][look]
+        seg["grade"] = self.grade(look)
         grain = self.s.get("grain", {}).get(look, 0)
         if grain:
             seg["grain"] = grain
@@ -156,12 +173,12 @@ class Composer:
             elif cut_index % 2 == 0 and slot["role"] != "outro":
                 seg["glitch"] = glitch["cuts"]
         if slot.get("drop") and first_cut and self.s.get("flash_on_drop"):
-            seg["flash"] = True
+            seg["flash"] = self.s.get("flash_color", True)
         return seg
 
     def slot_segments(self, slot):
         dur = slot["beats"] * self.beat
-        speed = self.s["speeds"].get(slot.get("speed", "real"), 1.0)
+        speed = self.speed(slot.get("speed", "real"))
 
         if "split" in slot:
             halves = []
@@ -194,7 +211,18 @@ class Composer:
 
         if "asset" in slot:
             # Stock footage that belongs to the style (e.g. ink in water), not the project.
-            pool = [self.s["assets"][slot["asset"]]]
+            # A style without it borrows it (and its grade) from a style that has it.
+            name = slot["asset"]
+            lender = self.s if name in self.s.get("assets", {}) else next(
+                (load("styles", n) for n in names("styles")
+                 if name in load("styles", n).get("assets", {})), None)
+            if lender is None:
+                return []
+            shot = lender["assets"][name]
+            seg = self.finish(self.take(shot, dur, speed, slot), slot, shot, True)
+            if lender is not self.s and "asset" not in self.s["grades"]:
+                seg["grade"] = lender["grades"].get("asset", seg["grade"])
+            return [seg]
         else:
             # "pool" lets a montage also use other roles' footage (e.g. stencil + process).
             pool = [sh for r in slot.get("pool", [slot["shot"]]) for sh in self.shots.get(r, [])]
@@ -313,6 +341,12 @@ class Composer:
             plan["transition"] = trans
         if self.s.get("fade_out"):
             plan["fade_out"] = self.s["fade_out"]
+        # Styles can carry their own grades (ffmpeg filters) and a whole-frame finish
+        # (letterbox, scanlines, a photo frame), drawn under the captions.
+        if self.s.get("grade_defs"):
+            plan["grade_defs"] = self.s["grade_defs"]
+        if self.s.get("post"):
+            plan["post"] = self.s["post"]
         plan["duration"] = round(total, 2)
         return plan
 
@@ -349,7 +383,7 @@ def main():
         print("STYLES")
         for n in names("styles"):
             s = load("styles", n)
-            print(f"  {n:<22} {s['name_my']}  | {s['music']['style']} {s['music']['bpm']} BPM")
+            print(f"  {n:<22} {s['name_my']}  | {s['music'].get('style', 'house')} {s['music']['bpm']} BPM")
         return
 
     project = json.loads(Path(args.project).read_text())

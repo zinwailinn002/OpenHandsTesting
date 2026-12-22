@@ -122,7 +122,8 @@ def video_filter(seg, out, src_w, src_h, n_frames, interpolate=False):
         parts.append(f"rgbashift=rh=-28:bh=28:gv=6:enable='lt(t,{g})'")
         parts.append(f"noise=alls=40:allf=t:enable='lt(t,{g})'")
     if seg.get("flash"):
-        parts.append("fade=t=in:st=0:d=0.3:color=white")
+        col = seg["flash"] if isinstance(seg["flash"], str) else "white"
+        parts.append(f"fade=t=in:st=0:d=0.3:color={col}")
     parts.append("format=yuv420p")
     return ",".join(parts)
 
@@ -503,6 +504,7 @@ def main():
     args = ap.parse_args()
 
     plan = json.loads(Path(args.plan).read_text())
+    GRADES.update(plan.get("grade_defs", {}))
     out = plan["output"]
     W, H, fps = out["width"], out["height"], out["fps"]
     clips_dir = Path(args.clips)
@@ -549,6 +551,10 @@ def main():
 
         inputs = ["-i", str(joined), "-i", str(wav)]
         chains, last = [], "0:v"
+        if plan.get("post"):
+            font_path = str(HERE / "assets" / "fonts" / "Anton-400.ttf").replace(":", "\\:")
+            chains.append(f"[0:v]{plan['post'].replace('{FONT}', font_path)}[post]")
+            last = "post"
         for k, spec in enumerate(plan["texts"]):
             png = tmp / f"text{k:02d}.png"
             render_text(spec, W, H, png)

@@ -1,0 +1,100 @@
+{
+  "id": "polaroid",
+  "name": "Polaroid",
+  "name_my": "Polaroid ဓာတ်ပုံ",
+  "about_my": "Polaroid ဓာတ်ပုံဘောင် (အောက်ခြေ ဘောင်ကျယ်) ထဲမှာ နွေးတဲ့ ဖျော့ဖျော့ အရောင်၊ tattoo နာမည်က ဘောင်ပေါ်မှာ ရေးထားသလို၊ အပေါ်ကို slide၊ lofi။ Memory / lookbook / small pieces အတွက်။",
+  "music": {
+    "style": "lofi",
+    "bpm": 80
+  },
+  "speeds": {
+    "real": 1.0,
+    "slow": 0.65,
+    "slowmo": 0.5,
+    "fast": 2.0,
+    "fastest": 3.0
+  },
+  "cut_beats": 4,
+  "fade_out": 0.6,
+  "grades": {
+    "default": "polaroid",
+    "accent": "polaroid_hero",
+    "outro": "polaroid_outro",
+    "card": "light"
+  },
+  "grade_defs": {
+    "polaroid": "curves=preset=lighter,eq=saturation=0.82:contrast=0.96,colorbalance=rm=0.05:gm=0.02:bm=-0.05,vignette=angle=PI/4",
+    "polaroid_hero": "eq=saturation=0.95:contrast=1.02,colorbalance=rm=0.03:bm=-0.03,vignette=angle=PI/5",
+    "polaroid_outro": "eq=saturation=0.7:contrast=0.95:brightness=-0.14,colorbalance=rm=0.04:bm=-0.04"
+  },
+  "transitions": {
+    "whip": {
+      "type": "slideup",
+      "duration": 0.3
+    },
+    "zoom": {
+      "type": "fadewhite",
+      "duration": 0.3
+    },
+    "dip": {
+      "type": "fadewhite",
+      "duration": 0.4
+    }
+  },
+  "uppercase": true,
+  "text": {
+    "hook": {
+      "style": "kinetic",
+      "size": 200,
+      "y": 760,
+      "fade": 0,
+      "pop": 0.15,
+      "color": [
+        255,
+        255,
+        255
+      ]
+    },
+    "label": {
+      "style": "kinetic",
+      "size": 120,
+      "y": 1700,
+      "fade": 0.12,
+      "color": [
+        40,
+        36,
+        32
+      ]
+    },
+    "cta": {
+      "style": "kinetic",
+      "sizes": [
+        170,
+        58
+      ],
+      "y": 700,
+      "fade": 0,
+      "pop": 0.15,
+      "color": [
+        255,
+        255,
+        255
+      ]
+    },
+    "tag": {
+      "style": "kinetic",
+      "size": 110,
+      "y": 300,
+      "fade": 0,
+      "color": [
+        255,
+        255,
+        255
+      ]
+    }
+  },
+  "grain": {
+    "default": 5
+  },
+  "post": "drawbox=x=0:y=0:w=iw:h=70:color=0xF4F1EA:t=fill,drawbox=x=0:y=0:w=70:h=ih:color=0xF4F1EA:t=fill,drawbox=x=iw-70:y=0:w=70:h=ih:color=0xF4F1EA:t=fill,drawbox=x=0:y=ih-320:w=iw:h=320:color=0xF4F1EA:t=fill"
+}

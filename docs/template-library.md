@@ -1,6 +1,6 @@
 # Template & Style Library
 
-Edit ကို အလွှာ ၃ ခု ခွဲထားလို့ **template ၁၂ ခု × style ၇ ခု = ပေါင်းစပ်မှု ၈၄ မျိုး** ထုတ်လို့ရတယ်။
+Edit ကို အလွှာ ၃ ခု ခွဲထားလို့ **template ၁၂ ခု × style ၁၄ ခု = ပေါင်းစပ်မှု ၁၆၈ မျိုး** ထုတ်လို့ရတယ်။
 
 | အလွှာ | ဘာလဲ | ဘယ်မှာလဲ | ဘယ်သူ ဆုံးဖြတ်လဲ |
 |---|---|---|---|
@@ -39,6 +39,26 @@ Dark (140 BPM) မှာ တိုပြီး မြန်၊ Cinematic (80 BPM
 | `soft_bright` | နူးညံ့ပြီး လင်း | Piano ambient 92 BPM | လင်း၊ အရောင်ပါး၊ ဖြည်းဖြည်း crossfade | Fine line၊ minimal၊ ပန်းပွင့် |
 | `ink_drop` | မင်ရည်ကျ | Trap 140 BPM | မင်ရည်ပုံ transition (ink matte)၊ speed ramp (3× → 0.55×)၊ montage က အရောင်ပါး၊ reveal မှ အရောင်အပြည့်၊ Anton စာလုံးကြီး beat နဲ့ ခုန်ပေါ် | Blackwork၊ bold color၊ အင်္ဂလိပ် caption |
 | `neon_night` | နီယွန် ညအလင်း | Beat 124 BPM | Teal အရိပ် + နွေးတဲ့ အသား၊ slide/white-flash transition၊ RGB glitch နည်းနည်း၊ Anton စာလုံး beat နဲ့ | Healed tattoo၊ portfolio၊ အင်္ဂလိပ် caption |
+| `noir` | Noir (အဖြူအမည်း ရုပ်ရှင်) | Ambient 72 BPM | contrast ပြင်း အဖြူအမည်း၊ ရုပ်ရှင် letterbox ဘား၊ dissolve | Blackwork၊ realism |
+| `vhs` | VHS ကက်ဆက်ခွေ | Lo-fi 86 BPM | အရောင်ပြင်း၊ RGB ကွဲ၊ scanline၊ `PLAY >` + အချိန်ပြေး | Traditional၊ old school၊ ပျော်စရာ |
+| `luxury_gold` | ရွှေရောင် ဇိမ်ခံ | Ambient 84 BPM | ရွှေရောင် grade + စာလုံး + ဘောင်ပါး၊ circle-open transition | Fine line၊ ornamental၊ premium |
+| `minimal_white` | အဖြူ ရိုးရိုးလေး | Lo-fi 90 BPM | လင်း၊ အရောင်လျှော့၊ အဖြူ fade၊ အမည်း CTA | Fine line၊ minimalist |
+| `horror_red` | ကြောက်စရာ အနီ | Trap 150 BPM | မှောင်တဲ့ အနီ grade၊ glitch ပြင်း၊ အနီ flash၊ အမည်း dip | Dark art၊ horror၊ skull |
+| `synthwave` | ၈၀ ခုနှစ် ပန်းရောင်/ပြာ | Synth 118 BPM | ပန်းရောင်-ပြာ grade၊ ပန်းရောင် စာလုံး၊ glitch နည်းနည်း | Neo-traditional၊ colour |
+| `polaroid` | Polaroid ဓာတ်ပုံ | Lo-fi 80 BPM | Polaroid ဘောင်၊ နာမည်က ဘောင်အောက်ခြေမှာ၊ slide-up | Lookbook၊ small pieces |
+
+## ခလုတ်တစ်ချက်: `make.py` (ဆရာ သုံးဖို့)
+
+```bash
+python3 make.py projects/<project>.json            # video ၁ ပုဒ်
+python3 make.py projects/<project>.json --count 3  # မတူတဲ့ video ၃ ပုဒ်
+```
+
+Template / style ကို ရွေးစရာ မလိုဘူး။ နောက်ကွယ်မှာ:
+- **Template:** footage နဲ့ ထုတ်လို့ရတာတွေထဲက ရွေးတယ်။ footage ပိုသုံးနိုင်တဲ့ template ကို ပိုရွေးတတ်ပြီး ဒီ project အတွက် အရင်တစ်ခါ သုံးခဲ့တာကို ကျော်တယ်
+- **Style:** ပြီးသွားတဲ့ tattoo frame ကို ကြည့်ပြီး (AI model မသုံး၊ အခမဲ့) **အရောင်စုံလား / အမည်းလား** ခွဲတယ်။ အဲဒါနဲ့ ကိုက်တဲ့ style ကို ပိုရွေးတယ်။ နောက်ဆုံး video ၄ ပုဒ်မှာ သုံးခဲ့တဲ့ style ကို ရှောင်တယ်။ Project မှာ `"vibe": ["dark", "fine_line"]` ထည့်ပြီး ညွှန်လို့လည်း ရတယ်
+- ရွေးခဲ့တာတွေကို `out/history.json` မှာ မှတ်ထားလို့ video တွေ တစ်ပုဒ်နဲ့ တစ်ပုဒ် မတူတော့ဘူး
+- Template တိုင်း style တိုင်းနဲ့ တွဲလို့ရတယ်: style မှာ မရှိတဲ့ transition / look / asset တွေကို အနီးစပ်ဆုံးနဲ့ အစားထိုးတယ် (ပေါင်းစပ်မှု ၆၈၆ ခု စစ်ပြီး)
 
 ## အသုံးပြုပုံ
 

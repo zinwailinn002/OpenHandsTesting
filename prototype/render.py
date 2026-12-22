@@ -46,6 +46,13 @@ GRADES = {
     # End frame under the CTA: the finished piece, dimmed so white text reads.
     "ink_outro": "eq=brightness=-0.16:contrast=1.08:saturation=0.75,vignette=angle=PI/3.2",
     # Ink-in-water b-roll, inverted: white smoke-like ink on black, so white text reads.
+    # Neon Night: teal shadows, warm skin, punchy blacks so linework pops.
+    "neon": ("eq=contrast=1.14:saturation=1.22:brightness=-0.01,"
+             "colorbalance=rs=-0.05:bs=0.08:rh=0.05:bh=-0.03,vignette=angle=PI/4.5"),
+    "neon_hero": ("eq=contrast=1.1:saturation=1.15:brightness=0.01,"
+                  "colorbalance=rs=-0.03:bs=0.05:rh=0.04,unsharp=5:5:0.6,vignette=angle=PI/5"),
+    "neon_outro": ("eq=contrast=1.1:saturation=0.9:brightness=-0.14,"
+                   "colorbalance=rs=-0.04:bs=0.07,vignette=angle=PI/3.2"),
     "ink_water": "negate,hue=s=0,eq=contrast=1.35:brightness=-0.04,vignette=angle=PI/4",
     "mono": "hue=s=0,eq=contrast=1.15:brightness=-0.03,vignette=angle=PI/4.5",
     "cinematic": ("eq=contrast=1.06:saturation=0.95,"
@@ -496,7 +503,8 @@ def main():
             "-movflags", "+faststart", str(dst)])
         print(f"done: {dst}  ({total:.1f}s)")
     except subprocess.CalledProcessError as e:
-        print(e.stderr.decode(errors="replace")[-3000:])
+        err = e.stderr if isinstance(e.stderr, str) else (e.stderr or b"").decode(errors="replace")
+        print(err[-3000:])
         raise
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

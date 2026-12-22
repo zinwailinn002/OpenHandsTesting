@@ -1,6 +1,6 @@
 # Template & Style Library
 
-Edit ကို အလွှာ ၃ ခု ခွဲထားလို့ **template ၈ ခု × style ၆ ခု = ပေါင်းစပ်မှု ၄၈ မျိုး** ထုတ်လို့ရတယ်။
+Edit ကို အလွှာ ၃ ခု ခွဲထားလို့ **template ၉ ခု × style ၇ ခု = ပေါင်းစပ်မှု ၆၃ မျိုး** ထုတ်လို့ရတယ်။
 
 | အလွှာ | ဘာလဲ | ဘယ်မှာလဲ | ဘယ်သူ ဆုံးဖြတ်လဲ |
 |---|---|---|---|
@@ -23,6 +23,7 @@ Dark (140 BPM) မှာ တိုပြီး မြန်၊ Cinematic (80 BPM
 | `flash_drop` | Flash sheet ကြေညာ | flash_sheet, flash_detail | booking ရဖို့ (ထိုးနေတဲ့ clip မလို) |
 | `reaction_reveal` | Client Reaction | process, reaction, reveal | ခံစားချက် အပြည့်ဆုံး (ခွင့်ပြုချက် လို) |
 | `ink_reveal` | မင်ရည်ကနေ Reveal | process, reveal (+stencil) | ရေထဲက မင်ရည် intro + beat တိုင်း စာလုံး → မင်ရည်ပြန့် transition → speed-ramp montage → reveal → BOOK NOW card။ `ink_drop` နဲ့ အကောင်းဆုံး |
+| `healed_lookbook` | ထိုးပြီးသား Lookbook | hero, hero_end, detail, reveal | ထိုးနေတဲ့ clip မလို။ hero ပေါ်မှာ hook စာလုံး → healed detail montage (၁ cut / 2 beat) → drop မှာ reveal slow-mo → hero + BOOK NOW။ `neon_night` နဲ့ အကောင်းဆုံး |
 
 ## Styles
 
@@ -34,6 +35,7 @@ Dark (140 BPM) မှာ တိုပြီး မြန်၊ Cinematic (80 BPM
 | `vintage` | Film ဟောင်းဆန် | Lo-fi 84 BPM + vinyl | အရောင်မှိန်၊ နွေး၊ grain ထူ | Traditional၊ old school |
 | `soft_bright` | နူးညံ့ပြီး လင်း | Piano ambient 92 BPM | လင်း၊ အရောင်ပါး၊ ဖြည်းဖြည်း crossfade | Fine line၊ minimal၊ ပန်းပွင့် |
 | `ink_drop` | မင်ရည်ကျ | Trap 140 BPM | မင်ရည်ပုံ transition (ink matte)၊ speed ramp (3× → 0.55×)၊ montage က အရောင်ပါး၊ reveal မှ အရောင်အပြည့်၊ Anton စာလုံးကြီး beat နဲ့ ခုန်ပေါ် | Blackwork၊ bold color၊ အင်္ဂလိပ် caption |
+| `neon_night` | နီယွန် ညအလင်း | Beat 124 BPM | Teal အရိပ် + နွေးတဲ့ အသား၊ slide/white-flash transition၊ RGB glitch နည်းနည်း၊ Anton စာလုံး beat နဲ့ | Healed tattoo၊ portfolio၊ အင်္ဂလိပ် caption |
 
 ## အသုံးပြုပုံ
 

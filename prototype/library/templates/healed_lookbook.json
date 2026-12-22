@@ -1,0 +1,53 @@
+{
+  "id": "healed_lookbook",
+  "name": "Healed Lookbook",
+  "name_my": "ထိုးပြီးသား tattoo lookbook",
+  "about_my": "ထိုးနေတဲ့ clip မလိုဘူး။ ထိုးပြီးသား (healed) tattoo တွေကို ဝတ်ထားတဲ့ လူတွေ: hero shot ပေါ်မှာ hook စာလုံး beat နဲ့ → detail shot တွေ ၁ beat ခြား montage → drop မှာ အဓိက reveal (slow motion) → hero ပြန်ပြပြီး BOOK NOW။ Studio portfolio, healed photo shoot, client တွေ ပြန်လာတဲ့အခါ အတွက်။",
+  "best_for": [
+    "healed tattoo",
+    "portfolio",
+    "client photo shoot",
+    "booking ဖွင့်တဲ့အခါ"
+  ],
+  "slots": [
+    {
+      "role": "hook",
+      "shot": "hero",
+      "beats": 6,
+      "speed": "real",
+      "zoom": "push",
+      "look": "accent",
+      "words": "hook"
+    },
+    {
+      "role": "detail",
+      "shot": "detail",
+      "beats": 16,
+      "speed": "real",
+      "montage": true,
+      "zoom": "punch",
+      "transition_in": "whip"
+    },
+    {
+      "role": "reveal",
+      "shot": "reveal",
+      "beats": 8,
+      "speed": "slowmo",
+      "zoom": "push",
+      "look": "accent",
+      "drop": true,
+      "transition_in": "zoom",
+      "text": "label"
+    },
+    {
+      "role": "outro",
+      "shot": "hero_end",
+      "beats": 8,
+      "speed": "slow",
+      "zoom": "push",
+      "look": "outro",
+      "transition_in": "dip",
+      "text": "cta"
+    }
+  ]
+}

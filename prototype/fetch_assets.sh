@@ -46,3 +46,12 @@ mkdir -p assets/clips_wiki
 n="Tattoo_artist_Nassu_making_a_colourful_tattoo_at_TattooCamy_parlour_in_Tampere..webm"
 [ -s assets/clips_wiki/nassu.webm ] || curl -sSfL -A "TattooEditDemo/0.1" -o assets/clips_wiki/nassu.webm \
   "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/ca/$n/$n.720p.vp9.webm"
+
+# Healed-tattoo lifestyle clips for the lookbook demo (Coverr + Mixkit free licences).
+mkdir -p assets/clips_life
+for n in man-with-tattoos-looks-at-his-watch-1512 a-tattooed-man-takes-his-shirt-off-during-the-workout-1983 \
+         tattooed-hand-with-a-ring-and-a-tablet-2017 close-up-of-a-tattooed-man-cleaning-the-table-2692; do
+  [ -s "assets/clips_life/$n.mp4" ] || curl -sSf -A "TattooEditDemo/0.1" -o "assets/clips_life/$n.mp4" \
+    "https://cdn.coverr.co/videos/coverr-$n/1080p.mp4"
+done
+for id in 43960 1229 1231 1255; do mixkit "$id" assets/clips_life; done

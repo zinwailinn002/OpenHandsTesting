@@ -1,0 +1,78 @@
+{
+  "id": "neon_night",
+  "name": "Neon Night",
+  "name_my": "နီယွန် ညအလင်း",
+  "about_my": "Teal အရိပ်၊ နွေးတဲ့ အသားအရောင်၊ 124 BPM dance beat ပေါ်မှာ ၁ beat တစ်ခါ ဖြတ်တဲ့ cut တွေ၊ RGB glitch နည်းနည်း၊ drop မှာ အဖြူရောင် flash။ စာသား အင်္ဂလိပ် (Anton)။ Healed tattoo / lookbook / flash promo အတွက်။",
+  "music": {
+    "bpm": 124
+  },
+  "speeds": {
+    "real": 1.0,
+    "slow": 0.7,
+    "slowmo": 0.5,
+    "fast": 1.6
+  },
+  "cut_beats": 2,
+  "fade_out": 0.6,
+  "grades": {
+    "default": "neon",
+    "accent": "neon_hero",
+    "outro": "neon_outro",
+    "card": "light"
+  },
+  "grain": {
+    "default": 5
+  },
+  "glitch": {
+    "cuts": 0.08,
+    "drop": 0.18
+  },
+  "flash_on_drop": true,
+  "uppercase": true,
+  "transitions": {
+    "whip": {
+      "type": "slideleft",
+      "duration": 0.18
+    },
+    "zoom": {
+      "type": "fadewhite",
+      "duration": 0.25
+    },
+    "dip": {
+      "type": "fade",
+      "duration": 0.4
+    }
+  },
+  "text": {
+    "hook": {
+      "style": "kinetic",
+      "size": 260,
+      "y": 1500,
+      "fade": 0,
+      "pop": 0.25
+    },
+    "label": {
+      "style": "kinetic",
+      "size": 110,
+      "y": 1480,
+      "fade": 0,
+      "pop": 0.2
+    },
+    "cta": {
+      "style": "kinetic",
+      "sizes": [
+        200,
+        66
+      ],
+      "y": 1450,
+      "fade": 0,
+      "pop": 0.22
+    },
+    "tag": {
+      "style": "kinetic",
+      "size": 120,
+      "y": 300,
+      "fade": 0
+    }
+  }
+}

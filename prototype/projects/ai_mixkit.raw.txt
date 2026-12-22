@@ -1,0 +1,85 @@
+{
+  "clips": {
+    "mixkit-393.mp4": "Forearm realism portrait shading and needlework",
+    "mixkit-396.mp4": "Lining a chest portrait piece over purple stencil",
+    "mixkit-397.mp4": "Close-up color shading and clear reveal of snake scale tattoo",
+    "mixkit-46644.mp4": "Moody close-up blackwork needle session"
+  },
+  "shots": [
+    {
+      "role": "stencil",
+      "clip": "mixkit-396.mp4",
+      "in": 0.0,
+      "out": 8.0,
+      "cx": 0.55,
+      "cy": 0.52,
+      "zoom": 1.1,
+      "quality": 4,
+      "why": "Clear view of bold line work over purple stencil on the chest."
+    },
+    {
+      "role": "process",
+      "clip": "mixkit-46644.mp4",
+      "in": 0.0,
+      "out": 9.0,
+      "cx": 0.52,
+      "cy": 0.5,
+      "zoom": 1.1,
+      "quality": 4,
+      "why": "Moody, high contrast close-up of dark needlework."
+    },
+    {
+      "role": "process",
+      "clip": "mixkit-393.mp4",
+      "in": 15.0,
+      "out": 27.0,
+      "cx": 0.5,
+      "cy": 0.48,
+      "zoom": 1.0,
+      "quality": 4,
+      "why": "Detailed wrist shading process with steady machine action."
+    },
+    {
+      "role": "process",
+      "clip": "mixkit-397.mp4",
+      "in": 6.0,
+      "out": 14.0,
+      "cx": 0.62,
+      "cy": 0.6,
+      "zoom": 1.1,
+      "quality": 5,
+      "why": "Crisp close-up of needle filling in snake scale details."
+    },
+    {
+      "role": "reveal",
+      "clip": "mixkit-397.mp4",
+      "in": 3.5,
+      "out": 5.5,
+      "cx": 0.74,
+      "cy": 0.72,
+      "zoom": 1.1,
+      "quality": 5,
+      "why": "Hands and machine lift completely away leaving a pristine, sharp view of the tattoo.",
+      "best_frame": 4.0,
+      "hook_cx": 0.78,
+      "hook_cy": 0.76
+    }
+  ],
+  "template": "ink_reveal",
+  "style": "dark_edgy",
+  "why": "The bold ink saturation and varied session clips create an impactful, fast-paced showcase ideal for booking announcements.",
+  "texts": {
+    "hook": [
+      "READY FOR",
+      "FRESH INK?"
+    ],
+    "label": [
+      "CUSTOM ART",
+      "FRESH"
+    ],
+    "cta": [
+      "BOOK NOW",
+      "@YOURSTUDIO"
+    ]
+  }
+}

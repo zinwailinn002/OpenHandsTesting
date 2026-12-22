@@ -38,6 +38,12 @@ GRADES = {
     "soft": "eq=brightness=0.04:contrast=0.94:saturation=0.9,curves=all='0/0.06 0.5/0.56 1/1'",
     "soft_reveal": "eq=brightness=0.03:contrast=0.98:saturation=0.97,curves=all='0/0.04 1/1'",
     # Cinematic style: moody black-and-white process, gentle teal/warm colour on the reveal.
+    # Ink Drop style: near-monochrome, inky process; full colour on the reveal.
+    "ink": ("eq=contrast=1.22:brightness=-0.03:saturation=0.32,"
+            "curves=all='0/0 0.3/0.2 0.75/0.82 1/1',vignette=angle=PI/4"),
+    "ink_reveal": "eq=contrast=1.1:saturation=1.18:brightness=0.01,vignette=angle=PI/5",
+    # Ink-in-water b-roll, inverted: white smoke-like ink on black, so white text reads.
+    "ink_water": "negate,hue=s=0,eq=contrast=1.35:brightness=-0.04,vignette=angle=PI/4",
     "mono": "hue=s=0,eq=contrast=1.15:brightness=-0.03,vignette=angle=PI/4.5",
     "cinematic": ("eq=contrast=1.06:saturation=0.95,"
                   "colorbalance=rs=-0.03:bs=0.03:rh=0.03:bh=-0.03,vignette=angle=PI/4.5"),
@@ -56,7 +62,7 @@ def is_still(seg):
 
 
 def seg_duration(seg):
-    if "split" in seg or is_still(seg):
+    if "split" in seg or "color" in seg or is_still(seg):
         return seg["duration"]
     return (seg["out"] - seg["in"]) / seg["speed"]
 
@@ -139,6 +145,13 @@ def render_segment(seg, out, clips_dir, dst, tmp):
              "[0:v][1:v]vstack=2,drawbox=x=0:y=ih/2-3:w=iw:h=6:color=white@0.9:t=fill"] + enc)
         return
 
+    if "color" in seg:
+        # Solid end card (text goes on top in the overlay pass).
+        run(["ffmpeg", "-y", "-f", "lavfi", "-i",
+             f"color=c={seg['color']}:s={out['width']}x{out['height']}:r={fps}:d={dur + 0.5}",
+             "-vf", "format=yuv420p"] + enc)
+        return
+
     src = clips_dir / seg["clip"]
     src_w, src_h = probe_size(src)
     vf = video_filter(seg, out, src_w, src_h, n_frames)
@@ -151,12 +164,99 @@ def render_segment(seg, out, clips_dir, dst, tmp):
         run(["ffmpeg", "-y", "-loop", "1", "-framerate", str(fps), "-t", f"{dur + 0.5}",
              "-i", str(still), "-vf", vf] + enc)
     else:
-        pre = (f"trim=start={seg['in']}:end={seg['out']},setpts=(PTS-STARTPTS)/{seg['speed']},"
-               f"fps={fps}")
+        if seg.get("ramp"):
+            # Speed ramp: the first part of the source at s1 (fast), the rest at s2 (slow).
+            s1, s2, frac = seg["ramp"]
+            a = (seg["out"] - seg["in"]) * frac
+            remap = f"if(lt(T\\,{a:.4f})\\,T/{s1}\\,{a:.4f}/{s1}+(T-{a:.4f})/{s2})/TB"
+            pre = (f"trim=start={seg['in']}:end={seg['out']},setpts=PTS-STARTPTS,"
+                   f"setpts={remap},fps={fps}")
+        else:
+            pre = (f"trim=start={seg['in']}:end={seg['out']},"
+                   f"setpts=(PTS-STARTPTS)/{seg['speed']},fps={fps}")
         run(["ffmpeg", "-y", "-i", str(src), "-vf", f"{pre},{vf}"] + enc)
 
 
+# ----------------------------------------------------------- transitions ----
+
+def ink_matte(tr, idx, d, W, H, fps):
+    """Filter chain turning an ink-on-white clip into a 0..255 reveal mask: ink (black)
+    becomes white = show the next shot. Rotated to portrait, sped to fit `d`, edges
+    hardened, and forced to fully open by the end so the cut never pops."""
+    z = tr.get("zoom", 1.2)
+    m_in, m_len = tr.get("in", 0.0), tr.get("len", 1.5)
+    tail = tr.get("force_from", 0.6)
+    return (f"[{idx}:v]trim=start={m_in}:duration={m_len},setpts=(PTS-STARTPTS)*{d / m_len:.5f},"
+            f"fps={fps},transpose=1,scale={round(W * z)}:{round(H * z)},crop={W}:{H},"
+            f"format=gray,negate,lut=y='clip((val-50)*1.7\\,0\\,255)',"
+            f"geq=lum='min(255\\,lum(X\\,Y)+255*max(0\\,(T/{d:.4f}-{tail})/{1 - tail:.3f}))',"
+            f"trim=end_frame={round(d * fps)},format=gbrp")
+
+
+def join_segments(plan, seg_files, out, clips_dir, dst):
+    """Join rendered segments, each cut either hard, an xfade (any FFmpeg transition
+    name), or an ink-matte reveal. A transition into segment i overlaps the end of i-1
+    and the start of i by its duration. Returns (segment start times, total length)."""
+    W, H, fps = out["width"], out["height"], out["fps"]
+    segs = plan["segments"]
+    default = plan.get("transition")
+    trans = [None] + [s.get("transition_in", default) for s in segs[1:]]
+    lens = [round(seg_duration(s) * fps) for s in segs]          # in frames
+    dfr = [0] + [round(t["duration"] * fps) if t else 0 for t in trans[1:]] + [0]
+    for i in range(1, len(segs)):                                  # never longer than a shot
+        dfr[i] = min(dfr[i], lens[i - 1] // 2, lens[i] // 2)
+
+    inputs = []
+    for f in seg_files:
+        inputs += ["-i", str(f)]
+    chains, pieces, extra = [], [], len(seg_files)
+    norm = "setsar=1,format=yuv420p"
+    for i in range(len(segs)):
+        parts = []
+        if dfr[i]:
+            parts.append(("head", 0, dfr[i]))
+        if lens[i] - dfr[i] - dfr[i + 1] > 0:
+            parts.append(("body", dfr[i], lens[i] - dfr[i + 1]))
+        if dfr[i + 1]:
+            parts.append(("tail", lens[i] - dfr[i + 1], lens[i]))
+        chains.append(f"[{i}:v]split={len(parts)}" + "".join(f"[s{i}{p[0]}]" for p in parts))
+        for name, a, b in parts:
+            chains.append(f"[s{i}{name}]trim=start_frame={a}:end_frame={b},"
+                          f"setpts=PTS-STARTPTS,{norm}[{name}{i}]")
+    for i in range(len(segs)):
+        if dfr[i]:
+            tr, d = trans[i], dfr[i] / fps
+            if tr.get("type") == "ink":
+                inputs += ["-i", str(clips_dir / tr["matte"])]
+                chains.append(ink_matte(tr, extra, d, W, H, fps) + f"[m{i}]")
+                chains.append(f"[tail{i - 1}]format=gbrp[ta{i}];[head{i}]format=gbrp[hb{i}];"
+                              f"[ta{i}][hb{i}][m{i}]maskedmerge,{norm}[tr{i}]")
+                extra += 1
+            else:
+                chains.append(f"[tail{i - 1}][head{i}]xfade=transition={tr.get('type', 'fade')}:"
+                              f"duration={d:.4f}:offset=0,{norm}[tr{i}]")
+            pieces.append(f"[tr{i}]")
+        if lens[i] - dfr[i] - dfr[i + 1] > 0:
+            pieces.append(f"[body{i}]")
+    chains.append("".join(pieces) + f"concat=n={len(pieces)}:v=1:a=0[vout]")
+    run(["ffmpeg", "-y"] + inputs + ["-filter_complex", ";".join(chains), "-map", "[vout]",
+         "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-r", str(fps),
+         "-pix_fmt", "yuv420p", str(dst)])
+    starts, t = [], 0
+    for i in range(len(segs)):
+        t -= dfr[i]
+        starts.append(t / fps)
+        t += lens[i]
+    return starts, t / fps
+
+
 # ----------------------------------------------------------------- text ----
+
+def display_font(size):
+    """Condensed display face for kinetic English captions (Anton, OFL)."""
+    return ImageFont.truetype(str(HERE / "assets" / "fonts" / "Anton-400.ttf"), size,
+                              layout_engine=ImageFont.Layout.RAQM)
+
 
 def font(weight, size):
     path = HERE / "assets" / "fonts" / f"NotoSansMyanmar-{weight}.ttf"
@@ -230,6 +330,21 @@ def render_text(spec, W, H, dst):
             h = draw_centered(img, d, y, line, f, fill=tuple(spec.get("color", (255, 255, 255))))
             y += max(h, size) + int(size * 0.6)
 
+    elif style == "kinetic":
+        # Huge condensed caps, one idea per beat. Optional per-line sizes, so a CTA can be
+        # "BOOK NOW" big with "@yourstudio" small under it.
+        sizes = spec.get("sizes") or [spec.get("size", 190)]
+        color = tuple(spec.get("color", (255, 255, 255)))
+        for i, line in enumerate(spec["lines"]):
+            size = sizes[min(i, len(sizes) - 1)]
+            text = line.upper() if spec.get("upper", True) else line
+            f = display_font(size)
+            while text_size(d, text, f)[0] > W * 0.86 and size > 40:   # fit the safe width
+                size = int(size * 0.93)
+                f = display_font(size)
+            h = draw_centered(img, d, y, text, f, fill=color)
+            y += max(h, size) + int(size * 0.18)
+
     elif style == "hook":
         f = font(900, 96)
         for line in spec["lines"]:
@@ -294,7 +409,8 @@ def main():
         seg_files, cuts, t = [], [], 0.0
         for i, seg in enumerate(plan["segments"]):
             f = tmp / f"seg{i:02d}.mp4"
-            clip = seg.get('clip') or ' | '.join(p['clip'] for p in seg['split'])
+            clip = (seg.get('clip') or (' | '.join(p['clip'] for p in seg['split'])
+                                        if 'split' in seg else f"card {seg.get('color')}"))
             print(f"segment {i}: {seg['role']:<8} {clip}  ({seg_duration(seg):.2f}s)")
             render_segment(seg, out, clips_dir, f, tmp)
             seg_files.append(f)
@@ -303,33 +419,7 @@ def main():
         total = t
 
         joined = tmp / "joined.mp4"
-        trans = plan.get("transition")
-        starts = [c - seg_duration(sg) for c, sg in zip(cuts, plan["segments"])]
-        if trans:
-            # Crossfade every cut; each one shortens the timeline by its duration.
-            d = trans.get("duration", 0.5)
-            inputs_x, chains_x, last_x, offset = [], [], "0:v", 0.0
-            starts = [0.0]
-            for i, f in enumerate(seg_files):
-                inputs_x += ["-i", str(f)]
-                if i == 0:
-                    offset = seg_duration(plan["segments"][0])
-                    continue
-                offset -= d
-                starts.append(offset)
-                chains_x.append(f"[{last_x}][{i}:v]xfade=transition={trans.get('type', 'fade')}:"
-                                f"duration={d}:offset={offset:.3f}[x{i}]")
-                last_x = f"x{i}"
-                offset += seg_duration(plan["segments"][i])
-            total = offset
-            run(["ffmpeg", "-y"] + inputs_x + ["-filter_complex", ";".join(chains_x),
-                 "-map", f"[{last_x}]", "-an", "-c:v", "libx264", "-preset", "veryfast",
-                 "-crf", "16", "-pix_fmt", "yuv420p", str(joined)])
-        else:
-            listing = tmp / "list.txt"
-            listing.write_text("".join(f"file '{f}'\n" for f in seg_files))
-            run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(listing), "-c", "copy",
-                 str(joined)])
+        starts, total = join_segments(plan, seg_files, out, clips_dir, joined)
         roles = [s["role"] for s in plan["segments"]]
         print("timeline:", ", ".join(f"{r}@{t:.2f}" for r, t in zip(roles, starts)),
               f"| total {total:.2f}s")
@@ -359,11 +449,18 @@ def main():
             dur = spec["end"] - spec["start"]
             inputs += ["-loop", "1", "-framerate", str(fps), "-t", f"{dur:.3f}", "-i", str(png)]
             idx = k + 2
-            fo = max(0.0, dur - 0.2)
-            chains.append(
-                f"[{idx}:v]format=rgba,fade=t=in:st=0:d=0.2:alpha=1,"
-                f"fade=t=out:st={fo:.3f}:d=0.2:alpha=1,setpts=PTS+{spec['start']}/TB[t{k}]")
-            chains.append(f"[{last}][t{k}]overlay=0:0:eof_action=pass[v{k}]")
+            fd = spec.get("fade", 0.2)
+            chain = f"[{idx}:v]format=rgba"
+            if fd:
+                fo = max(0.0, dur - fd)
+                chain += (f",fade=t=in:st=0:d={fd}:alpha=1"
+                          f",fade=t=out:st={fo:.3f}:d={fd}:alpha=1")
+            if spec.get("pop"):
+                # Slam in: start a bit bigger and settle to full size in ~0.12s.
+                p = spec["pop"]
+                chain += f",scale=w='iw*(1+{p}*max(0\\,1-t/0.12))':h=-1:eval=frame"
+            chains.append(chain + f",setpts=PTS+{spec['start']}/TB[t{k}]")
+            chains.append(f"[{last}][t{k}]overlay=x='(W-w)/2':y='(H-h)/2':eof_action=pass[v{k}]")
             last = f"v{k}"
         fade_out = plan.get("fade_out", 0)
         if fade_out:
@@ -373,7 +470,10 @@ def main():
 
         run(["ffmpeg", "-y"] + inputs + [
             "-filter_complex", graph, "-map", f"[{last}]", "-map", "1:a",
-            "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
+            # Film grain is incompressible: cap the bitrate so files stay phone-friendly
+            # (Reels/TikTok re-encode to a few Mbps anyway).
+            "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-maxrate", "10M",
+            "-bufsize", "20M", "-pix_fmt", "yuv420p",
             "-r", str(fps), "-c:a", "aac", "-b:a", "192k", "-t", f"{total:.3f}",
             "-movflags", "+faststart", str(dst)])
         print(f"done: {dst}  ({total:.1f}s)")

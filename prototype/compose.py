@@ -66,10 +66,17 @@ class MissingShots(Exception):
         super().__init__(", ".join(roles))
 
 
+def slot_roles(slot):
+    """Footage roles a slot needs (asset and card slots need none from the project)."""
+    if "split" in slot:
+        return slot["split"]
+    return [slot["shot"]] if "shot" in slot else []
+
+
 def needed_shots(template):
     req, opt = [], []
     for slot in template["slots"]:
-        roles = slot.get("split") or [slot["shot"]]
+        roles = slot_roles(slot)
         for r in roles:
             (opt if slot.get("optional") else req).append(r)
     return sorted(set(req)), sorted(set(opt) - set(req))
@@ -114,6 +121,9 @@ class Composer:
 
     def finish(self, seg, slot, shot, first_cut, cut_index=0):
         look = slot.get("look", "default")
+        tr = slot.get("transition_in")
+        if tr and first_cut:
+            seg["transition_in"] = self.s["transitions"][tr]
         seg["role"] = slot["role"]
         seg["grade"] = self.s["grades"][look]
         grain = self.s.get("grain", {}).get(look, 0)
@@ -147,19 +157,34 @@ class Composer:
             seg = {"split": halves, "duration": dur}
             return [self.finish(seg, slot, None, True)]
 
-        pool = self.shots[slot["shot"]]
+        if "card" in slot:
+            seg = {"color": slot["card"], "duration": dur}
+            return [self.finish(seg, slot, None, True)]
+
+        if "asset" in slot:
+            # Stock footage that belongs to the style (e.g. ink in water), not the project.
+            pool = [self.s["assets"][slot["asset"]]]
+        else:
+            # "pool" lets a montage also use other roles' footage (e.g. stencil + process).
+            pool = [sh for r in slot.get("pool", [slot["shot"]]) for sh in self.shots.get(r, [])]
         if not slot.get("montage"):
             shot = pool[0]
             return [self.finish(self.take(shot, dur, speed, slot), slot, shot, True)]
 
         cut = self.s["cut_beats"] * self.beat
         n = max(1, round(dur / cut))
+        ramp = self.s.get("ramp") if slot.get("ramp") else None
+        if ramp:
+            s1, s2, frac = ramp
+            speed = 1 / (frac / s1 + (1 - frac) / s2)   # average speed of the ramp
         segs = []
         for i in range(n):
             d = cut if i < n - 1 else dur - cut * (n - 1)
             shot = pool[i % len(pool)]
-            segs.append(self.finish(self.take(shot, d, speed, slot, sequential=True),
-                                    slot, shot, i == 0, i))
+            seg = self.take(shot, d, speed, slot, sequential=True)
+            if ramp and seg.get("speed", 0) >= speed * 0.99:
+                seg["ramp"] = ramp
+            segs.append(self.finish(seg, slot, shot, i == 0, i))
         return segs
 
     # -- text ----------------------------------------------------------------
@@ -194,25 +219,49 @@ class Composer:
         d = trans["duration"] if trans else 0.0
         segments, slot_first = [], []
         for slot in self.t["slots"]:
-            roles = slot.get("split") or [slot["shot"]]
+            roles = slot_roles(slot)
             if any(r not in self.shots for r in roles):
                 continue  # optional slot without footage
             slot_first.append((slot, len(segments)))
             segments.extend(self.slot_segments(slot))
 
-        # Timeline, accounting for crossfades (each one overlaps the cut by d).
+        # Timeline: a transition into segment i overlaps the cut by its duration
+        # (the style's crossfade on every cut, or a slot's own transition_in).
+        over = [0.0] + [(sg.get("transition_in") or trans or {}).get("duration", 0.0)
+                        for sg in segments[1:]]
+        # Same rule as render.join_segments: a transition never takes more than half a shot.
+        fps = 30
+        for i in range(1, len(segments)):
+            lim = min(round(seg_len(segments[i - 1]) * fps) // 2, round(seg_len(segments[i]) * fps) // 2)
+            over[i] = min(round(over[i] * fps), lim) / fps
         starts, t = [], 0.0
         for i, seg in enumerate(segments):
-            starts.append(t if i == 0 else t - d * i)
+            t -= over[i]
+            starts.append(t)
             t += seg_len(seg)
-        total = t - d * (len(segments) - 1)
+        total = t
 
         texts, drop_at = [], None
         for k, (slot, idx) in enumerate(slot_first):
-            a = starts[idx] + (d / 2 if idx else 0) + 0.1
-            b = starts[slot_first[k + 1][1]] + d / 2 if k + 1 < len(slot_first) else total
+            a = starts[idx] + over[idx] / 2 + (0.1 if idx else 0)
+            if k + 1 < len(slot_first):
+                nxt = slot_first[k + 1][1]
+                b = starts[nxt] + over[nxt] / 2
+            else:
+                b = total
             if slot.get("drop") and drop_at is None:
-                drop_at = starts[idx]
+                drop_at = starts[idx] + over[idx] / 2
+            if slot.get("words"):
+                # Kinetic captions: one line per beat-group, hard cuts, slammed in.
+                lines = self.lines(slot["words"]) or []
+                spec0 = self.s["text"].get(slot["words"]) or self.s["text"]["tag"]
+                if lines:
+                    a0 = starts[idx] + over[idx]
+                    step = (b - a0) / len(lines)
+                    for j, ln in enumerate(lines):
+                        texts.append({**spec0, "lines": [ln], "start": round(a0 + j * step, 3),
+                                      "end": round(a0 + (j + 1) * step - 0.02, 3)})
+                continue
             if slot.get("text"):
                 spec = self.text_spec(slot["text"], a, b - 0.05)
                 if spec:

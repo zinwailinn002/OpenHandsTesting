@@ -78,6 +78,18 @@ def grid_frames(frames, dst_dir, cols, rows):
     return out
 
 
+CAPTION_RULES = {
+    "en": ("Short, punchy English. Each line is 1 to 3 words and lines are shown one at a "
+           "time on the beat, so the hook works best as 2-3 lines that read as one phrase "
+           "(e.g. \"EVERY\" / \"LINE\" / \"COUNTS\"). label: 1-2 lines. cta: line 1 is the "
+           "call to action (2 words), line 2 the handle placeholder \"@YOURSTUDIO\". "
+           "No emoji, no hashtags, no arrows or special symbols."),
+    "my": ("Very short, casual Burmese (English words like \"tattoo\", \"fine line\", "
+           "\"booking\" are fine), at most 2 lines each, at most ~18 characters per line, "
+           "no emoji, no arrows or special symbols."),
+}
+
+
 def library_summary():
     lines = ["TEMPLATES (story structure; each needs the listed shot roles):"]
     for f in sorted((LIB / "templates").glob("*.json")):
@@ -85,7 +97,7 @@ def library_summary():
         roles = set()
         for slot in t["slots"]:
             if not slot.get("optional"):
-                roles.update(slot.get("split") or [slot["shot"]])
+                roles.update(slot.get("split") or ([slot["shot"]] if "shot" in slot else []))
         lines.append(f"- {t['id']}: {t['name']} | needs: {', '.join(sorted(roles))} "
                      f"| best for: {', '.join(t.get('best_for', []))}")
     lines.append("STYLES (look + music):")
@@ -95,7 +107,7 @@ def library_summary():
     return "\n".join(lines)
 
 
-PROMPT = """You are the video editor's assistant for a tattoo artist in Myanmar. You will watch
+PROMPT = """You are the video editor's assistant for a tattoo artist. You will watch
 raw clips from one tattoo session and prepare a short vertical (9:16) Reel/TikTok.
 
 {media} Each has its clip time in seconds burned into the top-left corner (yellow). Use that
@@ -136,11 +148,10 @@ TASKS
    Only use a role when it truly matches; not every session has every role.
 2. Pick the template the footage can actually make (all its needed roles tagged) and the
    style that suits this tattoo best{avoid}.
-3. Write on-screen captions. Rules: very short, casual Burmese (English words like "tattoo",
-   "fine line", "booking" are fine), at most 2 lines each, at most ~18 characters per line,
-   no emoji, no arrows or special symbols. Exactly three keys:
+3. Write on-screen captions. {caption_rules}
+   Exactly three keys:
    hook: a question or tease that makes people keep watching to see the result (not a
-         description), label: what it is (style/subject + "Fresh"), cta: booking.
+         description), label: what it is (style/subject + "fresh"), cta: booking.
    Write the captions in the voice of the style you picked.
 
 Reply with JSON only, in this shape:
@@ -377,6 +388,8 @@ def main():
     ap.add_argument("--media", choices=["frames", "video"], default="frames",
                     help="frames = JPEG stills (cheapest, any vision model); "
                          "video = clips (Gemini/Qwen/GLM; OpenRouter needs >= $1 balance on the key)")
+    ap.add_argument("--lang", choices=sorted(CAPTION_RULES), default="en",
+                    help="caption language (default English)")
     ap.add_argument("--avoid-styles", nargs="*", default=[],
                     help="styles already made for this footage; the AI picks another one")
     ap.add_argument("--refine-only", metavar="PROJECT",
@@ -421,6 +434,7 @@ def main():
                   " never to the whole sheet.")
     content = [{"type": "text", "text": PROMPT.format(
         media=media, note=args.note or "(none)", clips=clip_list, roles=roles,
+        caption_rules=CAPTION_RULES[args.lang],
         avoid=(f" (but NOT {', '.join(args.avoid_styles)}: those were already made)"
                if args.avoid_styles else ""),
         library=library_summary())}]

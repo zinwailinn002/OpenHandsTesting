@@ -9,9 +9,9 @@ fit that style, which are stored under texts.by_style.<style>.
 import argparse, json, sys
 from pathlib import Path
 
-from brain import call, library_summary, parse_json
+from brain import CAPTION_RULES, call, library_summary, parse_json
 
-PROMPT = """You are the editor's assistant for a tattoo artist in Myanmar. A short vertical Reel was
+PROMPT = """You are the editor's assistant for a tattoo artist. A short vertical Reel was
 already made from this session with template "{template}" and style(s) {exclude}.
 Now pick a DIFFERENT style from the list that would also work for this tattoo and gives a
 clearly different feel, and write new captions in that style's voice.
@@ -23,10 +23,8 @@ PREVIOUS CAPTIONS: {texts}
 
 {library}
 
-Caption rules: very short, casual Burmese (English words like "tattoo", "fine line",
-"booking" are fine), at most 2 lines each, at most ~18 characters per line, no emoji, no
-arrows or special symbols. hook must make people want to keep watching (a question or a
-tease), label says what the tattoo is, cta asks them to book.
+Caption rules: {caption_rules} hook must make people want to keep watching (a question
+or a tease), label says what the tattoo is, cta asks them to book.
 
 Reply with JSON only:
 {{"style": "<id, not one of {exclude}>", "why": "<one sentence>",
@@ -39,6 +37,7 @@ def main():
     ap.add_argument("--exclude", nargs="*", default=[])
     ap.add_argument("--note", default="")
     ap.add_argument("--model")
+    ap.add_argument("--lang", choices=sorted(CAPTION_RULES), default="en")
     args = ap.parse_args()
 
     path = Path(args.project)
@@ -53,7 +52,7 @@ def main():
                            clips=json.dumps(ai.get("clips", {}), ensure_ascii=False),
                            shots=json.dumps(shots, ensure_ascii=False),
                            texts=json.dumps(texts, ensure_ascii=False),
-                           library=library_summary())
+                           library=library_summary(), caption_rules=CAPTION_RULES[args.lang])
     model = args.model or ai.get("model", "google/gemini-3.7-flash")
     resp = call(model, [{"type": "text", "text": prompt}], max_tokens=2000)
     result = parse_json(resp["choices"][0]["message"]["content"])

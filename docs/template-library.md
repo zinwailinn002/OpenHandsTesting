@@ -1,6 +1,6 @@
 # Template & Style Library
 
-Edit ကို အလွှာ ၃ ခု ခွဲထားလို့ **template ၇ ခု × style ၅ ခု = ပေါင်းစပ်မှု ၃၅ မျိုး** ထုတ်လို့ရတယ်။
+Edit ကို အလွှာ ၃ ခု ခွဲထားလို့ **template ၈ ခု × style ၆ ခု = ပေါင်းစပ်မှု ၄၈ မျိုး** ထုတ်လို့ရတယ်။
 
 | အလွှာ | ဘာလဲ | ဘယ်မှာလဲ | ဘယ်သူ ဆုံးဖြတ်လဲ |
 |---|---|---|---|
@@ -22,6 +22,7 @@ Dark (140 BPM) မှာ တိုပြီး မြန်၊ Cinematic (80 BPM
 | `design_to_skin` | ပုံကြမ်း → အရေပြား | design, process, reveal (+stencil) | custom design |
 | `flash_drop` | Flash sheet ကြေညာ | flash_sheet, flash_detail | booking ရဖို့ (ထိုးနေတဲ့ clip မလို) |
 | `reaction_reveal` | Client Reaction | process, reaction, reveal | ခံစားချက် အပြည့်ဆုံး (ခွင့်ပြုချက် လို) |
+| `ink_reveal` | မင်ရည်ကနေ Reveal | process, reveal (+stencil) | ရေထဲက မင်ရည် intro + beat တိုင်း စာလုံး → မင်ရည်ပြန့် transition → speed-ramp montage → reveal → BOOK NOW card။ `ink_drop` နဲ့ အကောင်းဆုံး |
 
 ## Styles
 
@@ -32,6 +33,7 @@ Dark (140 BPM) မှာ တိုပြီး မြန်၊ Cinematic (80 BPM
 | `dark_edgy` | မှောင်ပြီး ကြမ်း | Trap 140 BPM | Contrast ပြင်း၊ glitch၊ 6× montage၊ drop မတိုင်ခင် တိတ် | Blackwork၊ tribal၊ dark art |
 | `vintage` | Film ဟောင်းဆန် | Lo-fi 84 BPM + vinyl | အရောင်မှိန်၊ နွေး၊ grain ထူ | Traditional၊ old school |
 | `soft_bright` | နူးညံ့ပြီး လင်း | Piano ambient 92 BPM | လင်း၊ အရောင်ပါး၊ ဖြည်းဖြည်း crossfade | Fine line၊ minimal၊ ပန်းပွင့် |
+| `ink_drop` | မင်ရည်ကျ | Trap 140 BPM | မင်ရည်ပုံ transition (ink matte)၊ speed ramp (3× → 0.55×)၊ montage က အရောင်ပါး၊ reveal မှ အရောင်အပြည့်၊ Anton စာလုံးကြီး beat နဲ့ ခုန်ပေါ် | Blackwork၊ bold color၊ အင်္ဂလိပ် caption |
 
 ## အသုံးပြုပုံ
 
@@ -53,6 +55,12 @@ python3 compose.py --project projects/demo_session.json -t process_reveal -s vin
 ## Template / Style အသစ် ထပ်ထည့်နည်း
 JSON ဖိုင် တစ်ခု ထပ်ထည့်ရုံပဲ — code ပြင်စရာ မလို (grade/music အမျိုးအစား အသစ် မဟုတ်ရင်)။
 - Template slot: `role`, `shot`, `beats`, `speed` (real/slow/slowmo/fast/fastest), `zoom` (none/push/pull/punch/tight),
-  `montage`, `freeze`, `split` + `split_text`, `look` (default/accent), `drop`, `text`, `optional`
+  `montage`, `freeze`, `split` + `split_text`, `look` (default/accent/…), `drop`, `text`, `optional`,
+  `pool` (montage မှာ role အများ သုံး), `ramp` (style ရဲ့ speed ramp သုံး), `words` (စာသားကြောင်းတွေကို beat အလိုက် တစ်ကြောင်းချင်း),
+  `asset` (style ရဲ့ stock clip, ဥပမာ ရေထဲက မင်ရည်), `card` (အရောင် card, ဥပမာ `"#000000"`), `transition_in` (style ရဲ့ transition နာမည်)
 - Style: `music` (style/bpm), `speeds`, `cut_beats`, `transition`, `grades`, `grain`, `glitch`, `flash_on_drop`,
-  `uppercase`, `fade_out`, `text` (hook/label/cta/tag)
+  `uppercase`, `fade_out`, `text` (hook/label/cta/tag), `ramp` ([မြန်, နှေး, အချိုး]), `assets`, `transitions`
+  (`{"type": "ink", "matte": …}` သို့ FFmpeg xfade နာမည် တစ်ခုခု)
+- Text style `kinetic`: Anton စာလုံး၊ `size`/`sizes`၊ `fade` (0 = beat ပေါ် ဖြတ်)၊ `pop` (ခုန်ဝင်လာတဲ့ အရှိန်)
+
+Caption ဘာသာ: AI (`brain.py`, `restyle.py`) က default **အင်္ဂလိပ်** လို ရေးတယ်။ မြန်မာလို လိုချင်ရင် `--lang my`။

@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-# Downloads the demo assets: Burmese font (Noto Sans Myanmar, OFL) and sample clips (Coverr, free license).
+# Downloads the demo assets: fonts (Noto Sans Myanmar + Anton, OFL), sample clips
+# (Coverr and Mixkit, free licenses) and the ink pack used by the Ink Drop style (Mixkit).
 set -euo pipefail
 DIR="${1:-$(dirname "$0")/assets}"
-mkdir -p "$DIR/fonts" "$DIR/clips"
+mkdir -p "$DIR/fonts" "$DIR/clips" "$DIR/clips_mixkit" "$DIR/ink"
 UA="TattooEditDemo/0.1"
 
 css=$(curl -sS -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36" \
@@ -19,4 +20,21 @@ for n in tattoo-artist-working-on-back-tattoo-7622 tattoo-artist-hard-at-work-80
          woman-getting-a-back-tattoo-4729 woman-on-a-chair-in-a-tattoo-studio-9863; do
   [ -f "$DIR/clips/$n.mp4" ] || curl -sSf -A "$UA" -o "$DIR/clips/$n.mp4" "https://cdn.coverr.co/videos/coverr-$n/1080p.mp4"
 done
+# Display font for English kinetic captions.
+if [ ! -f "$DIR/fonts/Anton-400.ttf" ]; then
+  css=$(curl -sS -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36" \
+    "https://fonts.googleapis.com/css2?family=Anton")
+  curl -sSf -o "$DIR/fonts/Anton-400.ttf" "$(echo "$css" | grep -oE 'https://[^)]+\.ttf' | head -1)"
+fi
+
+# Second set of tattoo clips (Mixkit free license): forearm, chest portrait, colour fill, close-up.
+mixkit() {  # id dir
+  [ -f "$2/mixkit-$1.mp4" ] && return
+  curl -sSf -A "$UA" -o "$2/mixkit-$1.mp4" "https://assets.mixkit.co/videos/$1/$1-1080.mp4" ||
+    curl -sSf -A "$UA" -o "$2/mixkit-$1.mp4" "https://assets.mixkit.co/videos/$1/$1-720.mp4"
+}
+for id in 393 396 397 46644; do mixkit "$id" "$DIR/clips_mixkit"; done
+# Ink pack: ink spreading on white (transition mattes) and ink in water (b-roll).
+for id in 489 505 492 203 152; do mixkit "$id" "$DIR/ink"; done
+
 echo "assets ready in $DIR"

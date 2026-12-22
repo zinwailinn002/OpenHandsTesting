@@ -1,0 +1,106 @@
+{
+  "id": "luxury_gold",
+  "name": "Luxury Gold",
+  "name_my": "ရွှေရောင် ဇိမ်ခံ",
+  "about_my": "နွေးတဲ့ ရွှေရောင် grade၊ ရွှေရောင် စာလုံး၊ ပါးပါး ရွှေဘောင်၊ ဖြည်းဖြည်း စက်ဝိုင်းပွင့် transition၊ ambient။ Fine line / ornamental / premium studio အတွက်။",
+  "music": {
+    "style": "ambient",
+    "bpm": 84,
+    "moods": [
+      "rnb",
+      "chill"
+    ]
+  },
+  "speeds": {
+    "real": 1.0,
+    "slow": 0.65,
+    "slowmo": 0.5,
+    "fast": 2.0,
+    "fastest": 3.0
+  },
+  "cut_beats": 4,
+  "fade_out": 0.6,
+  "grades": {
+    "default": "luxury_gold",
+    "accent": "luxury_gold_hero",
+    "outro": "luxury_gold_outro",
+    "card": "light"
+  },
+  "grade_defs": {
+    "luxury_gold": "eq=contrast=1.1:saturation=0.85:brightness=-0.02,colorbalance=rs=0.02:bs=-0.06:rm=0.06:gm=0.02:bm=-0.08:rh=0.08:gh=0.04:bh=-0.06,vignette=angle=PI/4",
+    "luxury_gold_hero": "eq=contrast=1.08:saturation=1.0:brightness=0.01,colorbalance=rm=0.04:bm=-0.05:rh=0.05:bh=-0.04,unsharp=5:5:0.5,vignette=angle=PI/5",
+    "luxury_gold_outro": "eq=contrast=1.05:saturation=0.75:brightness=-0.12,colorbalance=rm=0.05:bm=-0.06,vignette=angle=PI/3.4"
+  },
+  "transitions": {
+    "whip": {
+      "type": "smoothleft",
+      "duration": 0.35
+    },
+    "zoom": {
+      "type": "circleopen",
+      "duration": 0.4
+    },
+    "dip": {
+      "type": "fade",
+      "duration": 0.5
+    }
+  },
+  "uppercase": true,
+  "text": {
+    "hook": {
+      "style": "kinetic",
+      "size": 170,
+      "y": 1390,
+      "fade": 0.18,
+      "pop": 0,
+      "color": [
+        230,
+        193,
+        110
+      ]
+    },
+    "label": {
+      "style": "kinetic",
+      "size": 100,
+      "y": 1480,
+      "fade": 0.12,
+      "color": [
+        230,
+        193,
+        110
+      ]
+    },
+    "cta": {
+      "style": "kinetic",
+      "sizes": [
+        170,
+        58
+      ],
+      "y": 1430,
+      "fade": 0.18,
+      "pop": 0,
+      "color": [
+        230,
+        193,
+        110
+      ]
+    },
+    "tag": {
+      "style": "kinetic",
+      "size": 110,
+      "y": 300,
+      "fade": 0,
+      "color": [
+        230,
+        193,
+        110
+      ]
+    }
+  },
+  "grain": {
+    "default": 4
+  },
+  "flash_on_drop": true,
+  "flash_color": "0xE6C16E",
+  "post": "drawbox=x=40:y=40:w=iw-80:h=ih-80:color=0xE6C16E@0.85:t=4"
+}

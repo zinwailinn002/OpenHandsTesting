@@ -1,0 +1,160 @@
+{
+  "template": "process_reveal",
+  "title": "Fine line floral — Process Reveal demo",
+  "output": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "music": {
+    "bpm": 120,
+    "drop_at": 12.5
+  },
+  "notes": "Clip roles and crop centers were chosen by looking at contact-sheet frames of each clip. cx/cy are the subject's position in the source frame (0..1). Every segment length is a multiple of one beat (0.5s at 120 BPM) so cuts land on the beat.",
+  "segments": [
+    {
+      "role": "hook",
+      "clip": "tattoo-artist-working-5090.mp4",
+      "in": 1.0,
+      "out": 2.5,
+      "speed": 0.75,
+      "cx": 0.56,
+      "cy": 0.45,
+      "zoom": [
+        1.9,
+        2.15
+      ],
+      "grade": "light"
+    },
+    {
+      "role": "stencil",
+      "clip": "tattoo-artist-working-on-back-tattoo-7622.mp4",
+      "in": 0.0,
+      "out": 2.5,
+      "speed": 1.0,
+      "cx": 0.4,
+      "cy": 0.5,
+      "zoom": [
+        1.0,
+        1.08
+      ],
+      "grade": "light"
+    },
+    {
+      "role": "process",
+      "clip": "tattoo-artist-working-on-back-tattoo-7622.mp4",
+      "in": 3.5,
+      "out": 11.5,
+      "speed": 4.0,
+      "cx": 0.45,
+      "cy": 0.5,
+      "zoom": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "role": "process",
+      "clip": "tattoo-artist-hard-at-work-8032.mp4",
+      "in": 0.0,
+      "out": 8.0,
+      "speed": 4.0,
+      "cx": 0.56,
+      "cy": 0.5,
+      "zoom": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "role": "process",
+      "clip": "tattoo-artist-working-5090.mp4",
+      "in": 4.5,
+      "out": 13.5,
+      "speed": 4.5,
+      "cx": 0.45,
+      "cy": 0.5,
+      "zoom": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "role": "process",
+      "clip": "tattoo-artist-working-in-a-studio-8818.mp4",
+      "in": 0.0,
+      "out": 8.0,
+      "speed": 4.0,
+      "cx": 0.58,
+      "cy": 0.5,
+      "zoom": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "role": "reveal",
+      "clip": "tattoo-artist-working-5090.mp4",
+      "in": 0.0,
+      "out": 2.25,
+      "speed": 0.5,
+      "cx": 0.55,
+      "cy": 0.5,
+      "zoom": [
+        1.0,
+        1.12
+      ],
+      "flash": true,
+      "grade": "light"
+    },
+    {
+      "role": "cta",
+      "clip": "tattoo-artist-working-5090.mp4",
+      "freeze_at": 2.2,
+      "duration": 3.0,
+      "cx": 0.55,
+      "cy": 0.36,
+      "zoom": [
+        1.12,
+        1.25
+      ],
+      "grade": "light"
+    }
+  ],
+  "texts": [
+    {
+      "start": 0.1,
+      "end": 2.0,
+      "style": "clean",
+      "size": 76,
+      "weight": 900,
+      "y": 420,
+      "lines": [
+        "ဒီ tattoo ဘယ်လို",
+        "ဖြစ်လာလဲ?"
+      ]
+    },
+    {
+      "start": 13.0,
+      "end": 16.8,
+      "style": "clean",
+      "size": 50,
+      "weight": 700,
+      "y": 1470,
+      "lines": [
+        "Fine line floral · Fresh"
+      ]
+    },
+    {
+      "start": 17.0,
+      "end": 20.0,
+      "style": "clean",
+      "size": 50,
+      "weight": 700,
+      "y": 1470,
+      "lines": [
+        "Booking · Link in bio"
+      ]
+    }
+  ]
+}

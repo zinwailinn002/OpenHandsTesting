@@ -1,0 +1,85 @@
+{
+  "id": "vintage",
+  "name": "Vintage Film",
+  "name_my": "ဓာတ်ပုံဟောင်း / Film ဆန်",
+  "about_my": "အရောင်မှိန်မှိန်၊ နွေးနွေး၊ grain ထူ၊ lo-fi music နဲ့ vinyl အသံ။ Traditional / old school / neo-trad အတွက်။",
+  "music": {
+    "style": "lofi",
+    "bpm": 84,
+    "moods": [
+      "lofi",
+      "jazz"
+    ]
+  },
+  "speeds": {
+    "real": 1.0,
+    "slow": 0.8,
+    "slowmo": 0.5,
+    "fast": 3.0,
+    "fastest": 4.0
+  },
+  "cut_beats": 4,
+  "transition": {
+    "type": "fade",
+    "duration": 0.35
+  },
+  "fade_out": 1.0,
+  "grades": {
+    "default": "vintage",
+    "accent": "vintage_reveal"
+  },
+  "grain": {
+    "default": 16,
+    "accent": 10
+  },
+  "text": {
+    "hook": {
+      "style": "elegant",
+      "size": 58,
+      "weight": 700,
+      "tracking": 1,
+      "y": 430,
+      "color": [
+        250,
+        236,
+        210
+      ]
+    },
+    "label": {
+      "style": "elegant",
+      "size": 40,
+      "weight": 700,
+      "tracking": 1,
+      "y": 1480,
+      "color": [
+        250,
+        236,
+        210
+      ]
+    },
+    "cta": {
+      "style": "elegant",
+      "size": 42,
+      "weight": 700,
+      "tracking": 1,
+      "y": 1480,
+      "color": [
+        250,
+        236,
+        210
+      ]
+    },
+    "tag": {
+      "style": "elegant",
+      "size": 50,
+      "weight": 900,
+      "tracking": 1,
+      "y": 330,
+      "color": [
+        250,
+        236,
+        210
+      ]
+    }
+  }
+}

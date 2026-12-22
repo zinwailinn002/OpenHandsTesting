@@ -1,0 +1,159 @@
+{
+  "name": "One day at the studio (edited by Claude, no OpenRouter)",
+  "clips_dir": "assets",
+  "ai": {
+    "model": "claude (this chat session, by eye from contact sheets)",
+    "template": "studio_day",
+    "style": "neon_night",
+    "why": "Eleven tattooing clips from different artists and clients: instead of pretending they are one session, make it a studio-day promo and end on a wall of finished pieces."
+  },
+  "shots": [
+    {
+      "clip": "clips/woman-on-a-chair-in-a-tattoo-studio-9863.mp4",
+      "role": "establish",
+      "in": 3,
+      "out": 10,
+      "cx": 0.62,
+      "cy": 0.5,
+      "why": "Looking in through the door"
+    },
+    {
+      "clip": "clips/tattoo-artist-hard-at-work-8032.mp4",
+      "role": "process",
+      "in": 1,
+      "out": 9,
+      "cx": 0.64,
+      "cy": 0.5,
+      "why": "Artist smiling while working"
+    },
+    {
+      "clip": "clips_mixkit/mixkit-393.mp4",
+      "role": "process",
+      "in": 9.5,
+      "out": 14.0,
+      "cx": 0.66,
+      "cy": 0.5,
+      "why": "Forearm close-up"
+    },
+    {
+      "clip": "clips/woman-getting-a-back-tattoo-4729.mp4",
+      "role": "process",
+      "in": 1,
+      "out": 10,
+      "cx": 0.62,
+      "cy": 0.5,
+      "why": "Client's face, eyes closed"
+    },
+    {
+      "clip": "clips_mixkit/mixkit-397.mp4",
+      "role": "process",
+      "in": 17,
+      "out": 26,
+      "cx": 0.5,
+      "cy": 0.5,
+      "why": "Colour fill, scales"
+    },
+    {
+      "clip": "clips/tattoo-artist-working-in-a-studio-8818.mp4",
+      "role": "process",
+      "in": 1,
+      "out": 11,
+      "cx": 0.6,
+      "cy": 0.5,
+      "why": "Second artist at work"
+    },
+    {
+      "clip": "clips_mixkit/mixkit-396.mp4",
+      "role": "process",
+      "in": 0,
+      "out": 9,
+      "cx": 0.7,
+      "cy": 0.5,
+      "why": "Chest portrait linework"
+    },
+    {
+      "clip": "clips/tattoo-artist-working-5090.mp4",
+      "role": "process",
+      "in": 4.5,
+      "out": 13,
+      "cx": 0.47,
+      "cy": 0.5,
+      "why": "Floral back piece"
+    },
+    {
+      "clip": "clips_wiki/nassu.webm",
+      "role": "process",
+      "in": 10,
+      "out": 14.5,
+      "cx": 0.41,
+      "cy": 0.5,
+      "why": "Dreamcatcher linework"
+    },
+    {
+      "clip": "clips/tattoo-artist-working-on-back-tattoo-7622.mp4",
+      "role": "process",
+      "in": 3,
+      "out": 11,
+      "cx": 0.45,
+      "cy": 0.5,
+      "why": "Back piece, machine in hand"
+    },
+    {
+      "clip": "clips/tattoo-artist-working-5090.mp4",
+      "role": "piece",
+      "in": 1.4,
+      "out": 3.0,
+      "cx": 0.584,
+      "cy": 0.5,
+      "why": "Finished floral back piece"
+    },
+    {
+      "clip": "clips_wiki/nassu.webm",
+      "role": "piece",
+      "in": 36.5,
+      "out": 39.5,
+      "cx": 0.44,
+      "cy": 0.23,
+      "why": "Finished dreamcatcher",
+      "zoom": 1.1
+    },
+    {
+      "clip": "clips_mixkit/mixkit-396.mp4",
+      "role": "piece",
+      "in": 0.0,
+      "out": 3.0,
+      "cx": 0.45,
+      "cy": 0.5,
+      "why": "Chest portrait"
+    },
+    {
+      "clip": "clips_mixkit/mixkit-397.mp4",
+      "role": "piece",
+      "in": 3.5,
+      "out": 5.5,
+      "cx": 0.66,
+      "cy": 0.5,
+      "why": "Colour fill, snake scales"
+    },
+    {
+      "clip": "clips/tattoo-artist-hard-at-work-8032.mp4",
+      "role": "artist",
+      "in": 2,
+      "out": 9,
+      "cx": 0.66,
+      "cy": 0.5,
+      "why": "Smiling artist for the CTA"
+    }
+  ],
+  "texts": {
+    "hook": [
+      "ONE DAY",
+      "AT THE",
+      "STUDIO"
+    ],
+    "cta": [
+      "BOOK YOUR SPOT",
+      "@YOURSTUDIO"
+    ]
+  }
+}

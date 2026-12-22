@@ -1,0 +1,82 @@
+{
+  "clips": {
+    "nassu.webm": "Artist stenciling, tattooing forearm mandala dreamcatcher, and final finished tattoo reveal"
+  },
+  "shots": [
+    {
+      "role": "stencil",
+      "clip": "nassu.webm",
+      "in": 5.5,
+      "out": 8.5,
+      "cx": 0.4,
+      "cy": 0.65,
+      "zoom": 1.2,
+      "quality": 3,
+      "why": "Clear view of the fresh purple stencil applied on the forearm"
+    },
+    {
+      "role": "process",
+      "clip": "nassu.webm",
+      "in": 9.0,
+      "out": 10.0,
+      "cx": 0.75,
+      "cy": 0.35,
+      "zoom": 1.0,
+      "quality": 4,
+      "why": "Wide atmosphere shot of artist and client in the studio setting"
+    },
+    {
+      "role": "process",
+      "clip": "nassu.webm",
+      "in": 10.0,
+      "out": 14.5,
+      "cx": 0.25,
+      "cy": 0.7,
+      "zoom": 1.3,
+      "quality": 4,
+      "why": "Close-up action of the needle and lining work on the skin"
+    },
+    {
+      "role": "process",
+      "clip": "nassu.webm",
+      "in": 16.0,
+      "out": 20.0,
+      "cx": 0.35,
+      "cy": 0.65,
+      "zoom": 1.1,
+      "quality": 4,
+      "why": "Mid-shot of the artist shading and wiping down the tattoo"
+    },
+    {
+      "role": "reveal",
+      "clip": "nassu.webm",
+      "in": 35.0,
+      "out": 40.0,
+      "cx": 0.25,
+      "cy": 0.45,
+      "zoom": 1.2,
+      "quality": 4,
+      "why": "Standing reveal showing the complete forearm mandala dreamcatcher tattoo cleanly",
+      "best_frame": 37.0,
+      "hook_cx": 0.25,
+      "hook_cy": 0.25
+    }
+  ],
+  "template": "process_reveal",
+  "style": "vintage",
+  "why": "The artistic dreamcatcher design and cozy studio ambiance pair well with a warm, nostalgic vintage film aesthetic.",
+  "texts": {
+    "hook": [
+      "READY FOR",
+      "NEW INK?"
+    ],
+    "label": [
+      "COLOR MANDALA",
+      "FRESH"
+    ],
+    "cta": [
+      "BOOK NOW",
+      "@YOURSTUDIO"
+    ]
+  }
+}

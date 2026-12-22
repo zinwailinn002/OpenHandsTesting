@@ -1,0 +1,122 @@
+{
+  "name": "Healed ink lookbook (tagged by Claude, no OpenRouter)",
+  "clips_dir": "assets/clips_life",
+  "ai": {
+    "model": "claude (this chat session, by eye from contact sheets)",
+    "template": "healed_lookbook",
+    "style": "neon_night",
+    "why": "No process footage in this set, only people wearing healed work: a fast lookbook of details, the shirt-off moment on the drop, the owl chest piece as the hero.",
+    "clips": {
+      "man-with-tattoos-looks-at-his-watch-1512.mp4": "Owl chest piece + full sleeves against a graffiti wall; faces camera ~9-16s, walks out at ~21s.",
+      "a-tattooed-man-takes-his-shirt-off-during-the-workout-1983.mp4": "Shirt comes off over the head, abs and fine-line pieces; chest sun from ~4s.",
+      "mixkit-43960.mp4": "Bartender stirring, blackwork hand and forearm, red sleeve behind.",
+      "tattooed-hand-with-a-ring-and-a-tablet-2017.mp4": "Dragon sleeve along the forearm tapping a tablet; steam passes ~11s.",
+      "mixkit-1229.mp4": "Woman in red neon light leaning on a window, sleeve on the left arm (vertical clip).",
+      "mixkit-1231.mp4": "Same woman, sleeve, hand through hair (vertical clip).",
+      "mixkit-1255.mp4": "Pink-lit portrait, neck and chest pieces when the head tilts back (vertical clip).",
+      "close-up-of-a-tattooed-man-cleaning-the-table-2692.mp4": "Sleeved forearm wiping a table.",
+      "a-tattooed-guy-walks-on-a-beach-at-sunset-4675.mp4": "Not used: the shirt hides the tattoos.",
+      "two-tattooed-guys-are-embracing-7813.mp4": "Not used: soft focus, tattoos small.",
+      "mixkit-1227.mp4": "Not used: the shirt hides the tattoos."
+    }
+  },
+  "shots": [
+    {
+      "clip": "man-with-tattoos-looks-at-his-watch-1512.mp4",
+      "role": "hero",
+      "in": 5.5,
+      "out": 10.0,
+      "cx": 0.47,
+      "cy": 0.5,
+      "why": "Hook: fastening the watch, owl piece filling the frame"
+    },
+    {
+      "clip": "man-with-tattoos-looks-at-his-watch-1512.mp4",
+      "role": "hero_end",
+      "in": 10.5,
+      "out": 15.0,
+      "cx": 0.5,
+      "cy": 0.5,
+      "best_frame": 12.5,
+      "why": "End: looks into the camera"
+    },
+    {
+      "clip": "a-tattooed-man-takes-his-shirt-off-during-the-workout-1983.mp4",
+      "role": "reveal",
+      "in": 0.2,
+      "out": 3.6,
+      "cx": 0.52,
+      "cy": 0.5,
+      "why": "The shirt comes off on the drop"
+    },
+    {
+      "clip": "mixkit-43960.mp4",
+      "role": "detail",
+      "in": 0.0,
+      "out": 8.0,
+      "cx": 0.47,
+      "cy": 0.4,
+      "why": "Blackwork hand"
+    },
+    {
+      "clip": "mixkit-1229.mp4",
+      "role": "detail",
+      "in": 0.5,
+      "out": 9.5,
+      "cx": 0.5,
+      "cy": 0.5,
+      "why": "Neon sleeve"
+    },
+    {
+      "clip": "tattooed-hand-with-a-ring-and-a-tablet-2017.mp4",
+      "role": "detail",
+      "in": 0.5,
+      "out": 5.0,
+      "cx": 0.31,
+      "cy": 0.5,
+      "why": "Dragon sleeve"
+    },
+    {
+      "clip": "mixkit-1255.mp4",
+      "role": "detail",
+      "in": 12.3,
+      "out": 17.5,
+      "cx": 0.5,
+      "cy": 0.5,
+      "why": "Neck piece in pink light"
+    },
+    {
+      "clip": "mixkit-1231.mp4",
+      "role": "detail",
+      "in": 3.0,
+      "out": 9.5,
+      "cx": 0.5,
+      "cy": 0.5,
+      "why": "Sleeve, hand through hair"
+    },
+    {
+      "clip": "close-up-of-a-tattooed-man-cleaning-the-table-2692.mp4",
+      "role": "detail",
+      "in": 2.0,
+      "out": 9.0,
+      "cx": 0.42,
+      "cy": 0.5,
+      "why": "Sleeved forearm"
+    }
+  ],
+  "texts": {
+    "hook": [
+      "WEAR",
+      "YOUR",
+      "STORY"
+    ],
+    "label": [
+      "HEALED INK",
+      "STILL SHARP"
+    ],
+    "cta": [
+      "BOOK NOW",
+      "@YOURSTUDIO"
+    ]
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "name": "AI-tagged by google/gemini-3.7-flash",
+  "clips_dir": "assets/clips_mixkit",
+  "notes": "The bold ink saturation and varied session clips create an impactful, fast-paced showcase ideal for booking announcements.",
+  "ai": {
+    "model": "google/gemini-3.7-flash",
+    "media": "frames",
+    "template": "ink_reveal",
+    "style": "dark_edgy",
+    "why": "The bold ink saturation and varied session clips create an impactful, fast-paced showcase ideal for booking announcements.",
+    "clips": {
+      "mixkit-393.mp4": "Forearm realism portrait shading and needlework",
+      "mixkit-396.mp4": "Lining a chest portrait piece over purple stencil",
+      "mixkit-397.mp4": "Close-up color shading and clear reveal of snake scale tattoo",
+      "mixkit-46644.mp4": "Moody close-up blackwork needle session"
+    },
+    "grid": "2x2",
+    "reasoning": null,
+    "usage": {
+      "prompt_tokens": 39495,
+      "completion_tokens": 3161,
+      "cost": 0.041475,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1314,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "seconds": 21.3
+  },
+  "shots": [
+    {
+      "role": "reveal",
+      "clip": "mixkit-397.mp4",
+      "in": 3.5,
+      "out": 5.5,
+      "cx": 0.68,
+      "cy": 0.64,
+      "best_frame": 4.0,
+      "hook_cx": 0.9,
+      "hook_cy": 0.38,
+      "quality": 5,
+      "why": "Hands and machine lift completely away leaving a pristine, sharp view of the tattoo.",
+      "subject": [
+        0.68,
+        0.64
+      ],
+      "clutter": 0.0,
+      "distractions": [],
+      "hands_by_frame": [
+        [
+          3.0,
+          0.399
+        ],
+        [
+          4.0,
+          0.0
+        ],
+        [
+          5.0,
+          0.361
+        ]
+      ]
+    },
+    {
+      "role": "process",
+      "clip": "mixkit-397.mp4",
+      "in": 6.0,
+      "out": 14.0,
+      "cx": 0.62,
+      "cy": 0.45,
+      "quality": 5,
+      "why": "Crisp close-up of needle filling in snake scale details.",
+      "subject": [
+        0.62,
+        0.45
+      ],
+      "clutter": 0.0,
+      "distractions": []
+    },
+    {
+      "role": "stencil",
+      "clip": "mixkit-396.mp4",
+      "in": 0.0,
+      "out": 8.0,
+      "cx": 0.63,
+      "cy": 0.74,
+      "quality": 4,
+      "why": "Clear view of bold line work over purple stencil on the chest.",
+      "subject": [
+        0.63,
+        0.74
+      ],
+      "clutter": 0.0,
+      "distractions": []
+    },
+    {
+      "role": "process",
+      "clip": "mixkit-46644.mp4",
+      "in": 0.0,
+      "out": 9.0,
+      "cx": 0.51,
+      "cy": 0.41,
+      "quality": 4,
+      "why": "Moody, high contrast close-up of dark needlework.",
+      "subject": [
+        0.51,
+        0.41
+      ],
+      "clutter": 0.0,
+      "distractions": []
+    },
+    {
+      "role": "process",
+      "clip": "mixkit-393.mp4",
+      "in": 15.0,
+      "out": 27.0,
+      "cx": 0.66,
+      "cy": 0.51,
+      "quality": 4,
+      "why": "Detailed wrist shading process with steady machine action.",
+      "subject": [
+        0.66,
+        0.51
+      ],
+      "clutter": 0.0,
+      "distractions": []
+    }
+  ],
+  "dropped": [],
+  "texts": {
+    "hook": [
+      "READY FOR",
+      "FRESH INK?"
+    ],
+    "label": [
+      "CUSTOM ART",
+      "FRESH"
+    ],
+    "cta": [
+      "BOOK NOW",
+      "@YOURSTUDIO"
+    ]
+  }
+}

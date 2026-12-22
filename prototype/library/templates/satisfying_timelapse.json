@@ -1,0 +1,12 @@
+{
+  "id": "satisfying_timelapse",
+  "name": "Satisfying Timelapse",
+  "name_my": "အမြန် Timelapse",
+  "about_my": "အလွယ်ဆုံး၊ အတိုဆုံး။ Session တစ်ခုလုံးကို beat နဲ့ ချုံ့ပြပြီး reveal မှာ ငြိမ်ထား။ စာသား မပါသလောက်။ နေ့တိုင်း တင်လို့ရ။",
+  "best_for": ["အလုပ်များတဲ့နေ့", "နေ့စဉ် post"],
+  "slots": [
+    { "role": "process", "shot": "process", "beats": 14, "speed": "fastest", "montage": true },
+    { "role": "reveal",  "shot": "reveal",  "beats": 6,  "speed": "slowmo",  "zoom": "push", "look": "accent", "drop": true },
+    { "role": "outro",   "shot": "reveal",  "beats": 4,  "freeze": true,     "zoom": "push", "look": "accent", "text": "cta" }
+  ]
+}

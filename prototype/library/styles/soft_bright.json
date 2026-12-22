@@ -1,0 +1,62 @@
+{
+  "id": "soft_bright",
+  "name": "Soft & Bright",
+  "name_my": "နူးညံ့ပြီး လင်း",
+  "about_my": "လင်းလင်း၊ အရောင်ပါးပါး၊ အရိပ်မမှောင်၊ ဖြည်းဖြည်း crossfade၊ piano ambient။ Fine line / minimal / ပန်းပွင့် design တွေ — အထူးသဖြင့် အမျိုးသမီး client အများစုအတွက်။",
+  "music": {
+    "style": "ambient",
+    "bpm": 92,
+    "moods": [
+      "chill",
+      "lofi"
+    ]
+  },
+  "speeds": {
+    "real": 1.0,
+    "slow": 0.75,
+    "slowmo": 0.5,
+    "fast": 3.0,
+    "fastest": 4.0
+  },
+  "cut_beats": 4,
+  "transition": {
+    "type": "fade",
+    "duration": 0.5
+  },
+  "fade_out": 1.0,
+  "flash_on_drop": true,
+  "grades": {
+    "default": "soft",
+    "accent": "soft_reveal"
+  },
+  "grain": {
+    "default": 0,
+    "accent": 0
+  },
+  "text": {
+    "hook": {
+      "style": "clean",
+      "size": 64,
+      "weight": 900,
+      "y": 430
+    },
+    "label": {
+      "style": "clean",
+      "size": 44,
+      "weight": 700,
+      "y": 1480
+    },
+    "cta": {
+      "style": "clean",
+      "size": 44,
+      "weight": 700,
+      "y": 1480
+    },
+    "tag": {
+      "style": "clean",
+      "size": 52,
+      "weight": 900,
+      "y": 330
+    }
+  }
+}

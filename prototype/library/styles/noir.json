@@ -1,0 +1,106 @@
+{
+  "id": "noir",
+  "name": "Noir",
+  "name_my": "နွါ (အဖြူအမည်း ရုပ်ရှင်)",
+  "about_my": "အဖြူအမည်း contrast ပြင်းပြင်း၊ ရုပ်ရှင်လို အပေါ်အောက် အမည်းဘား၊ ဖြည်းဖြည်း dissolve၊ ambient နောက်ခံ။ Blackwork / realism နဲ့ အကောင်းဆုံး။",
+  "music": {
+    "style": "ambient",
+    "bpm": 84,
+    "moods": [
+      "jazz",
+      "cinematic",
+      "dark"
+    ]
+  },
+  "speeds": {
+    "real": 1.0,
+    "slow": 0.65,
+    "slowmo": 0.5,
+    "fast": 2.0,
+    "fastest": 3.0
+  },
+  "cut_beats": 4,
+  "fade_out": 0.6,
+  "grades": {
+    "default": "noir",
+    "accent": "noir_hero",
+    "outro": "noir_outro",
+    "card": "light"
+  },
+  "grade_defs": {
+    "noir": "hue=s=0,eq=contrast=1.28:brightness=0.03:gamma=1.12,curves=all='0/0 0.3/0.24 0.7/0.82 1/1',vignette=angle=PI/3.8",
+    "noir_hero": "hue=s=0,eq=contrast=1.22:brightness=0.01,unsharp=5:5:0.7,vignette=angle=PI/4.5",
+    "noir_outro": "hue=s=0,eq=contrast=1.2:brightness=-0.18,vignette=angle=PI/3"
+  },
+  "transitions": {
+    "whip": {
+      "type": "wipeleft",
+      "duration": 0.3
+    },
+    "zoom": {
+      "type": "dissolve",
+      "duration": 0.35
+    },
+    "dip": {
+      "type": "fade",
+      "duration": 0.5
+    }
+  },
+  "uppercase": true,
+  "text": {
+    "hook": {
+      "style": "kinetic",
+      "size": 200,
+      "y": 820,
+      "fade": 0.15,
+      "pop": 0,
+      "color": [
+        255,
+        255,
+        255
+      ]
+    },
+    "label": {
+      "style": "kinetic",
+      "size": 100,
+      "y": 1480,
+      "fade": 0.12,
+      "color": [
+        255,
+        255,
+        255
+      ]
+    },
+    "cta": {
+      "style": "kinetic",
+      "sizes": [
+        170,
+        60
+      ],
+      "y": 800,
+      "fade": 0.15,
+      "pop": 0,
+      "color": [
+        255,
+        255,
+        255
+      ]
+    },
+    "tag": {
+      "style": "kinetic",
+      "size": 110,
+      "y": 300,
+      "fade": 0,
+      "color": [
+        255,
+        255,
+        255
+      ]
+    }
+  },
+  "grain": {
+    "default": 10,
+    "accent": 6
+  },
+  "post": "drawbox=x=0:y=0:w=iw:h=150:color=black:t=fill,drawbox=x=0:y=ih-150:w=iw:h=150:color=black:t=fill"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "process_reveal",
+  "name": "Process Reveal",
+  "name_my": "Stencil ကနေ အပြီးထိ",
+  "about_my": "အသုံးအများဆုံး။ ပြီးသွားတဲ့ tattoo ကို hook အဖြစ် တစ်စွန်းပြ၊ stencil၊ ဆွဲနေတာ မြန်မြန်၊ wipe-down reveal နဲ့ အဆုံးသတ်။",
+  "best_for": ["tattoo တိုင်းနီးပါး"],
+  "slots": [
+    { "role": "hook",    "shot": "reveal",  "beats": 4,  "speed": "slow",   "zoom": "tight", "look": "accent", "text": "hook" },
+    { "role": "stencil", "shot": "stencil", "beats": 5,  "speed": "real",   "zoom": "push",  "optional": true },
+    { "role": "process", "shot": "process", "beats": 16, "speed": "fast",   "montage": true },
+    { "role": "reveal",  "shot": "reveal",  "beats": 9,  "speed": "slowmo", "zoom": "push",  "look": "accent", "drop": true, "text": "label" },
+    { "role": "outro",   "shot": "reveal",  "beats": 6,  "freeze": true,    "zoom": "push",  "look": "accent", "text": "cta" }
+  ]
+}

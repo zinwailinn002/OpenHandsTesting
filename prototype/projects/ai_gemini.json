@@ -1,0 +1,133 @@
+{
+  "name": "AI-tagged by google/gemini-3.7-flash",
+  "clips_dir": "assets/clips",
+  "notes": "Soft, sunlit studio footage complements the delicate floral fine line back tattoo perfectly.",
+  "ai": {
+    "model": "google/gemini-3.7-flash",
+    "media": "frames",
+    "template": "process_reveal",
+    "style": "soft_bright",
+    "why": "Soft, sunlit studio footage complements the delicate floral fine line back tattoo perfectly.",
+    "clips": {
+      "tattoo-artist-hard-at-work-8032.mp4": "Medium shot of the female artist carefully tattooing the client's upper back in natural light.",
+      "tattoo-artist-working-5090.mp4": "Close-up of the delicate floral spine design wiped clean before continuing line work.",
+      "tattoo-artist-working-in-a-studio-8818.mp4": "Wide studio view showing the tattooing setup and artist working on the back piece.",
+      "tattoo-artist-working-on-back-tattoo-7622.mp4": "Close-up showing stencil inspection and fine line needle work on the back.",
+      "woman-getting-a-back-tattoo-4729.mp4": "Side profile of the client resting her head while the artist works on her shoulder/back.",
+      "woman-on-a-chair-in-a-tattoo-studio-9863.mp4": "Wide view through the doorway of the client smiling and relaxing in the chair."
+    },
+    "usage": {
+      "prompt_tokens": 98183,
+      "completion_tokens": 2961,
+      "cost": 0.084741
+    },
+    "seconds": 30.6,
+    "restyles": [
+      {
+        "style": "cinematic",
+        "why": "Cinematic style brings a dramatic, artistic film mood that emphasizes the focused precision and elegance of the spine line work.",
+        "cost": 0.00429675,
+        "seconds": 5.9
+      }
+    ]
+  },
+  "shots": [
+    {
+      "role": "reveal",
+      "clip": "tattoo-artist-working-5090.mp4",
+      "in": 0.0,
+      "out": 3.0,
+      "cx": 0.58,
+      "cy": 0.45,
+      "zoom": 1.1,
+      "best_frame": 1.0,
+      "hook_cx": 0.58,
+      "hook_cy": 0.45,
+      "quality": 5,
+      "why": "Clean, steady view of the floral back design placed along the spine with no needle obstructing."
+    },
+    {
+      "role": "process",
+      "clip": "tattoo-artist-working-on-back-tattoo-7622.mp4",
+      "in": 4.0,
+      "out": 12.0,
+      "cx": 0.42,
+      "cy": 0.42,
+      "zoom": 1.2,
+      "quality": 5,
+      "why": "Crisp close-up shot of the needle laying fine lines on the back design."
+    },
+    {
+      "role": "stencil",
+      "clip": "tattoo-artist-working-on-back-tattoo-7622.mp4",
+      "in": 0.0,
+      "out": 3.0,
+      "cx": 0.38,
+      "cy": 0.32,
+      "zoom": 1.1,
+      "quality": 4,
+      "why": "Artist inspects and points along the stencil line work on the back."
+    },
+    {
+      "role": "process",
+      "clip": "tattoo-artist-working-5090.mp4",
+      "in": 4.0,
+      "out": 11.0,
+      "cx": 0.5,
+      "cy": 0.42,
+      "zoom": 1.1,
+      "quality": 4,
+      "why": "Steady angle of the artist holding skin taut and pulling clean fine lines."
+    },
+    {
+      "role": "process",
+      "clip": "tattoo-artist-hard-at-work-8032.mp4",
+      "in": 1.0,
+      "out": 7.0,
+      "cx": 0.55,
+      "cy": 0.55,
+      "quality": 4,
+      "why": "Pleasant medium shot showing the artist's focus and calm studio atmosphere."
+    },
+    {
+      "role": "process",
+      "clip": "woman-getting-a-back-tattoo-4729.mp4",
+      "in": 1.0,
+      "out": 8.0,
+      "cx": 0.62,
+      "cy": 0.58,
+      "quality": 4,
+      "why": "Intimate profile angle showing client comfort and ongoing tattooing process."
+    }
+  ],
+  "texts": {
+    "hook": [
+      "ကျောပြင်မှာ",
+      "လှတဲ့ Fine Line"
+    ],
+    "label": [
+      "Floral Back Piece",
+      "Fresh Tattoo"
+    ],
+    "cta": [
+      "Booking ရပါပြီ",
+      "DM မှာ မေးနိုင်တယ်"
+    ],
+    "by_style": {
+      "cinematic": {
+        "hook": [
+          "ဘယ်လောက်ထိ",
+          "နုလဲ ကြည့်ကြည့်"
+        ],
+        "label": [
+          "Floral Spine Art",
+          "Fine Line Tattoo"
+        ],
+        "cta": [
+          "Booking အတွက်",
+          "DM မှာ မေးလို့ရ"
+        ]
+      }
+    }
+  }
+}

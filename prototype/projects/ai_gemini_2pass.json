@@ -1,0 +1,205 @@
+{
+  "name": "AI-tagged by google/gemini-3.7-flash",
+  "clips_dir": "assets/clips",
+  "notes": "The soft ambient lighting and delicate floral spine piece match a clean, bright aesthetic perfectly.",
+  "ai": {
+    "model": "google/gemini-3.7-flash",
+    "media": "frames",
+    "template": "process_reveal",
+    "style": "soft_bright",
+    "why": "The soft ambient lighting and delicate floral spine piece match a clean, bright aesthetic perfectly.",
+    "clips": {
+      "tattoo-artist-hard-at-work-8032.mp4": "Medium shot of the artist focusing as she tattoos the client's back",
+      "tattoo-artist-working-5090.mp4": "Close-up of the fine line floral back piece being wiped and tattooed",
+      "tattoo-artist-working-in-a-studio-8818.mp4": "Atmospheric wide shot of the studio session and work area",
+      "tattoo-artist-working-on-back-tattoo-7622.mp4": "Close-up showing stencil inspection and fine line needle work",
+      "woman-getting-a-back-tattoo-4729.mp4": "Side profile of client resting while artist tattoos upper back",
+      "woman-on-a-chair-in-a-tattoo-studio-9863.mp4": "Wide doorway view of the client smiling and relaxing on the chair"
+    },
+    "grid": "2x2",
+    "reasoning": null,
+    "usage": {
+      "prompt_tokens": 39575,
+      "completion_tokens": 3367,
+      "cost": 0.02552,
+      "completion_tokens_details": {
+        "reasoning_tokens": 886,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "seconds": 30.1,
+    "refine_usage": {
+      "prompt_tokens": 11391,
+      "completion_tokens": 707,
+      "cost": 0.0111945
+    },
+    "restyles": [
+      {
+        "style": "ink_drop",
+        "why": "Ink Drop gives a punchy, rhythmic trap beat treatment that highlights the sharp precision and clean wiping of this fine line floral piece.",
+        "cost": 0.0032925,
+        "seconds": 7.4
+      }
+    ]
+  },
+  "shots": [
+    {
+      "role": "reveal",
+      "clip": "tattoo-artist-working-5090.mp4",
+      "in": 1.4,
+      "out": 3.0,
+      "cx": 0.584,
+      "cy": 472.0,
+      "best_frame": 2.95,
+      "hook_cx": 0.575,
+      "hook_cy": 0.442,
+      "quality": 5,
+      "why": "Clear view of the delicate floral back piece right as it is wiped clean",
+      "subject": [
+        0.584,
+        472.0
+      ],
+      "clutter": 0.0,
+      "distractions": [],
+      "hands_by_frame": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          2.0,
+          0.0
+        ],
+        [
+          3.0,
+          0.0
+        ]
+      ],
+      "corrected": "in 0.0 -> 1.4 by the editor: a glove is in frame for the first ~1.3s and pass 2 missed it"
+    },
+    {
+      "role": "process",
+      "clip": "tattoo-artist-working-5090.mp4",
+      "in": 4.0,
+      "out": 14.0,
+      "cx": 0.446,
+      "cy": 558.0,
+      "quality": 5,
+      "why": "Detailed close-up of needle lining along the spine",
+      "subject": [
+        0.446,
+        558.0
+      ],
+      "clutter": 0.0,
+      "distractions": []
+    },
+    {
+      "role": "stencil",
+      "clip": "tattoo-artist-working-on-back-tattoo-7622.mp4",
+      "in": 0.0,
+      "out": 3.5,
+      "cx": 0.385,
+      "cy": 328.0,
+      "quality": 4,
+      "why": "Artist checking and tracing the purple floral stencil before inking",
+      "subject": [
+        0.385,
+        328.0
+      ],
+      "clutter": 0.0,
+      "distractions": []
+    },
+    {
+      "role": "process",
+      "clip": "tattoo-artist-working-on-back-tattoo-7622.mp4",
+      "in": 4.0,
+      "out": 14.0,
+      "cx": 0.435,
+      "cy": 512.0,
+      "quality": 4,
+      "why": "Close top-down angle of needle precision work on the back",
+      "subject": [
+        0.435,
+        512.0
+      ],
+      "clutter": 0.0,
+      "distractions": []
+    },
+    {
+      "role": "process",
+      "clip": "tattoo-artist-hard-at-work-8032.mp4",
+      "in": 0.0,
+      "out": 11.0,
+      "cx": 0.635,
+      "cy": 596.0,
+      "quality": 4,
+      "why": "Medium shot highlighting artist concentration and client comfort",
+      "subject": [
+        0.635,
+        596.0
+      ],
+      "clutter": 0.0,
+      "distractions": []
+    },
+    {
+      "role": "reaction",
+      "clip": "woman-on-a-chair-in-a-tattoo-studio-9863.mp4",
+      "in": 3.0,
+      "out": 10.0,
+      "cx": 0.485,
+      "cy": 350.0,
+      "quality": 3,
+      "why": "Client smiling and laughing relaxed during the studio session",
+      "subject": [
+        0.485,
+        350.0
+      ],
+      "clutter": 0.0,
+      "distractions": []
+    }
+  ],
+  "dropped": [
+    {
+      "clip": "woman-getting-a-back-tattoo-4729.mp4",
+      "in": 1.0,
+      "out": 11.0,
+      "reason": "clutter 12% of the frame even at max zoom"
+    }
+  ],
+  "texts": {
+    "hook": [
+      "နောက်ကျောမှာ",
+      "ဒီလိုလေးထိုးမလား"
+    ],
+    "label": [
+      "Fine Line Floral",
+      "Back Piece Fresh"
+    ],
+    "cta": [
+      "Booking ရပါပြီ",
+      "DM ကနေမေးလို့ရပါတယ်"
+    ],
+    "by_style": {
+      "ink_drop": {
+        "hook": [
+          "WATCH",
+          "IT",
+          "BLOOM"
+        ],
+        "label": [
+          "FINE LINE",
+          "BACK PIECE"
+        ],
+        "cta": [
+          "BOOK NOW",
+          "@YOURSTUDIO"
+        ]
+      }
+    }
+  }
+}

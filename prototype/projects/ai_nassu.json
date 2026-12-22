@@ -1,0 +1,186 @@
+{
+  "name": "AI-tagged by google/gemini-3.7-flash",
+  "clips_dir": "assets/clips_wiki",
+  "notes": "The artistic dreamcatcher design and cozy studio ambiance pair well with a warm, nostalgic vintage film aesthetic.",
+  "ai": {
+    "model": "google/gemini-3.7-flash",
+    "media": "frames",
+    "template": "process_reveal",
+    "style": "vintage",
+    "why": "The artistic dreamcatcher design and cozy studio ambiance pair well with a warm, nostalgic vintage film aesthetic.",
+    "clips": {
+      "nassu.webm": "Artist stenciling, tattooing forearm mandala dreamcatcher, and final finished tattoo reveal"
+    },
+    "grid": "2x2",
+    "reasoning": null,
+    "usage": {
+      "prompt_tokens": 26220,
+      "completion_tokens": 3330,
+      "cost": 0.032153,
+      "completion_tokens_details": {
+        "reasoning_tokens": 826,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "seconds": 25.4,
+    "restyles": [
+      {
+        "style": "ink_drop",
+        "why": "The bold, fluid rhythm of ink drop styling highlights the rich color saturation and detailed mandala patterns of the dreamcatcher.",
+        "cost": 0.00309525,
+        "seconds": 7.6
+      }
+    ]
+  },
+  "shots": [
+    {
+      "role": "reveal",
+      "clip": "nassu.webm",
+      "in": 36.5,
+      "out": 39.5,
+      "cx": 0.44,
+      "cy": 0.23,
+      "best_frame": 38.0,
+      "hook_cx": 0.49,
+      "hook_cy": 0.16,
+      "quality": 4,
+      "why": "Standing reveal showing the complete forearm mandala dreamcatcher tattoo cleanly",
+      "subject": [
+        0.44,
+        0.23
+      ],
+      "clutter": 0.0,
+      "zoom": 1.1,
+      "distractions": [],
+      "hands_by_frame": [
+        [
+          35.0,
+          0.117
+        ],
+        [
+          36.0,
+          0.12
+        ],
+        [
+          37.0,
+          0.12
+        ],
+        [
+          38.0,
+          0.109
+        ],
+        [
+          39.0,
+          0.045
+        ],
+        [
+          40.0,
+          0.039
+        ]
+      ],
+      "corrected": "editor: AI had in 35.0 (still tattooing until ~36.3) and freeze 39.95 (camera moved, top of the tattoo cut off); now 36.5-39.5, freeze 38.0"
+    },
+    {
+      "role": "process",
+      "clip": "nassu.webm",
+      "in": 9.0,
+      "out": 10.0,
+      "cx": 0.41,
+      "cy": 0.47,
+      "quality": 4,
+      "why": "Wide atmosphere shot of artist and client in the studio setting",
+      "subject": [
+        0.41,
+        0.47
+      ],
+      "clutter": 0.0,
+      "distractions": []
+    },
+    {
+      "role": "process",
+      "clip": "nassu.webm",
+      "in": 10.0,
+      "out": 14.5,
+      "cx": 0.41,
+      "cy": 0.47,
+      "quality": 4,
+      "why": "Close-up action of the needle and lining work on the skin",
+      "subject": [
+        0.41,
+        0.47
+      ],
+      "clutter": 0.0,
+      "distractions": []
+    },
+    {
+      "role": "process",
+      "clip": "nassu.webm",
+      "in": 16.0,
+      "out": 20.0,
+      "cx": 0.42,
+      "cy": 0.81,
+      "quality": 4,
+      "why": "Mid-shot of the artist shading and wiping down the tattoo",
+      "subject": [
+        0.42,
+        0.81
+      ],
+      "clutter": 0.0,
+      "zoom": 1.35,
+      "distractions": [
+        [
+          0.01,
+          0.2,
+          0.23,
+          0.41
+        ],
+        [
+          0.26,
+          0.0,
+          0.34,
+          0.19
+        ]
+      ]
+    }
+  ],
+  "dropped": [
+    {
+      "clip": "nassu.webm",
+      "in": 5.5,
+      "out": 8.5,
+      "reason": "editor: not a stencil shot (dark frame, only a hand in view)"
+    }
+  ],
+  "texts": {
+    "hook": [
+      "READY FOR",
+      "NEW INK?"
+    ],
+    "label": [
+      "COLOR MANDALA",
+      "FRESH"
+    ],
+    "cta": [
+      "BOOK NOW",
+      "@YOURSTUDIO"
+    ],
+    "by_style": {
+      "ink_drop": {
+        "hook": [
+          "CATCH YOUR",
+          "DREAMS IN",
+          "FULL COLOR"
+        ],
+        "label": [
+          "COLOR MANDALA",
+          "DREAMCATCHER"
+        ],
+        "cta": [
+          "BOOKINGS OPEN",
+          "@YOURSTUDIO"
+        ]
+      }
+    }
+  }
+}

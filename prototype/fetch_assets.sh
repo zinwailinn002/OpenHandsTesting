@@ -38,3 +38,11 @@ for id in 393 396 397 46644; do mixkit "$id" "$DIR/clips_mixkit"; done
 for id in 489 505 492 203 152; do mixkit "$id" "$DIR/ink"; done
 
 echo "assets ready in $DIR"
+
+# One full session (stencil -> colour -> finished dreamcatcher reveal), Wikimedia Commons
+# ("Tattoo artist Nassu making a colourful tattoo at TattooCamy parlour in Tampere", open
+# licence: credit the author when posting). Used by projects/ai_nassu.json.
+mkdir -p assets/clips_wiki
+n="Tattoo_artist_Nassu_making_a_colourful_tattoo_at_TattooCamy_parlour_in_Tampere..webm"
+[ -s assets/clips_wiki/nassu.webm ] || curl -sSfL -A "TattooEditDemo/0.1" -o assets/clips_wiki/nassu.webm \
+  "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/ca/$n/$n.720p.vp9.webm"

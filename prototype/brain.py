@@ -18,6 +18,8 @@ LIB = ROOT / "library"
 API = "https://openrouter.ai/api/v1/chat/completions"
 FONT = ROOT / "assets/fonts/NotoSansMyanmar-700.ttf"
 
+VIDEO_EXT = (".mp4", ".mov", ".m4v", ".webm", ".mkv", ".ogv", ".avi")
+
 ROLES = {
     "stencil": "purple stencil/outline on skin before or just as tattooing starts",
     "process": "needle work in progress (artist tattooing)",
@@ -398,7 +400,10 @@ def main():
     args = ap.parse_args()
 
     clips_dir = Path(args.clips_dir)
-    clips = sorted(p for p in clips_dir.iterdir() if p.suffix.lower() in (".mp4", ".mov", ".m4v"))
+    clips = sorted(p for p in clips_dir.iterdir() if p.suffix.lower() in VIDEO_EXT)
+    if not clips:
+        # Never ask the model about footage it can't see: it would make the whole thing up.
+        sys.exit(f"No video files in {clips_dir} (looked for {', '.join(VIDEO_EXT)})")
     durations = {p.name: round(probe(p), 2) for p in clips}
     cache = ROOT / "out/proxies"
     cache.mkdir(parents=True, exist_ok=True)

@@ -280,7 +280,7 @@ def render_growth(seg, out, clips_dir, dst, tmp, enc):
     cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
            "-r", str(fps), "-i", "-", "-vf", vf] + enc
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-    for frame in growth.frames(Image.open(still), n, fps, hours=opts.get("hours", 3.0),
+    for frame in growth.frames(Image.open(still), n, fps, hours=opts.get("hours", 3.0), box=opts.get("box"),
                                font=font if Path(font).exists() else None):
         proc.stdin.write(frame)
     proc.stdin.close()

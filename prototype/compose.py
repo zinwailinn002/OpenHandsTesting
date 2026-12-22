@@ -121,11 +121,24 @@ class Composer:
         return {**base, "in": round(start, 3), "out": round(start + span, 3),
                 "speed": round(speed, 4)}
 
+    def transition(self, name):
+        """A template's transition in this style. Styles without it (e.g. ink_burst in a
+        style with no ink mattes) get the nearest one they do have, so every template
+        works with every style."""
+        trs = self.s.get("transitions", {})
+        if name in trs:
+            return trs[name]
+        for alt in {"ink_burst": ["zoom", "whip", "dip"], "ink_bloom": ["zoom", "dip", "whip"],
+                    "whip": ["zoom", "dip"], "zoom": ["whip", "dip"], "dip": ["zoom", "whip"]}.get(name, []):
+            if alt in trs:
+                return trs[alt]
+        return next(iter(trs.values()), {"type": "fade", "duration": 0.3})
+
     def finish(self, seg, slot, shot, first_cut, cut_index=0):
         look = slot.get("look", "default")
         tr = slot.get("transition_in")
         if tr and first_cut:
-            seg["transition_in"] = self.s["transitions"][tr]
+            seg["transition_in"] = self.transition(tr)
         seg["role"] = slot["role"]
         seg["grade"] = self.s["grades"][look]
         grain = self.s.get("grain", {}).get(look, 0)
@@ -163,7 +176,8 @@ class Composer:
             # Fake time-lapse built from the shot's best (finished) frame.
             shot = self.shots[slot["shot"]][0]
             seg = self.take(shot, dur, 1.0, {"freeze": True})
-            seg["growth"] = {"hours": self.p.get("growth", {}).get("hours", slot.get("hours", 3))}
+            g = self.p.get("growth", {})
+            seg["growth"] = {"hours": g.get("hours", slot.get("hours", 3)), "box": g.get("box")}
             return [self.finish(seg, slot, shot, True)]
 
         if "grid" in slot:

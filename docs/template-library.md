@@ -26,7 +26,7 @@ Dark (140 BPM) မှာ တိုပြီး မြန်၊ Cinematic (80 BPM
 | `healed_lookbook` | ထိုးပြီးသား Lookbook | hero, hero_end, detail, reveal | ထိုးနေတဲ့ clip မလို။ hero ပေါ်မှာ hook စာလုံး → healed detail montage (၁ cut / 2 beat) → drop မှာ reveal slow-mo → hero + BOOK NOW။ `neon_night` နဲ့ အကောင်းဆုံး |
 | `studio_day` | Studio ရဲ့ တစ်နေ့တာ | establish, process, piece (၄ ခု), artist | တံခါးကြားက intro + hook စာလုံး → ဆရာ/client အမျိုးမျိုး ထိုးနေတဲ့ montage → drop မှာ ပြီးသွားတဲ့ tattoo ၄ ခု screen ၄ ကွက် (beat တိုင်း တစ်ကွက်) → ပြုံးနေတဲ့ ဆရာ + BOOK NOW။ Tattoo မတူတဲ့ clip အများကြီး (တစ်ပတ်စာ recap) အတွက် |
 | `ritual_reveal` | ထိုးမယ့် အကြို ရိုးရာ → Reveal | tease, prep, process, wipe, reveal | စက္ကန့်ဝက် tease → လက်အိတ်ဝတ်/မင်ပြင် cinematic shot ပေါ် hook စာလုံး → မင်ရည်ပြန့်ပြီး ထိုးနေတာ (speed ramp) → ဝါဂွမ်းသုတ် slow-mo → drop မှာ tattoo အပြည့် → BOOK NOW။ `ink_drop` နဲ့ အကောင်းဆုံး |
-| `hours_in_seconds` | နာရီများစွာကို စက္ကန့်ပိုင်းနဲ့ (fake time-lapse) | reveal (လက်မပါတဲ့ frame ၁ ခု) | ပြီးသွားတဲ့ tattoo frame တစ်ခုကနေ အရေပြားအလွတ် → stencil → မျဉ်း → အရိပ် ပြန်ဖန်တီးပြီး 'ကြီးထွားလာ' အောင်ပြ + နာရီ counter (`growth.py`)။ Project မှာ `"growth": {"hours": 4}` ထည့်ရင် counter ပြောင်းတယ်။ Blackwork / linework နဲ့ အကောင်းဆုံး |
+| `hours_in_seconds` | နာရီများစွာကို စက္ကန့်ပိုင်းနဲ့ (fake time-lapse) | reveal (လက်မပါတဲ့ frame ၁ ခု) | ပြီးသွားတဲ့ tattoo frame တစ်ခုကနေ အရေပြားအလွတ် → stencil → မျဉ်း → အရိပ် ပြန်ဖန်တီးပြီး 'ကြီးထွားလာ' အောင်ပြ + နာရီ counter (`growth.py`)။ Project မှာ `"growth": {"hours": 4}` ထည့်ရင် counter ပြောင်းတယ်။ နောက်ခံ ရှုပ်ရင် (လက်ကောက်၊ အဝတ်) `"box": [x0,y0,x1,y1]` (0–1) နဲ့ tattoo နေရာကို editor က ဘောင်ခတ်ပေးရတယ် — box ထဲမှာ အရောင်စုံ မင်ကိုပါ သိတယ်။ Blackwork / linework နဲ့ အကောင်းဆုံး၊ အရောင်စုံလည်း ရတယ် |
 
 ## Styles
 
@@ -72,3 +72,5 @@ Caption ဘာသာ: AI (`brain.py`, `restyle.py`) က default **အင်္�
 
 
 - `grid` slot (template): `{"grid": "piece", "stagger_beats": 1}` — role တစ်ခုရဲ့ shot ၄ ခုကို 2×2 (ကွက်တစ်ခုစီ 540×960, 9:16) ခွဲပြ၊ ကွက် k က `k × stagger_beats` beat ကျမှ အဖြူ flash နဲ့ ပေါ်တယ်။
+
+> Style တစ်ခုမှာ template လိုတဲ့ transition မရှိရင် (ဥပမာ neon_night မှာ `ink_burst` မရှိ) အနီးစပ်ဆုံး transition (zoom → whip → dip) ကို အလိုအလျောက် သုံးတယ်။ ဒါကြောင့် template တိုင်း style တိုင်းနဲ့ တွဲလို့ရတယ်။

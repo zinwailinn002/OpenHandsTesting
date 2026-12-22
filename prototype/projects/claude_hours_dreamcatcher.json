@@ -1,0 +1,46 @@
+{
+  "name": "Hours in seconds: colour dreamcatcher fake time-lapse (edited by Claude, no OpenRouter)",
+  "clips_dir": "assets",
+  "ai": {
+    "model": "claude (this chat session, by eye from contact sheets)",
+    "template": "hours_in_seconds",
+    "style": "neon_night",
+    "why": "Colour piece on a narrow forearm with a busy background: the editor's box limits the ink to the tattoo (bracelets, scarf and hand stay untouched)."
+  },
+  "shots": [
+    {
+      "clip": "clips_wiki/nassu.webm",
+      "role": "reveal",
+      "in": 36.5,
+      "out": 39.5,
+      "cx": 0.44,
+      "cy": 0.23,
+      "zoom": 1.1,
+      "best_frame": 38.0,
+      "why": "Finished forearm dreamcatcher, no hands on it at 38.0s"
+    }
+  ],
+  "growth": {
+    "hours": 3,
+    "box": [
+      0.16,
+      0.05,
+      0.84,
+      0.56
+    ]
+  },
+  "texts": {
+    "hook": [
+      "3 HOURS",
+      "IN 10 SECONDS"
+    ],
+    "label": [
+      "DREAM",
+      "CATCHER"
+    ],
+    "cta": [
+      "BOOK NOW",
+      "@YOURSTUDIO"
+    ]
+  }
+}

@@ -75,14 +75,29 @@ def _drop_border_blobs(m):
     return m * _dilate(keep, 2 * k + 1)
 
 
+def _fill_holes(m):
+    """Close holes enclosed by the mask (e.g. a coloured centre inside a ring)."""
+    h, w = m.shape
+    k = 2
+    small = Image.fromarray((m > 0.5).astype(np.uint8) * 255).resize((w // k, h // k), Image.NEAREST)
+    pad = Image.new("L", (small.width + 2, small.height + 2), 0)
+    pad.paste(small, (1, 1))
+    ImageDraw.floodfill(pad, (0, 0), 128)
+    holes = (np.asarray(pad, np.uint8)[1:-1, 1:-1] == 0).astype(np.uint8) * 255
+    holes = np.asarray(Image.fromarray(holes).resize((w, h), Image.NEAREST), np.float32) / 255
+    return np.maximum(m, holes)
+
+
 def _smooth_noise(h, w, cells, rng):
     small = rng.random((cells, max(2, round(cells * w / h)))).astype(np.float32)
     im = Image.fromarray((small * 255).astype(np.uint8)).resize((w, h), Image.BICUBIC)
     return np.asarray(im, np.float32) / 255
 
 
-def layers(img):
-    """img: float32 (H, W, 3) in [0, 1]. Returns the layers and two growth-order maps."""
+def layers(img, box=None):
+    """img: float32 (H, W, 3) in [0, 1]. box: optional [x0, y0, x1, y1] (0-1) where the
+    tattoo is, set by the editor; nothing outside it is treated as ink.
+    Returns the layers and two growth-order maps."""
     h, w, _ = img.shape
     gray = img @ np.array([0.299, 0.587, 0.114], np.float32)
     # Local skin brightness, ignoring dark (ink) pixels: normalised convolution, twice.
@@ -93,25 +108,69 @@ def layers(img):
         wgt = (ink < 0.12).astype(np.float32)
     # The tattoo region: dark pixels, holes closed (light skin inside petals), minus
     # anything dark that runs off the frame edge.
-    raw = _drop_border_blobs(_dilate((ink > 0.3).astype(np.float32), 3))
-    tattoo = _erode(_dilate(raw, 31), 15)
+    # Only ink on skin counts: busy backgrounds (scarves, clothes, bracelets) are dark
+    # too. Skin = YCbCr skin range, closed so the tattoo inside it is included.
+    rgb = img * 255
+    cb = 128 - 0.168736 * rgb[..., 0] - 0.331264 * rgb[..., 1] + 0.5 * rgb[..., 2]
+    cr = 128 + 0.5 * rgb[..., 0] - 0.418688 * rgb[..., 1] - 0.081312 * rgb[..., 2]
+    skin_px = ((cb > 77) & (cb < 127) & (cr > 133) & (cr < 173)).astype(np.float32)
+    skin = _erode(_dilate(_erode(skin_px, 5), 45), 31)
+    if box:
+        # Colour ink (greens, reds) is barely darker than skin: also count pixels whose
+        # colour is far from the local skin colour. Only inside the editor's box.
+        wc = wgt * skin
+        bgc = _blur(img * wc[..., None], 18) / np.maximum(_blur(wc, 18), 1e-3)[..., None]
+        col = np.clip(np.linalg.norm(img - bgc, axis=-1) / 0.32, 0, 1)
+        ink = np.maximum(ink, col)
+        yy0, xx0 = np.mgrid[0:h, 0:w]
+        x0, y0, x1, y1 = box
+        roi = ((xx0 >= x0 * w) & (xx0 <= x1 * w) & (yy0 >= y0 * h) & (yy0 <= y1 * h))
+        roi = roi.astype(np.float32)
+        ink = ink * _blur(roi, 4)
+        # Stay off the limb's outline: skin meeting background reads as "ink" too.
+        # The limb inside the box: per row, everything between its outermost skin
+        # pixels (a big dark piece in the middle isn't skin-coloured, but is inside the
+        # arm). Spans are widened over nearby rows where ink reaches the edge.
+        sk = _erode(skin_px, 5) * roi > 0.5
+        limb = np.zeros_like(gray)
+        any_ = sk.any(1)
+        L_ = np.where(any_, sk.argmax(1), w)
+        R_ = np.where(any_, w - 1 - sk[:, ::-1].argmax(1), -1)
+        win = max(1, h // 64)
+        for y in range(h):
+            a, b = max(0, y - win), min(h, y + win + 1)
+            lo, hi = L_[a:b].min(), R_[a:b].max()
+            if hi > lo:
+                limb[y, lo:hi + 1] = 1
+        skin = np.maximum(skin, limb * roi)
+        core = _erode(limb * roi, 21)
+        raw = _dilate(((ink > 0.3) * roi * core).astype(np.float32), 3)
+    else:
+        raw = _drop_border_blobs(_dilate(((ink > 0.3) * skin).astype(np.float32), 3))
+    tattoo = _fill_holes(_erode(_dilate(raw, 31), 15))
+    if box:
+        tattoo = tattoo * _erode(skin, 13)
     ink = ink * _dilate(tattoo, 5)
     tattoo = _dilate(tattoo, 7)
     keep = 1 - tattoo
+    # Fill from skin only (not sky, clothes or the bracelet next to it).
+    src = keep * np.maximum(skin_px, 1e-3)
     # Paint the tattoo out: normalised convolution, coarse to fine, so even the middle of
     # a big piece gets skin colour from far away and the edges from close by.
     blank = None
     for r in (180, 70, 22):
-        den = _blur(keep, r)
-        est = _blur(img * keep[..., None], r) / np.maximum(den, 1e-4)[..., None]
+        den = _blur(src, r)
+        est = _blur(img * src[..., None], r) / np.maximum(den, 1e-6)[..., None]
+        den = den / max(float(src.max()), 1e-6)
         if blank is None:
             blank = est
         else:
             a = np.clip(den / 0.35, 0, 1)[..., None]
             blank = est * a + blank * (1 - a)
     # Put skin texture back (outside the ink) so the blank plate doesn't look plastic.
-    detail = img - _blur(img, 2)
-    blank = np.clip(blank + detail * keep[..., None] * 0.9, 0, 1)
+    # Outside the tattoo the frame stays exactly as shot; soft seam at the mask edge.
+    seam = _blur(keep, 3)[..., None]
+    blank = np.clip(img * seam + blank * (1 - seam), 0, 1)
     lines = np.clip((ink - 0.42) / 0.25, 0, 1)
     ys, xs = np.nonzero(ink > 0.3)
     cy, cx = (ys.mean(), xs.mean()) if len(ys) else (h / 2, w / 2)
@@ -141,7 +200,7 @@ def composite(L, P):
     out = blank + (img - blank) * M[..., None]
     # Stencil: soft purple lines, hidden where ink has gone over them.
     purple = np.array([0.42, 0.22, 0.62], np.float32)
-    a = (np.clip(_STENCIL_CACHE.setdefault(id(L), _blur(L["lines"], 1.2)) * 0.75, 0, 1)
+    a = (np.clip(_STENCIL_CACHE.setdefault(id(L), _stencil(L["lines"])) * 0.75, 0, 1)
          * sten_a * (1 - M))[..., None]
     out = out * (1 - a * (1 - purple))
     # Fresh ink looks a little red around the work in progress.
@@ -152,13 +211,20 @@ def composite(L, P):
 _STENCIL_CACHE = {}
 
 
-def frames(still, n, fps, hours=4.0, font=None, step_fps=12, seed=3):
+def _stencil(lines):
+    """Stencil = outlines only: thin lines stay as they are, filled areas become edges."""
+    m = (lines > 0.5).astype(np.float32)
+    edge = np.clip(m - _erode(m, 5), 0, 1)
+    return _blur(np.maximum(edge, lines * (1 - _erode(m, 9))), 1.2)
+
+
+def frames(still, n, fps, hours=4.0, font=None, step_fps=12, seed=3, box=None):
     """Yield n RGB frames (bytes) of the full-size growth, counter drawn on top.
     still: PIL image at output size. Work is done at half size, then scaled up."""
     W, H = still.size
     small = np.asarray(still.convert("RGB").resize((W // 2, H // 2), Image.LANCZOS),
                        np.float32) / 255
-    L = layers(small)
+    L = layers(small, box)
     rng = np.random.default_rng(seed)
     hold = max(1, round(fps / step_fps))
     big = ImageFont.truetype(font, 168) if font else ImageFont.load_default()

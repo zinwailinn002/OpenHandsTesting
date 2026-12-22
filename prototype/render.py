@@ -9,9 +9,11 @@ Usage:
 """
 import argparse
 import json
+import os
 import shutil
 import subprocess
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -513,18 +515,21 @@ def main():
 
     tmp = Path(tempfile.mkdtemp(prefix="render_"))
     try:
-        seg_files, cuts, t = [], [], 0.0
+        seg_files, cuts, todo, t = [], [], [], 0.0
         for i, seg in enumerate(plan["segments"]):
             f = tmp / f"seg{i:02d}.mp4"
             parts = seg.get("split") or seg.get("grid")
             clip = seg.get("clip") or (" | ".join(Path(p["clip"]).name for p in parts) if parts
                                        else f"card {seg.get('color')}")
             print(f"segment {i}: {seg['role']:<8} {clip}  ({seg_duration(seg):.2f}s)")
-            render_segment(seg, out, clips_dir, f, tmp)
+            todo.append((seg, f))
             seg_files.append(f)
             t += seg_duration(seg)
             cuts.append(t)
         total = t
+        # Slow-motion interpolation uses one core, so several shots are rendered at once.
+        with ThreadPoolExecutor(max(1, min(4, (os.cpu_count() or 2) - 1))) as pool:
+            list(pool.map(lambda x: render_segment(x[0], out, clips_dir, x[1], tmp), todo))
 
         joined = tmp / "joined.mp4"
         starts, total = join_segments(plan, seg_files, out, clips_dir, joined)

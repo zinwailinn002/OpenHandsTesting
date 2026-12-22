@@ -1,6 +1,6 @@
 # Template & Style Library
 
-Edit ကို အလွှာ ၃ ခု ခွဲထားလို့ **template ၉ ခု × style ၇ ခု = ပေါင်းစပ်မှု ၆၃ မျိုး** ထုတ်လို့ရတယ်။
+Edit ကို အလွှာ ၃ ခု ခွဲထားလို့ **template ၁၀ ခု × style ၇ ခု = ပေါင်းစပ်မှု ၇၀ မျိုး** ထုတ်လို့ရတယ်။
 
 | အလွှာ | ဘာလဲ | ဘယ်မှာလဲ | ဘယ်သူ ဆုံးဖြတ်လဲ |
 |---|---|---|---|
@@ -24,6 +24,7 @@ Dark (140 BPM) မှာ တိုပြီး မြန်၊ Cinematic (80 BPM
 | `reaction_reveal` | Client Reaction | process, reaction, reveal | ခံစားချက် အပြည့်ဆုံး (ခွင့်ပြုချက် လို) |
 | `ink_reveal` | မင်ရည်ကနေ Reveal | process, reveal (+stencil) | ရေထဲက မင်ရည် intro + beat တိုင်း စာလုံး → မင်ရည်ပြန့် transition → speed-ramp montage → reveal → BOOK NOW card။ `ink_drop` နဲ့ အကောင်းဆုံး |
 | `healed_lookbook` | ထိုးပြီးသား Lookbook | hero, hero_end, detail, reveal | ထိုးနေတဲ့ clip မလို။ hero ပေါ်မှာ hook စာလုံး → healed detail montage (၁ cut / 2 beat) → drop မှာ reveal slow-mo → hero + BOOK NOW။ `neon_night` နဲ့ အကောင်းဆုံး |
+| `studio_day` | Studio ရဲ့ တစ်နေ့တာ | establish, process, piece (၄ ခု), artist | တံခါးကြားက intro + hook စာလုံး → ဆရာ/client အမျိုးမျိုး ထိုးနေတဲ့ montage → drop မှာ ပြီးသွားတဲ့ tattoo ၄ ခု screen ၄ ကွက် (beat တိုင်း တစ်ကွက်) → ပြုံးနေတဲ့ ဆရာ + BOOK NOW။ Tattoo မတူတဲ့ clip အများကြီး (တစ်ပတ်စာ recap) အတွက် |
 
 ## Styles
 
@@ -66,3 +67,6 @@ JSON ဖိုင် တစ်ခု ထပ်ထည့်ရုံပဲ — co
 - Text style `kinetic`: Anton စာလုံး၊ `size`/`sizes`၊ `fade` (0 = beat ပေါ် ဖြတ်)၊ `pop` (ခုန်ဝင်လာတဲ့ အရှိန်)
 
 Caption ဘာသာ: AI (`brain.py`, `restyle.py`) က default **အင်္ဂလိပ်** လို ရေးတယ်။ မြန်မာလို လိုချင်ရင် `--lang my`။
+
+
+- `grid` slot (template): `{"grid": "piece", "stagger_beats": 1}` — role တစ်ခုရဲ့ shot ၄ ခုကို 2×2 (ကွက်တစ်ခုစီ 540×960, 9:16) ခွဲပြ၊ ကွက် k က `k × stagger_beats` beat ကျမှ အဖြူ flash နဲ့ ပေါ်တယ်။

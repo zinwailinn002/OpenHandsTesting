@@ -72,7 +72,7 @@ def is_still(seg):
 
 
 def seg_duration(seg):
-    if "split" in seg or "color" in seg or is_still(seg):
+    if "split" in seg or "grid" in seg or "color" in seg or is_still(seg):
         return seg["duration"]
     return (seg["out"] - seg["in"]) / seg["speed"]
 
@@ -165,6 +165,40 @@ def render_segment(seg, out, clips_dir, dst, tmp):
             halves.append(f)
         run(["ffmpeg", "-y", "-i", str(halves[0]), "-i", str(halves[1]), "-filter_complex",
              "[0:v][1:v]vstack=2,drawbox=x=0:y=ih/2-3:w=iw:h=6:color=white@0.9:t=fill"] + enc)
+        return
+
+    if "grid" in seg:
+        # 2x2 wall: each cell is a 9:16 shot at half size; cell k stays black until
+        # k * stagger, then lands with a short white flash (on the beat).
+        cell_out = dict(out, width=out["width"] // 2, height=out["height"] // 2)
+        files = []
+        for k, part in enumerate(seg["grid"]):
+            sub = {**{k2: v for k2, v in seg.items() if k2 not in ("grid", "stagger", "flash")},
+                   **part}
+            sub.setdefault("duration", dur)
+            if not is_still(sub):
+                sub["speed"] = (sub["out"] - sub["in"]) / dur
+            f = tmp / f"{dst.stem}_cell{k}.mp4"
+            render_segment(sub, cell_out, clips_dir, f, tmp)
+            files.append(f)
+        cw, ch, st = cell_out["width"], cell_out["height"], seg.get("stagger", 0.5)
+        boxes = []
+        for k in range(len(files)):
+            x, y = (k % 2) * cw, (k // 2) * ch
+            t0 = k * st
+            if t0 > 0:
+                boxes.append(f"drawbox=x={x}:y={y}:w={cw}:h={ch}:color=black:t=fill:"
+                             f"enable='lt(t,{t0:.3f})'")
+            boxes.append(f"drawbox=x={x}:y={y}:w={cw}:h={ch}:color=white@0.75:t=fill:"
+                         f"enable='between(t,{t0:.3f},{t0 + 0.07:.3f})'")
+        lines = (f"drawbox=x={cw - 4}:y=0:w=8:h=ih:color=black:t=fill,"
+                 f"drawbox=x=0:y={ch - 4}:w=iw:h=8:color=black:t=fill")
+        inputs = sum((["-i", str(f)] for f in files), [])
+        n = len(files)
+        layout = "|".join(f"{(k % 2) * cw}_{(k // 2) * ch}" for k in range(n))
+        run(["ffmpeg", "-y"] + inputs + ["-filter_complex",
+             "".join(f"[{k}:v]" for k in range(n)) + f"xstack=inputs={n}:layout={layout}:fill=black,"
+             + ",".join(boxes) + "," + lines + ",format=yuv420p"] + enc)
         return
 
     if "color" in seg:
@@ -434,8 +468,9 @@ def main():
         seg_files, cuts, t = [], [], 0.0
         for i, seg in enumerate(plan["segments"]):
             f = tmp / f"seg{i:02d}.mp4"
-            clip = (seg.get('clip') or (' | '.join(p['clip'] for p in seg['split'])
-                                        if 'split' in seg else f"card {seg.get('color')}"))
+            parts = seg.get("split") or seg.get("grid")
+            clip = seg.get("clip") or (" | ".join(Path(p["clip"]).name for p in parts) if parts
+                                       else f"card {seg.get('color')}")
             print(f"segment {i}: {seg['role']:<8} {clip}  ({seg_duration(seg):.2f}s)")
             render_segment(seg, out, clips_dir, f, tmp)
             seg_files.append(f)

@@ -70,6 +70,8 @@ def slot_roles(slot):
     """Footage roles a slot needs (asset and card slots need none from the project)."""
     if "split" in slot:
         return slot["split"]
+    if "grid" in slot:
+        return [slot["grid"]]
     return [slot["shot"]] if "shot" in slot else []
 
 
@@ -155,6 +157,14 @@ class Composer:
                 part = self.take(shot, dur, self.s["speeds"]["slow"], {"freeze": False})
                 halves.append(part)
             seg = {"split": halves, "duration": dur}
+            return [self.finish(seg, slot, None, True)]
+
+        if "grid" in slot:
+            # 2x2 wall of finished pieces; cell k appears `stagger_beats` beats after k-1.
+            cells = [self.take(sh, dur, self.s["speeds"]["slow"], {"freeze": False})
+                     for sh in self.shots[slot["grid"]][:4]]
+            seg = {"grid": cells, "duration": dur,
+                   "stagger": round(slot.get("stagger_beats", 1) * self.beat, 3)}
             return [self.finish(seg, slot, None, True)]
 
         if "card" in slot:

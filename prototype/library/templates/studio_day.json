@@ -1,0 +1,51 @@
+{
+  "id": "studio_day",
+  "name": "One Day at the Studio",
+  "name_my": "Studio ရဲ့ တစ်နေ့တာ",
+  "about_my": "Studio promo: တံခါးကြားက ချောင်းကြည့်သလို intro + hook စာလုံး → ဆရာ/client အမျိုးမျိုး ထိုးနေတဲ့ montage (beat ပေါ် cut) → drop မှာ ပြီးသွားတဲ့ tattoo ၄ ခုကို screen ၄ ကွက်ခွဲ၊ beat တိုင်း တစ်ကွက် ပေါ် → ပြုံးနေတဲ့ ဆရာ + BOOK NOW။ Tattoo မတူတဲ့ clip တွေ အများကြီး ရှိတဲ့အခါ (တစ်ပတ်စာ၊ တစ်လစာ) အတွက်။",
+  "best_for": [
+    "studio promo",
+    "တစ်ပတ်/တစ်လ recap",
+    "artist အများကြီးရှိတဲ့ studio"
+  ],
+  "slots": [
+    {
+      "role": "hook",
+      "shot": "establish",
+      "beats": 6,
+      "speed": "real",
+      "zoom": "push",
+      "look": "accent",
+      "words": "hook"
+    },
+    {
+      "role": "process",
+      "shot": "process",
+      "beats": 20,
+      "speed": "real",
+      "montage": true,
+      "zoom": "punch",
+      "transition_in": "whip"
+    },
+    {
+      "role": "reveal",
+      "grid": "piece",
+      "beats": 8,
+      "stagger_beats": 1,
+      "zoom": "none",
+      "look": "accent",
+      "drop": true,
+      "transition_in": "zoom"
+    },
+    {
+      "role": "outro",
+      "shot": "artist",
+      "beats": 8,
+      "speed": "slow",
+      "zoom": "push",
+      "look": "outro",
+      "transition_in": "dip",
+      "text": "cta"
+    }
+  ]
+}

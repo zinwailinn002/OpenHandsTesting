@@ -16,6 +16,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
+import growth
 import music
 
 HERE = Path(__file__).resolve().parent
@@ -167,6 +168,10 @@ def render_segment(seg, out, clips_dir, dst, tmp):
              "[0:v][1:v]vstack=2,drawbox=x=0:y=ih/2-3:w=iw:h=6:color=white@0.9:t=fill"] + enc)
         return
 
+    if seg.get("growth"):
+        render_growth(seg, out, clips_dir, dst, tmp, enc)
+        return
+
     if "grid" in seg:
         # 2x2 wall: each cell is a 9:16 shot at half size; cell k stays black until
         # k * stagger, then lands with a short white flash (on the beat).
@@ -250,6 +255,37 @@ def ink_matte(tr, idx, d, W, H, fps):
             f"format=gray,negate,lut=y='clip((val-50)*1.7\\,0\\,255)',"
             f"geq=lum='min(255\\,lum(X\\,Y)+255*max(0\\,(T/{d:.4f}-{tail})/{1 - tail:.3f}))',"
             f"trim=end_frame={round(d * fps)},format=gbrp")
+
+
+def render_growth(seg, out, clips_dir, dst, tmp, enc):
+    """Fake time-lapse: the tattoo in one frame grows from blank skin (see growth.py)."""
+    W, H, fps = out["width"], out["height"], out["fps"]
+    n = round(seg_duration(seg) * fps)
+    src = style_asset(clips_dir, seg["clip"])
+    sw, sh = probe_size(src)
+    cw, ch, x, y, _, _ = window(seg, sw, sh, W, H)
+    z = seg.get("zoom", [1.0, 1.0])[0]
+    if z > 1:
+        ncw, nch = int(cw / z) // 2 * 2, int(ch / z) // 2 * 2
+        x = max(0, min(sw - ncw, round(seg.get("cx", 0.5) * sw - ncw / 2)))
+        y = max(0, min(sh - nch, round(seg.get("cy", 0.5) * sh - nch / 2)))
+        cw, ch = ncw, nch
+    still = tmp / f"{dst.stem}_still.png"
+    run(["ffmpeg", "-y", "-ss", str(seg["freeze_at"]), "-i", str(src), "-frames:v", "1",
+         "-vf", f"crop={cw}:{ch}:{x}:{y},scale={W}:{H}:flags=lanczos", str(still)])
+    opts = seg["growth"] if isinstance(seg["growth"], dict) else {}
+    font = str(Path(__file__).resolve().parent / "assets" / "fonts" / "Anton-400.ttf")
+    vf = GRADES[seg.get("grade", "punch")] + (f",noise=alls={seg['grain']}:allf=t"
+                                               if seg.get("grain") else "") + ",format=yuv420p"
+    cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
+           "-r", str(fps), "-i", "-", "-vf", vf] + enc
+    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    for frame in growth.frames(Image.open(still), n, fps, hours=opts.get("hours", 3.0),
+                               font=font if Path(font).exists() else None):
+        proc.stdin.write(frame)
+    proc.stdin.close()
+    if proc.wait():
+        raise subprocess.CalledProcessError(proc.returncode, cmd)
 
 
 def style_asset(clips_dir, rel):

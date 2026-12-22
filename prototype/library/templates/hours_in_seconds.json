@@ -1,0 +1,53 @@
+{
+  "id": "hours_in_seconds",
+  "name": "Hours in Seconds",
+  "name_my": "နာရီများစွာကို စက္ကန့်ပိုင်းနဲ့",
+  "about_my": "Fake time-lapse: ပြီးသွားတဲ့ tattoo frame တစ်ခုကနေ အရေပြားအလွတ် → stencil → မျဉ်း → အရိပ် အဆင့်တွေ ပြန်ဖန်တီးပြီး tattoo 'ကြီးထွားလာ' တာကို နာရီ counter (0:00 → 4:00 HRS) နဲ့ ပြ။ အစမှာ ပြီးသွားတဲ့ပုံ tease + hook စာ၊ အဆုံးမှာ footage အစစ် reveal + BOOK NOW။ Reveal frame ရှင်းရှင်း (လက်မပါ) တစ်ခုပဲ လိုတယ်။ Blackwork / linework နဲ့ အကောင်းဆုံး။",
+  "best_for": [
+    "time-lapse မရိုက်ထားတဲ့ session",
+    "blackwork",
+    "mandala",
+    "linework"
+  ],
+  "slots": [
+    {
+      "role": "tease",
+      "shot": "reveal",
+      "beats": 4,
+      "speed": "slow",
+      "zoom": "push",
+      "look": "accent",
+      "words": "hook"
+    },
+    {
+      "role": "growth",
+      "shot": "reveal",
+      "growth": true,
+      "beats": 22,
+      "zoom": "none",
+      "look": "accent",
+      "transition_in": "ink_burst"
+    },
+    {
+      "role": "reveal",
+      "shot": "reveal",
+      "beats": 8,
+      "speed": "slowmo",
+      "zoom": "pull",
+      "look": "accent",
+      "drop": true,
+      "transition_in": "ink_bloom",
+      "text": "label"
+    },
+    {
+      "role": "outro",
+      "shot": "reveal",
+      "beats": 6,
+      "freeze": true,
+      "zoom": "push",
+      "look": "outro",
+      "transition_in": "ink_burst",
+      "text": "cta"
+    }
+  ]
+}

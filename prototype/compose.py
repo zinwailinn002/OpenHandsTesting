@@ -159,6 +159,13 @@ class Composer:
             seg = {"split": halves, "duration": dur}
             return [self.finish(seg, slot, None, True)]
 
+        if slot.get("growth"):
+            # Fake time-lapse built from the shot's best (finished) frame.
+            shot = self.shots[slot["shot"]][0]
+            seg = self.take(shot, dur, 1.0, {"freeze": True})
+            seg["growth"] = {"hours": self.p.get("growth", {}).get("hours", slot.get("hours", 3))}
+            return [self.finish(seg, slot, shot, True)]
+
         if "grid" in slot:
             # 2x2 wall of finished pieces; cell k appears `stagger_beats` beats after k-1.
             cells = [self.take(sh, dur, self.s["speeds"]["slow"], {"freeze": False})
